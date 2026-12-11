@@ -1,0 +1,13 @@
+raw: data/raw
+cache: data/processed
+output: artifacts
+experiment: search-ltr
+threads: 4
+memory_bytes: 12000000000
+reproduction:
+  fraction: 0.30
+  iterations: 80
+  seed: 42
+  train_days: [0, 1, 2]
+  validation_day: 4
+  reference: benchmark/results.json

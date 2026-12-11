@@ -1,0 +1,40 @@
+id: fe-f2
+title: FE-F2
+hypothesis: Нелинейные преобразования, взаимодействия и специальные значения добавляют
+  сигнал к F0+F1+F5+F7.
+models:
+  cat_reg:
+    by_fold:
+      A:
+        iterations: 281
+      B:
+        iterations: 160
+  lgb_reg:
+    params:
+      iterations: 80
+features:
+- F0
+- F1
+- F5
+- F7
+- F2
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline: pctr
+resources:
+  memory_limit_gb: 24

@@ -1,0 +1,279 @@
+"""F0 model adapters. Initial hyperparameters match the archived benchmark."""
+
+import numpy as np
+import polars as pl
+from catboost import CatBoostClassifier, CatBoostRanker, CatBoostRegressor, Pool
+from lightgbm import LGBMClassifier, LGBMRanker, LGBMRegressor, early_stopping
+from lightgbm.callback import EarlyStopException
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from xgboost import XGBRanker
+
+from benchmark.benchmark import xgb_categories
+
+from .features import BASE
+
+CAT = ["category", "location_id"]
+LOG = [
+    "price",
+    "item_age_days",
+    "user_views_7d",
+    "user_item_views_7d",
+    "user_logcat_views_7d",
+    "user_item_hours_since_view",
+    "user_logcat_hours_since_view",
+    "user_logcat_median_view_price_7d",
+]
+MODELS = {
+    "cat_yeti": "CatBoost YetiRank",
+    "cat_multi": "CatBoost multiclass",
+    "cat_reg": "CatBoost regression",
+    "logistic": "LogisticRegression multiclass",
+    "lgb_reg": "LightGBM regression",
+    "lgb_multi": "LightGBM multiclass",
+    "lgb_lambda": "LightGBM LambdaRank",
+    "lgb_xendcg": "LightGBM RankXENDCG",
+    "xgb_ndcg": "XGBoost rank:ndcg (train-only)",
+}
+
+
+def group_sizes(frame):
+    return frame.group_by("search_id", maintain_order=True).len()["len"].to_numpy()
+
+
+class ModelData:
+    def __init__(self, name, train, *, columns=None, **parts):
+        self.name = name
+        self.columns = BASE if columns is None else columns
+        self.categories = [c for c in CAT if c in self.columns]
+        frames = {"train": train, **parts}
+        self.x = {
+            k: v.select(self.columns).cast(dict.fromkeys(self.columns, pl.Float32)).to_pandas()
+            for k, v in frames.items()
+        }
+        if name != "logistic":
+            for frame in self.x.values():
+                for col in self.categories:
+                    vals = frame[col].fillna(-1).astype("int32")
+                    frame[col] = vals.astype(str) if name.startswith("cat_") else vals
+        else:
+            for frame in self.x.values():
+                for col in LOG:
+                    if col not in self.columns:
+                        continue
+                    frame[col] = np.log1p(frame[col].clip(lower=0))
+        if name == "xgb_ndcg":
+            for col in self.categories:
+                train_column = self.x["train"][col]
+                for key in parts:
+                    self.x["train"][col], self.x[key][col] = xgb_categories(
+                        train_column, self.x[key][col]
+                    )
+        self.y = {k: v["target"].to_numpy() for k, v in frames.items() if "target" in v.columns}
+        if name == "lgb_xendcg":
+            self.y = {k: np.where(y == 3, 2, y) for k, y in self.y.items()}
+        self.groups = {k: group_sizes(v) for k, v in frames.items()}
+
+
+def fit(
+    data,
+    iterations,
+    threads,
+    seed,
+    patience=0,
+    metric=None,
+    hyperparameters=None,
+    *,
+    pointwise=None,
+):
+    """Fit on train and allow an optional, disjoint inner evaluation set."""
+    name, x, y, groups = data.name, data.x, data.y, data.groups
+    kwargs = {}
+    overrides = hyperparameters or {}
+    matrix, target, weights, binary = pointwise or (x["train"], y["train"], None, False)
+    if name.startswith("cat_"):
+        options = {
+            "iterations": iterations,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "thread_count": threads,
+            "random_seed": seed,
+            "verbose": False,
+            "allow_writing_files": False,
+        }
+        model_type, loss = {
+            "cat_yeti": (CatBoostRanker, "YetiRank"),
+            "cat_multi": (CatBoostClassifier, "MultiClass"),
+            "cat_reg": (CatBoostRegressor, "RMSE"),
+        }[name]
+        if binary:
+            loss = "Logloss"
+
+        def pool(key):
+            sizes = groups[key]
+            ids = np.repeat(np.arange(len(sizes)), sizes) if name == "cat_yeti" else None
+            return Pool(
+                x[key], y[key], group_id=ids, cat_features=data.categories, thread_count=threads
+            )
+
+        if patience:
+            if name == "cat_yeti":
+                options["eval_metric"] = "NDCG:top=10;type=Base"
+            kwargs = {
+                "eval_set": pool("inner"),
+                "early_stopping_rounds": patience,
+                "use_best_model": False,
+                "verbose": 100,
+            }
+        train_pool = (
+            pool("train")
+            if pointwise is None
+            else Pool(
+                matrix, target, weight=weights, cat_features=data.categories, thread_count=threads
+            )
+        )
+        return model_type(loss_function=loss, **(options | overrides)).fit(train_pool, **kwargs)
+    if name.startswith("lgb_"):
+        options = {
+            "n_estimators": iterations,
+            "learning_rate": 0.1,
+            "num_leaves": 31,
+            "n_jobs": threads,
+            "random_state": seed,
+            "verbosity": -1,
+        }
+        rank = name in {"lgb_lambda", "lgb_xendcg"}
+        cls = LGBMRanker if rank else (LGBMClassifier if name == "lgb_multi" else LGBMRegressor)
+        if rank:
+            kwargs["group"] = groups["train"]
+            if name == "lgb_lambda":
+                options.update(
+                    objective="lambdarank", label_gain=[0, 1, 2, 3], lambdarank_truncation_level=13
+                )
+            else:
+                options["objective"] = "rank_xendcg"
+        if patience:
+
+            def evaluate(labels, pred):
+                scores = pred @ np.asarray([0, 1, 3]) if pred.ndim == 2 else pred
+                return "ndcg_at_10", metric.mean(scores), True
+
+            options["metric"] = "None"
+            native_stop = early_stopping(patience, first_metric_only=True, verbose=False)
+
+            def keep_patience_trees(env):
+                # Stop at the same round as LightGBM while retaining the tail for diagnostics.
+                try:
+                    native_stop(env)
+                except EarlyStopException as stop:
+                    raise EarlyStopException(env.iteration, env.evaluation_result_list) from stop
+
+            keep_patience_trees.order = native_stop.order
+            kwargs.update(
+                eval_set=[(x["inner"], y["inner"])],
+                eval_metric=evaluate,
+                callbacks=[keep_patience_trees],
+            )
+            if rank:
+                kwargs["eval_group"] = [groups["inner"]]
+        return cls(**(options | overrides)).fit(
+            matrix, target, categorical_feature=data.categories, sample_weight=weights, **kwargs
+        )
+    if name == "xgb_ndcg":
+        kwargs["group"] = groups["train"]
+        options = {}
+        if patience:
+            options.update(early_stopping_rounds=patience, eval_metric="ndcg@10-")
+            kwargs.update(eval_set=[(x["inner"], y["inner"])], eval_group=[groups["inner"]])
+        defaults = {
+            "n_estimators": iterations,
+            "max_depth": 6,
+            "learning_rate": 0.1,
+            "tree_method": "hist",
+            "enable_categorical": True,
+            "n_jobs": threads,
+            "random_state": seed,
+            "objective": "rank:ndcg",
+            "ndcg_exp_gain": False,
+            "lambdarank_pair_method": "topk",
+            "lambdarank_num_pair_per_sample": 10,
+        }
+        return XGBRanker(**(defaults | options | overrides)).fit(
+            x["train"], y["train"], verbose=False, **kwargs
+        )
+
+    prep = ColumnTransformer(
+        [
+            (
+                "num",
+                make_pipeline(
+                    SimpleImputer(strategy="median", add_indicator=True), StandardScaler()
+                ),
+                [c for c in data.columns if c not in data.categories],
+            ),
+            (
+                "cat",
+                make_pipeline(
+                    SimpleImputer(strategy="constant", fill_value=-1),
+                    OneHotEncoder(handle_unknown="ignore"),
+                ),
+                data.categories,
+            ),
+        ]
+    )
+    logit = LogisticRegression(
+        **({"max_iter": iterations, "C": 1, "random_state": seed} | overrides)
+    )
+    kwargs = {} if weights is None else {"logisticregression__sample_weight": weights}
+    return make_pipeline(prep, logit).fit(matrix, target, **kwargs)
+
+
+def predict(model, data, key, iteration=None):
+    name = data.name
+    args = {}
+    if name.startswith("cat_"):
+        args["thread_count"] = model.get_param("thread_count")
+    if iteration is not None:
+        if name.startswith("cat_"):
+            args["ntree_end"] = iteration
+        elif name.startswith("lgb_"):
+            args["num_iteration"] = iteration
+        elif name == "xgb_ndcg":
+            args["iteration_range"] = (0, iteration)
+    probabilities = name in {"cat_multi", "lgb_multi", "logistic"}
+    if probabilities:
+        factors = np.asarray(model.classes_, dtype=float)
+        return model.predict_proba(data.x[key], **args) @ factors
+    return model.predict(data.x[key], **args)
+
+
+def iteration_counts(name, model):
+    """Return stored iterations, native best iteration, and solver convergence."""
+    if name.startswith("cat_"):
+        best = model.get_best_iteration()
+        return int(model.tree_count_), None if best is None else best + 1, None
+    if name.startswith("lgb_"):
+        curve = inner_history(name, model) if model.evals_result_ else []
+        return model.n_estimators_, int(np.argmax(curve)) + 1 if curve else None, None
+    if name == "xgb_ndcg":
+        best = getattr(model, "best_iteration", None)
+        return model.get_booster().num_boosted_rounds(), None if best is None else best + 1, None
+    actual = int(model[-1].n_iter_.max())
+    return actual, None, actual < model[-1].max_iter
+
+
+def inner_history(name, model):
+    """Return all measured early stopping rounds, including the patience window."""
+    if name.startswith("cat_"):
+        values = model.get_evals_result()["validation"]
+        key = {"cat_yeti": "NDCG:top=10;type=Base", "cat_multi": "MultiClass", "cat_reg": "RMSE"}[
+            name
+        ]
+        if key not in values and name == "cat_yeti":
+            key = next(k for k in values if k.startswith("NDCG:"))
+        return values[key]
+    source = model.evals_result_ if name.startswith("lgb_") else model.evals_result()
+    return next(iter(next(iter(source.values())).values()))

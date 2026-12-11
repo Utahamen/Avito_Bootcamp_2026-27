@@ -1,0 +1,37 @@
+id: fe-f5
+title: fe-f5 — F0 + F5
+hypothesis: Классическая текстовая релевантность добавляет сигнал к F0.
+models:
+  logistic:
+    params:
+      max_iter: 1000
+  cat_reg:
+    by_fold:
+      A:
+        iterations: 281
+      B:
+        iterations: 160
+  lgb_reg:
+    params:
+      iterations: 80
+features:
+- F0
+- F5
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline: pctr

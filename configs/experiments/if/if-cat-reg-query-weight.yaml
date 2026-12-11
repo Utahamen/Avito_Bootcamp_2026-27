@@ -1,0 +1,42 @@
+id: if-cat-reg-query-weight
+title: if-cat-reg-query-weight
+hypothesis: Измерить эффект режима query-weight на NDCG@10.
+models:
+  cat_reg:
+    by_fold:
+      A:
+        iterations: 281
+      B:
+        iterations: 160
+features:
+- F0
+- F1
+- F5
+- F7
+- F2
+- F3
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline:
+  run_ids:
+    A: 55baa2b5736b4bb893f5235199c57bff
+    B: ddb8f82e7704485581b00dc642e3a63b
+resources:
+  memory_limit_gb: 24
+objective:
+  query_weight: inverse_size

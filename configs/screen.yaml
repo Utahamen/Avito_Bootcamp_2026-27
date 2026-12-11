@@ -1,0 +1,21 @@
+raw: data/raw
+cache: data/processed
+output: artifacts
+experiment: search-ltr-model-screen
+threads: 4
+memory_bytes: 12000000000
+screen:
+  fractions: [0.30, 0.50, 0.75, 1.00]
+  seed: 42
+  folds:
+    A: {train_days: [0], validation_day: 2}
+    B: {train_days: [0, 1], validation_day: 3}
+    control: {train_days: [0, 1, 2], validation_day: 4}
+  short_boost: 80
+  short_logistic: 70
+  max_iterations: 1000
+  patience: 50
+  inner_fraction: 0.10
+  curve_every: 20
+  bootstrap_draws: 3000
+  shortlist_size: 4

@@ -1,0 +1,27 @@
+id: lgb-reg-f0
+title: lgb_reg F0
+hypothesis: Выбранные настройки дают воспроизводимый ориентир качества F0.
+models:
+  lgb_reg:
+    params:
+      iterations: 80
+features:
+- F0
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline: pctr

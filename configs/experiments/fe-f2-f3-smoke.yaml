@@ -1,0 +1,33 @@
+id: fe-f2-f3-smoke
+title: FE-F2-F3-SMOKE
+hypothesis: Нелинейные и персональные признаки меняют NDCG@10.
+models:
+  lgb_reg:
+    params:
+      iterations: 2
+features:
+- F0
+- F1
+- F5
+- F7
+- F2
+- F3
+folds:
+- A
+fractions:
+- 0.02
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline: pctr
+resources:
+  memory_limit_gb: 24

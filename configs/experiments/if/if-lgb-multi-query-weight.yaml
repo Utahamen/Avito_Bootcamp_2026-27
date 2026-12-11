@@ -1,0 +1,38 @@
+id: if-lgb-multi-query-weight
+title: if-lgb-multi-query-weight
+hypothesis: Измерить эффект режима query-weight на NDCG@10.
+models:
+  lgb_multi:
+    by_fold:
+      A:
+        iterations: 23
+      B:
+        iterations: 93
+features:
+- F0
+- F1
+- F5
+- F7
+- F3
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline: pctr
+resources:
+  memory_limit_gb: 24
+objective:
+  query_weight: inverse_size

@@ -1,0 +1,39 @@
+id: if-logistic-independent
+title: if-logistic-independent
+hypothesis: Измерить эффект режима independent на NDCG@10.
+models:
+  logistic:
+    params:
+      max_iter: 1000
+features:
+- F0
+- F1
+- F5
+- F7
+- F2
+- F3
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline:
+  run_ids:
+    B: e83ec111d66d4873af157afd3abff096
+    A: ff40f5cbb42c46f2a45b0ec8bbb11b3b
+resources:
+  memory_limit_gb: 24
+objective:
+  strategy: independent_binary

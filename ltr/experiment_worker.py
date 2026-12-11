@@ -1,0 +1,157 @@
+"""Run a single experiment combination under the existing memory guard."""
+
+import json
+import sys
+import time
+import warnings
+from argparse import Namespace
+from pathlib import Path
+
+from .runtime import configure_values
+
+
+def write_json(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def execute(directory):
+    spec = json.loads((directory / "job.json").read_text(encoding="utf-8"))
+    cfg, peak = configure_values(spec["runtime"])
+
+    import joblib
+    import mlflow
+    import numpy as np
+    import polars as pl
+
+    from .feature_pipeline import FeaturePipeline
+    from .screen import SearchMetric, load_fold, train_run
+    from .tracking import setup
+
+    setup(cfg)
+    row = spec["combination"]
+    options = dict(row["parameters"])
+    iterations = options.pop("max_iter" if row["model"] == "logistic" else "iterations")
+    early = spec["config"]["early_stopping"]["enabled"]
+    phase = "duration" if early else "volume"
+    cfg["screen"]["max_iterations"] = iterations
+    args = Namespace(**row, iterations=None if early else iterations, phase=phase)
+    with mlflow.start_run(
+        run_name=f"{spec['config']['id']}/{row['model']}/{row['fold']}/{row['fraction']}/{row['variant']}"
+    ) as run:
+        result = {
+            **row,
+            "experiment": spec["config"]["id"],
+            "identity": spec["identity"],
+            "run_id": run.info.run_id,
+            "status": "RUNNING",
+        }
+        run_path = directory / "result.json"
+        write_json(run_path, result)
+        try:
+            mlflow.log_dict(spec["config"], "experiment.json")
+            mlflow.log_dict(spec["identity"], "identity.json")
+            mlflow.log_params(
+                {
+                    "experiment_id": result["experiment"],
+                    "features": row.get("features", "F0"),
+                    "memory_limit_bytes": cfg["memory_bytes"],
+                    "data_sha256": spec["identity"]["data_sha256"],
+                    "git_commit": spec["identity"]["git_commit"],
+                    "code_sha256": spec["identity"]["code_sha256"],
+                    "config_sha256": spec["identity"]["config_sha256"],
+                    **{f"model_{k}": v for k, v in row["parameters"].items()},
+                }
+            )
+            started = time.perf_counter()
+            feature_config = spec["config"]
+            identity = spec["identity"].copy()
+            legacy = set()
+            for path in Path("artifacts/experiments").glob("*/*/job.json"):
+                previous = json.loads(path.read_text(encoding="utf-8"))
+                source = previous["identity"]
+                if (
+                    "resources" not in previous["config"]
+                    and source["data_sha256"] == identity["data_sha256"]
+                    and set(previous["config"]["features"]).issubset({"F0", "F1", "F5", "F7"})
+                ):
+                    legacy.add(source["code_sha256"])
+            identity["legacy_feature_code"] = sorted(legacy)
+            pipeline = (
+                FeaturePipeline(feature_config, identity, row)
+                if feature_config["features"] != ["F0"]
+                else None
+            )
+            train, valid = load_fold(cfg, row["fold"], text="F5" in feature_config["features"])
+            load_seconds = time.perf_counter() - started
+            reference = SearchMetric(valid).groups(valid["pctr"].to_numpy().astype(np.float32))
+            save_settings = spec["config"]["save"]
+
+            def save(model, frame, scores, components):
+                if save_settings["predictions"]:
+                    frame.select("search_id", "item_id", "target").with_columns(
+                        pl.Series("score", scores),
+                        *(pl.Series(name, value) for name, value in components.items()),
+                    ).write_parquet(directory / "predictions.parquet")
+                if save_settings["weights"]:
+                    joblib.dump(model, directory / "model.joblib", compress=3)
+
+            with warnings.catch_warnings(record=True) as captured:
+                warnings.simplefilter("always")
+                params, stats, groups, curve, native = train_run(
+                    args,
+                    cfg,
+                    train,
+                    valid,
+                    peak,
+                    mlflow,
+                    hyperparameters=options,
+                    save=save,
+                    pipeline=pipeline,
+                    objective=feature_config.get("objective"),
+                )
+            groups.write_parquet(directory / "groups.parquet")
+            pctr = reference["ndcg"].mean()
+            baseline = spec["baseline"]
+            stats.update(
+                pctr_ndcg=pctr,
+                delta_pctr=stats["ndcg"] - pctr,
+                baseline_ndcg=pctr if baseline is None else baseline["ndcg"],
+                positive_searches=len(groups),
+                contact_searches=int(groups["contact"].sum()),
+                prepare_seconds=stats["prepare_seconds"] + load_seconds,
+                peak_bytes=peak(),
+            )
+            stats["delta_baseline"] = stats["ndcg"] - stats["baseline_ndcg"]
+            result.update(
+                params=params,
+                metrics=stats,
+                baseline=baseline,
+                curve=curve,
+                native_curve=native,
+                warnings=sorted({str(w.message) for w in captured}),
+                status="FINISHED",
+                feature_columns=pipeline.columns if pipeline else train.columns[4:],
+                feature_cache=pipeline.events if pipeline else [],
+                objective=feature_config.get("objective"),
+            )
+            mlflow.log_param("feature_count", len(result["feature_columns"]))
+            mlflow.log_metrics(
+                {k: float(v) for k, v in stats.items() if isinstance(v, (int, float))}
+            )
+            mlflow.log_dict(result, "result.json")
+            write_json(run_path, result)
+        except (Exception, KeyboardInterrupt) as error:
+            status = "KILLED" if isinstance(error, KeyboardInterrupt) else "FAILED"
+            result.update(
+                status=status, error=f"{type(error).__name__}: {error}", peak_bytes=peak()
+            )
+            mlflow.set_tag("error", result["error"][:1000])
+            mlflow.end_run(status=status)
+            write_json(run_path, result)
+            raise
+
+
+if __name__ == "__main__":
+    execute(Path(sys.argv[1]))

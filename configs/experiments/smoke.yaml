@@ -1,0 +1,9 @@
+id: smoke-f0
+title: Проверка CLI
+hypothesis: Один короткий запуск сохраняет метрику и прогнозы.
+models:
+  lgb_reg: {params: {iterations: 2}}
+folds: [A]
+fractions: [0.02]
+threads: 2
+save: {predictions: true, weights: true}

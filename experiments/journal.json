@@ -1,0 +1,1547 @@
+[
+  {
+    "id": "screen-volume",
+    "hypothesis": "Увеличение объёма train меняет качество и рейтинг моделей.",
+    "method": "72 обучения на F0. Фолды A и B, вложенные 30%, 50%, 75%, 100%, у бустинга 80 итераций, у логистической регрессии 70.",
+    "config": "configs/screen.yaml",
+    "results": [
+      {
+        "experiment": "screen-volume",
+        "model": "cat_yeti",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2847988408714646
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_yeti",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.28209350263367544
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "logistic",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2810656993514307
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "logistic",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.28094759784514145
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "logistic",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.28009804009216976
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2798783568727047
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_yeti",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.27985905494482916
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_yeti",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2784608471018433
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_reg",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.27674580151852807
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2765787372058071
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_multi",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2761991662823564
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_reg",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2740733434484054
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_multi",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2731196347676305
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_multi",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.27278934777674385
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2719786056806795
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_multi",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2714710451452975
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "cat_reg",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2698729979555271
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_reg",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2698694772120961
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_multi",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2662852687991313
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_xendcg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.26288648932624403
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_reg",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.26176061949135376
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_xendcg",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2615006643011814
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_multi",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2614954507307814
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_reg",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2604886292691752
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_multi",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.25683708955823326
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_lambda",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2560120060967179
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_xendcg",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2557873860862747
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_multi",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.25544365777251554
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_lambda",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2536779999764845
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "xgb_ndcg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2536006002200915
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_lambda",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2516487860057353
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_xendcg",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2501568428093802
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "lgb_lambda",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2471226841932026
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "xgb_ndcg",
+        "fraction": 0.5,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.24507356711937256
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "xgb_ndcg",
+        "fraction": 0.75,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.24379281573559194
+      },
+      {
+        "experiment": "screen-volume",
+        "model": "xgb_ndcg",
+        "fraction": 0.3,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.23644778098603106
+      }
+    ],
+    "mlflow_ids": [
+      "918eebf4fbd343c1b19360974d246cf9",
+      "f4b454893a5147faacd040bca308d109",
+      "f8a853b7988741a88f0dab7269e7d0db",
+      "85f73f75bed04b008565d80ced2afd44",
+      "1bf519f79e5e421bb6222b81b92faefc",
+      "928275f7b0084e87a5094a3415bc349a",
+      "83faf78eef9e40028e87a69de47791bd",
+      "9669fd76bc97425d9da6443c3a505dc0",
+      "cff62545f5d645d39f689f9b931627fd",
+      "66ab1b05570540fa8d079a44dd580c23",
+      "b56a9557349a4a5a8a433f4577c52a57",
+      "2831f5ae5c0a4856948f1bf063fb6221",
+      "e7a4641f2ada4d3695808011d335c0ee",
+      "fba9c30d8cb9401694c5e698b80f7185",
+      "be60ff4a6a6e4110be7c3a92e384be1c",
+      "86c8a4cd55f744fab58a134ca5ba6382",
+      "1a3c27823ed1404499c3d73261d1cd60",
+      "40c265f00f724d958011b44dd753dc4f",
+      "41a41efbf0144136aa9e9a96d161c4d2",
+      "5f4d59e986c9461f894f2ed705a38960",
+      "18bda6b78f214e1ca6ff26a69d5360b3",
+      "00b89ae679b940de924fd772505c05d0",
+      "f8994de19a9e4397841700e1623077d6",
+      "7ae191f6484445ba94cecb02c29ff396",
+      "a7bc2abfa6b342c1a4bff0eca6e5b213",
+      "f5bfc77dfdb142ea91a3522e9d66fac4",
+      "40cb3ef19a3a4ebf850da62f4e27ce9c",
+      "9a2503789099461681826bab256ad4bc",
+      "db4fd7ea83c94f2aaa36281f5c7d3c11",
+      "886bc0b2cb114315a5f90146cf6e40e1",
+      "cbaa7e5ea08a438f941c729489ba9f1e",
+      "0f7475efb38d4d9ba15436a88e5f4f3f",
+      "e8885ab8e2f243b7ac86d38ca0ce1961",
+      "35b5eb1dcb2e41b5b984aed8a66dc03a",
+      "7ad1f157178b4ba2bea3a8e695a3ae6f",
+      "c8a80ec07b4841ed815a046b6bbdabc5",
+      "165b6a18d28c442c9007b94ed3c2bbfb",
+      "8816db53d1ff44998a2d0df32e554352",
+      "27b645bc5352422398dcaf91ca2263d3",
+      "587a1d8a82174b9186c7f18494d54271",
+      "e41a800939f6436292637895f990a8b6",
+      "11ba10462b64413681b4814f5c64a4f6",
+      "ab3a37af6f81479f9aa4ee581cc5ed87",
+      "3f3027b9906b4653a5670d108270e56e",
+      "266ef4e4b8a04931a86028f41c8dcf00",
+      "a521ae9e89ab4ead825f389601f83c6c",
+      "6c74a91d5438412e94cb90d5bc78d99a",
+      "939d40df37ce46e1a8ccc43f3530c5dc",
+      "52824846e6c6455b92ff5158aa57e5f9",
+      "59d206f0d2004679bf9d72f5eba99c9b",
+      "a785d0eb5e05447d82eb4ae7531e07ba",
+      "fcd7a96373d24015818e08a6ae3748ef",
+      "e1abda42534f4e8f9a28df04ae5d8fa8",
+      "61f31276182d4bd6bce5b845ac94809b",
+      "9a057482964b4d9295ebb387d3f0ca07",
+      "03269197ffd14aca8fec9478d3187c4a",
+      "8a302ea44da843299cfc2817e6829e4f",
+      "8af68db3bdfc412ab190c7eb15db0513",
+      "e631e64ed97f4a10950591e96c367cbe",
+      "ddd5c38dd8b84a11a27dfc62759ce371",
+      "909e9da8ff3b4f6094ae3925b2d644f2",
+      "ccf72b3bf9c145b1a472c42951d6e43e",
+      "c2dd67c0261e4742844a1d6635dd8364",
+      "3f6553dcd3764192890b4682e777bbc0",
+      "fce96626a6d44e3ab3f0a17a0abef543",
+      "1ba3a345a8e84d4686541a2663a8bad8",
+      "d36d40ecd58c4c8699c2e2e3d6bcd383",
+      "6934473b5ce346c8854a605b4aa20c90",
+      "9a6a8622b54a47bbbc9c9da6db483190",
+      "7d22c4949dcc40de948e3902f6c4c209",
+      "5d6cb1b268374f9992668f439ab37517",
+      "16a863298836401faf894fb09d05bb3c"
+    ],
+    "comment": "",
+    "decision": "pending"
+  },
+  {
+    "id": "screen-duration",
+    "hypothesis": "Больший бюджет обучения может повысить NDCG@10 некоторых моделей.",
+    "method": "18 запусков на F0 и полном train фолдов A и B. Внутренний Early Stopping и переобучение. Для L-BFGS проверена сходимость.",
+    "config": "configs/screen.yaml",
+    "results": [
+      {
+        "experiment": "screen-duration",
+        "model": "cat_yeti",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.28323476949193355
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.28028473032767465
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "cat_multi",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.27904103347539366
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.27767363621211694
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.27174578140969124
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "lgb_multi",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2691975792471352
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "lgb_xendcg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2649043571344418
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "lgb_lambda",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.2588399168920001
+      },
+      {
+        "experiment": "screen-duration",
+        "model": "xgb_ndcg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "6777d4ccbcb9",
+        "folds": "A+B",
+        "ndcg": 0.25237990245325337
+      }
+    ],
+    "mlflow_ids": [
+      "5b19a71ba442442c83f59909d5ba68dc",
+      "65015fe0233146f2bf5da9f284bd9a3a",
+      "8580cd36ea8242df9bc806108466f4a8",
+      "a796f8aa62ef40a4be7980b740824295",
+      "eee0a42a449948fcad3702389ddde9fa",
+      "62b38e63960b4ae9bf3c3cbf47db3117",
+      "268f9dedb9c9451d966ffbdabe05268e",
+      "a6f6aaf8660246eb9f62b38a3944494b",
+      "e34d8af85c9c45baa3985a36ef56ffef",
+      "2334276582be4d9b88114cbff4965663",
+      "25fcea26ab2b485da014ab4f0534a6ff",
+      "d85eaefde8c844978aea309c8fcf066a",
+      "b166b40853a54c79911afd37864971b6",
+      "06dd8223e3ad49f0abe45d8791341e6e",
+      "a3664595de1e4da884bced2433d5c73f",
+      "ddf7e9b48fb44c119ab75380e8053683",
+      "c031296adc3e4809ba8b322d13660f33",
+      "a094cdfb893f4c2787e4b5587dd6eb09"
+    ],
+    "comment": "",
+    "decision": "pending"
+  },
+  {
+    "id": "fe-cat-rankers",
+    "hypothesis": "Эффект новых групп признаков различается у YetiRank и CatBoostClassifier.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с F0 на одинаковых выдачах. Исследование завершено. Общая оценка A+B составила 0.297849 для CatBoostClassifier и 0.297609 для YetiRank.",
+    "config": "configs/experiments/fe-cat-rankers.yaml",
+    "results": [
+      {
+        "experiment": "fe-cat-rankers",
+        "model": "cat_multi",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "a351dc41e9e7",
+        "features": "F0+F1+F5+F7",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.297848910044417,
+        "contact_ndcg": 0.37271558601532734,
+        "delta_pctr": 0.02626513530732724,
+        "delta_baseline": 0.02626513530732724
+      },
+      {
+        "experiment": "fe-cat-rankers",
+        "model": "cat_yeti",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "a351dc41e9e7",
+        "features": "F0+F1+F5+F7",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.29760863404944576,
+        "contact_ndcg": 0.3776587776766738,
+        "delta_pctr": 0.026024859312355986,
+        "delta_baseline": 0.026024859312355986
+      }
+    ],
+    "mlflow_ids": [
+      "f3fb5be0284c4080b64ef756341c96be",
+      "a1e2cd83742b4d02ac4327ffc9ba8dcb",
+      "f9eebcc1129446af8f0bc5506b9e75fb",
+      "c9b28b7f8839415daf995a7d12d9724b"
+    ],
+    "comment": "",
+    "decision": "pending"
+  },
+  {
+    "id": "fe-f1",
+    "hypothesis": "Относительное положение объявления в выдаче меняет NDCG@10.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с F0 на одинаковых выдачах.",
+    "config": {
+      "features": [
+        "F0",
+        "F1"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f1",
+      "title": "fe-f1 — F0 + F1",
+      "hypothesis": "Относительное положение объявления в выдаче меняет NDCG@10.",
+      "models": {
+        "logistic": {
+          "params": {
+            "max_iter": 1000
+          }
+        },
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f1",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "b1267cd50f42",
+        "features": "F0+F1",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2850933657393077,
+        "contact_ndcg": 0.3604758747549046,
+        "delta_pctr": 0.013509591002217929,
+        "delta_baseline": 0.013509591002217929
+      },
+      {
+        "experiment": "fe-f1",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "b1267cd50f42",
+        "features": "F0+F1",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.28037784079591566,
+        "contact_ndcg": 0.3526441202046043,
+        "delta_pctr": 0.008794066058825932,
+        "delta_baseline": 0.008794066058825932
+      },
+      {
+        "experiment": "fe-f1",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "b1267cd50f42",
+        "features": "F0+F1",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.27600756277576016,
+        "contact_ndcg": 0.3472004874743401,
+        "delta_pctr": 0.0044237880386704285,
+        "delta_baseline": 0.0044237880386704285
+      }
+    ],
+    "mlflow_ids": [
+      "09a07bd95500493f97f35edefdb153e2",
+      "139ead579913449f9396a30992ec9bc9",
+      "19466b581ad849919ee09b76f1bbfee6",
+      "24369e676aea43fa93d2cfcce5533390",
+      "94891e23ba59495bafb36b7fa040e3a3",
+      "b8b8f32339324376b871e5fcbb2dbeac"
+    ],
+    "comment": "Прирост на деревьях. Для LR отдельно почти нейтральна, полезна в сочетании с F5.",
+    "decision": "accepted",
+    "updated": "2026-12-11T18:34:11.456659+03:00",
+    "comments": [
+      {
+        "comment": "Прирост на деревьях. Для LR отдельно почти нейтральна, полезна в сочетании с F5.",
+        "decision": "accepted",
+        "updated": "2026-12-11T18:34:11.456659+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f5",
+    "hypothesis": "Классическая текстовая релевантность добавляет сигнал к F0.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с F0 на одинаковых выдачах.",
+    "config": {
+      "features": [
+        "F0",
+        "F5"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f5",
+      "title": "fe-f5 — F0 + F5",
+      "hypothesis": "Классическая текстовая релевантность добавляет сигнал к F0.",
+      "models": {
+        "logistic": {
+          "params": {
+            "max_iter": 1000
+          }
+        },
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f5",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "57eed3382adb",
+        "features": "F0+F5",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.28560140511575616,
+        "contact_ndcg": 0.3619021216009356,
+        "delta_pctr": 0.014017630378666416,
+        "delta_baseline": 0.014017630378666416
+      },
+      {
+        "experiment": "fe-f5",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "57eed3382adb",
+        "features": "F0+F5",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2830829973778999,
+        "contact_ndcg": 0.3584084020186489,
+        "delta_pctr": 0.01149922264081012,
+        "delta_baseline": 0.01149922264081012
+      },
+      {
+        "experiment": "fe-f5",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "57eed3382adb",
+        "features": "F0+F5",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2812898511887462,
+        "contact_ndcg": 0.3361178757836741,
+        "delta_pctr": 0.009706076451656467,
+        "delta_baseline": 0.009706076451656467
+      }
+    ],
+    "mlflow_ids": [
+      "ecb2910acf7440dba646321ed95bd3a5",
+      "195bfe6e085042ed9559f3d50275383a",
+      "1ef4a664b83a4a2da776c1ce8d20562c",
+      "de93daabcb204ad48f56c1d24792f932",
+      "e3273092535a44eba517c370c2cc6327",
+      "41f1f26d9b2c44fb850834fae2984e91"
+    ],
+    "comment": "Классический NLP улучшил все три модели относительно F0.",
+    "decision": "accepted",
+    "updated": "2026-12-11T18:34:11.642321+03:00",
+    "comments": [
+      {
+        "comment": "Классический NLP улучшил все три модели относительно F0.",
+        "decision": "accepted",
+        "updated": "2026-12-11T18:34:11.642321+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f1-f5",
+    "hypothesis": "Относительные и текстовые признаки дополняют друг друга.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с F0 на одинаковых выдачах.",
+    "config": {
+      "features": [
+        "F0",
+        "F1",
+        "F5"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f1-f5",
+      "title": "fe-f1-f5 — F0 + F1 + F5",
+      "hypothesis": "Относительные и текстовые признаки дополняют друг друга.",
+      "models": {
+        "logistic": {
+          "params": {
+            "max_iter": 1000
+          }
+        },
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f1-f5",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "9069e7a79e27",
+        "features": "F0+F1+F5",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.29274169932105454,
+        "contact_ndcg": 0.37025673586994184,
+        "delta_pctr": 0.021157924583964784,
+        "delta_baseline": 0.021157924583964784
+      },
+      {
+        "experiment": "fe-f1-f5",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "9069e7a79e27",
+        "features": "F0+F1+F5",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.288315705320172,
+        "contact_ndcg": 0.36218672728624607,
+        "delta_pctr": 0.016731930583082207,
+        "delta_baseline": 0.016731930583082207
+      },
+      {
+        "experiment": "fe-f1-f5",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "9069e7a79e27",
+        "features": "F0+F1+F5",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.28174812348205774,
+        "contact_ndcg": 0.35499832970680334,
+        "delta_pctr": 0.010164348744968014,
+        "delta_baseline": 0.010164348744968014
+      }
+    ],
+    "mlflow_ids": [
+      "b9b4538d1b6b4c419bdcc55a34781544",
+      "9069363634e146b289a9dd4dce3e1f01",
+      "29832427f1004ff49e936593eb5fe00c",
+      "9e2c621821bf4568a8f0424a48e5eb95",
+      "528471c97a4942b1b21dc9a841455cc2",
+      "eec4615dd5624e14aa1e8175af928bcf"
+    ],
+    "comment": "Совместное использование F1 и F5 улучшило качество всех моделей.",
+    "decision": "accepted",
+    "updated": "2026-12-11T18:34:11.827058+03:00",
+    "comments": [
+      {
+        "comment": "Совместное использование F1 и F5 улучшило качество всех моделей.",
+        "decision": "accepted",
+        "updated": "2026-12-11T18:34:11.827058+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f1-f5-f7",
+    "hypothesis": "Относительная текстовая релевантность внутри выдачи добавляет сигнал к F0, F1 и F5.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с F0 на одинаковых выдачах.",
+    "config": {
+      "features": [
+        "F0",
+        "F1",
+        "F5",
+        "F7"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f1-f5-f7",
+      "title": "fe-f1-f5-f7 — F0 + F1 + F5 + F7",
+      "hypothesis": "Относительная текстовая релевантность внутри выдачи добавляет сигнал к F0, F1 и F5.",
+      "models": {
+        "logistic": {
+          "params": {
+            "max_iter": 1000
+          }
+        },
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f1-f5-f7",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "761010450217",
+        "features": "F0+F1+F5+F7",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2962730438237799,
+        "contact_ndcg": 0.3772375383629662,
+        "delta_pctr": 0.0246892690866901,
+        "delta_baseline": 0.0246892690866901
+      },
+      {
+        "experiment": "fe-f1-f5-f7",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "761010450217",
+        "features": "F0+F1+F5+F7",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2907899658637039,
+        "contact_ndcg": 0.3637364170228433,
+        "delta_pctr": 0.01920619112661416,
+        "delta_baseline": 0.01920619112661416
+      },
+      {
+        "experiment": "fe-f1-f5-f7",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "761010450217",
+        "features": "F0+F1+F5+F7",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2855100234931477,
+        "contact_ndcg": 0.360048671497975,
+        "delta_pctr": 0.013926248756057925,
+        "delta_baseline": 0.013926248756057925
+      }
+    ],
+    "mlflow_ids": [
+      "3851b539c871420a9891523d25fd269c",
+      "3416129472a2453f9cf46888b3d83a37",
+      "ffaaf82d7ad24c1bb9dd9c308400ed3c",
+      "52aee30782f444efb35d7e0e8a5efdf5",
+      "3d033b33abfc4d188f3e60dba5544707",
+      "47ffad6825a64ffba83daa5f6782a150"
+    ],
+    "comment": "F7 улучшила все три модели на обоих фолдах. Лучший NDCG 0.296273 у CatBoostRegressor.",
+    "decision": "accepted",
+    "updated": "2026-12-11T18:34:15.989364+03:00",
+    "comments": [
+      {
+        "comment": "F7 улучшила все три модели на обоих фолдах. Лучший NDCG 0.296273 у CatBoostRegressor.",
+        "decision": "accepted",
+        "updated": "2026-12-11T18:34:15.989364+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f2",
+    "hypothesis": "Нелинейные преобразования, взаимодействия и специальные значения добавляют сигнал к F0+F1+F5+F7.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с базовым набором и парный bootstrap.",
+    "config": {
+      "features": [
+        "F0",
+        "F1",
+        "F5",
+        "F7",
+        "F2"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f2",
+      "title": "FE-F2",
+      "hypothesis": "Нелинейные преобразования, взаимодействия и специальные значения добавляют сигнал к F0+F1+F5+F7.",
+      "models": {
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "resources": {
+        "memory_limit_gb": 24
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f2",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "88dbdf060533",
+        "features": "F0+F1+F5+F7+F2",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2969330736049819,
+        "contact_ndcg": 0.3786120988078933,
+        "delta_pctr": 0.0253492988678921,
+        "delta_baseline": 0.0253492988678921
+      },
+      {
+        "experiment": "fe-f2",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "88dbdf060533",
+        "features": "F0+F1+F5+F7+F2",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.28752136342527745,
+        "contact_ndcg": 0.3646520656611691,
+        "delta_pctr": 0.01593758868818776,
+        "delta_baseline": 0.01593758868818776
+      }
+    ],
+    "mlflow_ids": [
+      "5d7a6516629f4f1dbe880ab2288e9333",
+      "b7e838d8503b48478660fda79717cc70",
+      "f295855bbfa84918af9dc6807e4613c1",
+      "31a7ebafac6f4e93a97fbd04093e38fa"
+    ],
+    "comment": "Наблюдается небольшой прирост регрессионных моделей. Независимая статистическая значимость F2 не установлена.",
+    "decision": "pending",
+    "updated": "2026-12-11T20:17:19.419197+03:00",
+    "comments": [
+      {
+        "comment": "Наблюдается небольшой прирост регрессионных моделей. Независимая статистическая значимость F2 не установлена.",
+        "decision": "pending",
+        "updated": "2026-12-11T20:17:19.419197+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f3",
+    "hypothesis": "Концентрация, давность и соответствие персональной цене добавляют сигнал к F0+F1+F5+F7.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с базовым набором и парный bootstrap.",
+    "config": {
+      "features": [
+        "F0",
+        "F1",
+        "F5",
+        "F7",
+        "F3"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f3",
+      "title": "FE-F3",
+      "hypothesis": "Концентрация, давность и соответствие персональной цене добавляют сигнал к F0+F1+F5+F7.",
+      "models": {
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "resources": {
+        "memory_limit_gb": 24
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f3",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "58fd6163b2e0",
+        "features": "F0+F1+F5+F7+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.29724282828699683,
+        "contact_ndcg": 0.375260555290165,
+        "delta_pctr": 0.02565905354990705,
+        "delta_baseline": 0.02565905354990705
+      },
+      {
+        "experiment": "fe-f3",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "58fd6163b2e0",
+        "features": "F0+F1+F5+F7+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.28912465309926094,
+        "contact_ndcg": 0.3594409751345377,
+        "delta_pctr": 0.017540878362171174,
+        "delta_baseline": 0.017540878362171174
+      }
+    ],
+    "mlflow_ids": [
+      "5728899146e24ac6b4ec3fca7eb67e1c",
+      "677d92cd8bf74bf4bc9e1740df9cd413",
+      "cde8c1aa224743b7a82e1eef3aa1c17b",
+      "00bbe819e9d441cb89974fe6001bcecc"
+    ],
+    "comment": "LightGBM: delta=0.003615, CI95=[0.000832,0.006316]. Положительный эффект на обоих фолдах.",
+    "decision": "accepted",
+    "updated": "2026-12-11T20:17:19.613179+03:00",
+    "comments": [
+      {
+        "comment": "LightGBM: delta=0.003615, CI95=[0.000832,0.006316]. Положительный эффект на обоих фолдах.",
+        "decision": "accepted",
+        "updated": "2026-12-11T20:17:19.613179+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f2-f3",
+    "hypothesis": "F2 и F3 вместе меняют качество относительно каждого отдельного блока.",
+    "method": "Фолды A и B, seed 42, полный train. Сравнение с базовым набором и парный bootstrap.",
+    "config": {
+      "features": [
+        "F0",
+        "F1",
+        "F5",
+        "F7",
+        "F2",
+        "F3"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f2-f3",
+      "title": "FE-F2-F3",
+      "hypothesis": "F2 и F3 вместе меняют качество относительно каждого отдельного блока.",
+      "models": {
+        "cat_reg": {
+          "by_fold": {
+            "A": {
+              "iterations": 281
+            },
+            "B": {
+              "iterations": 160
+            }
+          }
+        },
+        "lgb_reg": {
+          "params": {
+            "iterations": 80
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "resources": {
+        "memory_limit_gb": 24
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f2-f3",
+        "model": "cat_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "5d1c7d40269c",
+        "features": "F0+F1+F5+F7+F2+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.29730380197198925,
+        "contact_ndcg": 0.37365942478532715,
+        "delta_pctr": 0.025720027234899467,
+        "delta_baseline": 0.025720027234899467
+      },
+      {
+        "experiment": "fe-f2-f3",
+        "model": "lgb_reg",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "5d1c7d40269c",
+        "features": "F0+F1+F5+F7+F2+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.28872357655617814,
+        "contact_ndcg": 0.3621437894713243,
+        "delta_pctr": 0.017139801819088387,
+        "delta_baseline": 0.017139801819088387
+      }
+    ],
+    "mlflow_ids": [
+      "a3f89a838f2b41d799d0e0153a1f354f",
+      "55baa2b5736b4bb893f5235199c57bff",
+      "d026772484374b8bb48f659601ba1b0c",
+      "ddb8f82e7704485581b00dc642e3a63b"
+    ],
+    "comment": "CatBoostRegressor: delta=0.001031, CI95=[-0.001497,0.003349]. Полный набор сохранён по наблюдаемой метрике.",
+    "decision": "pending",
+    "updated": "2026-12-11T20:17:19.806673+03:00",
+    "comments": [
+      {
+        "comment": "CatBoostRegressor: delta=0.001031, CI95=[-0.001497,0.003349]. Полный набор сохранён по наблюдаемой метрике.",
+        "decision": "pending",
+        "updated": "2026-12-11T20:17:19.806673+03:00"
+      }
+    ]
+  },
+  {
+    "id": "fe-f2-f3-finalists",
+    "hypothesis": "Нелинейные и персональные признаки меняют NDCG@10.",
+    "method": "Временная валидация на фолдах из конфигурации.",
+    "config": {
+      "features": [
+        "F0",
+        "F1",
+        "F5",
+        "F7",
+        "F2",
+        "F3"
+      ],
+      "folds": [
+        "A",
+        "B"
+      ],
+      "fractions": [
+        1.0
+      ],
+      "seed": 42,
+      "threads": 4,
+      "baseline": "pctr",
+      "id": "fe-f2-f3-finalists",
+      "title": "FE-F2-F3-FINALISTS",
+      "hypothesis": "Нелинейные и персональные признаки меняют NDCG@10.",
+      "models": {
+        "cat_yeti": {
+          "params": {
+            "iterations": 80
+          }
+        },
+        "cat_multi": {
+          "by_fold": {
+            "A": {
+              "iterations": 200
+            },
+            "B": {
+              "iterations": 400
+            }
+          }
+        },
+        "logistic": {
+          "params": {
+            "max_iter": 1000
+          }
+        }
+      },
+      "early_stopping": {
+        "enabled": false,
+        "patience": 50,
+        "inner_fraction": 0.1
+      },
+      "save": {
+        "predictions": true,
+        "weights": false
+      },
+      "cache": {
+        "directory": "data/processed",
+        "verify": true,
+        "features": true
+      },
+      "resources": {
+        "memory_limit_gb": 24
+      },
+      "nlp": {
+        "batch_size": 4096,
+        "word_limit": 60000,
+        "char_limit": 80000
+      }
+    },
+    "results": [
+      {
+        "experiment": "fe-f2-f3-finalists",
+        "model": "cat_multi",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "c638eb6b3ca1",
+        "features": "F0+F1+F5+F7+F2+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.29886564745167316,
+        "contact_ndcg": 0.374766886719119,
+        "delta_pctr": 0.02728187271458338,
+        "delta_baseline": 0.02728187271458338
+      },
+      {
+        "experiment": "fe-f2-f3-finalists",
+        "model": "cat_yeti",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "c638eb6b3ca1",
+        "features": "F0+F1+F5+F7+F2+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.2972077783634069,
+        "contact_ndcg": 0.38031667600670926,
+        "delta_pctr": 0.025624003626317098,
+        "delta_baseline": 0.025624003626317098
+      },
+      {
+        "experiment": "fe-f2-f3-finalists",
+        "model": "logistic",
+        "fraction": 1.0,
+        "variant": 1,
+        "version": "c638eb6b3ca1",
+        "features": "F0+F1+F5+F7+F2+F3",
+        "axes": {},
+        "folds": "A+B",
+        "ndcg": 0.29481265950905317,
+        "contact_ndcg": 0.3708198078765145,
+        "delta_pctr": 0.02322888477196338,
+        "delta_baseline": 0.02322888477196338
+      }
+    ],
+    "mlflow_ids": [
+      "e83ec111d66d4873af157afd3abff096",
+      "6eadceb90cf946d89ff447984c8cb427",
+      "6be3e960b31247a2a215ca5ca8e09994",
+      "083023d0a39f47dea3f63946261b28b9",
+      "ff40f5cbb42c46f2a45b0ec8bbb11b3b",
+      "6b35afd81f8d4610bf90e7ee469b4833"
+    ],
+    "comment": "LR: значимый прирост на A и B, combined delta=0.004023. CBC: положительный, но незначимый эффект. YetiRank: значимый эффект не обнаружен.",
+    "decision": "accepted",
+    "updated": "2026-12-11T20:17:20.695529+03:00",
+    "comments": [
+      {
+        "comment": "LR: значимый прирост на A и B, combined delta=0.004023. CBC: положительный, но незначимый эффект. YetiRank: значимый эффект не обнаружен.",
+        "decision": "accepted",
+        "updated": "2026-12-11T20:17:20.695529+03:00"
+      }
+    ]
+  }
+]

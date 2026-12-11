@@ -1,0 +1,27 @@
+# Proposed after review. No command starts training from this file.
+folds:
+  dev_2: {train_days: [0], validation_day: 2}
+  dev_3: {train_days: [0, 1], validation_day: 3}
+  control_4: {train_days: [0, 1, 2], validation_day: 4}
+  gap_stress: {train_days: [0], validation_day: 4}
+selection_folds: [dev_2, dev_3]
+screen:
+  fraction_of_train_searches: 0.30
+  iterations: 80
+  seed: 42
+  candidates: [cat_yeti, cat_multi, cat_reg, logistic, lgb_reg, lgb_multi, lgb_lambda, lgb_xendcg, xgb_ndcg]
+  first_blocks: [raw15, relative]
+  next_blocks: [lexical, bm25, tfidf_word, tfidf_char, personal, exposure_history, semantic]
+  controls: [pctr, constant]
+evaluation:
+  metric: ndcg_at_10
+  aggregation: macro_over_positive_searches
+  paired_bootstrap_draws: 2000
+  seed: 42
+optuna:
+  direction: maximize
+  sampler: TPE
+  seed: 42
+  n_jobs: 1
+  trials_per_finalist: 20
+  storage: sqlite:///artifacts/optuna.db

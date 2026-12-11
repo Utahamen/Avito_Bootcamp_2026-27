@@ -1,0 +1,27 @@
+id: logistic-f0
+title: logistic F0
+hypothesis: Выбранные настройки дают воспроизводимый ориентир качества F0.
+models:
+  logistic:
+    params:
+      max_iter: 1000
+features:
+- F0
+folds:
+- A
+- B
+fractions:
+- 1.0
+seed: 42
+threads: 4
+early_stopping:
+  enabled: false
+  patience: 50
+  inner_fraction: 0.1
+save:
+  predictions: true
+  weights: false
+cache:
+  directory: data/processed
+  verify: true
+baseline: pctr

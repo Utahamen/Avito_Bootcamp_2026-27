@@ -1,0 +1,121 @@
+"""Build and cache feature matrices without passing labels to feature code."""
+
+import hashlib
+import json
+from pathlib import Path
+from uuid import uuid4
+
+import polars as pl
+
+from .data import KEY
+from .features import BASE
+from .personal import ALIASES, BLOCKS, INPUTS, fit_priors, transform
+from .relative import F1, F7, f1, f7
+from .runtime import digest
+from .text_features import F5, TextFeatures
+
+GROUPS = {"F0": BASE, "F1": F1, "F5": F5, "F7": F7} | {
+    g: [f"{g.lower()}_{x}" for x in cols] for g, cols in BLOCKS.items()
+}
+
+
+def keys_digest(frame, names):
+    return hashlib.sha256(frame.select(names).hash_rows(seed=42).to_numpy().tobytes()).hexdigest()
+
+
+class FeaturePipeline:
+    def __init__(self, config, identity, row):
+        self.groups = config["features"]
+        self.settings = config["nlp"]
+        self.directory = Path(config["cache"]["directory"]) / "features"
+        self.cache = config["cache"]["features"]
+        expanded = list(dict.fromkeys(b for g in self.groups for b in ALIASES.get(g, (g,))))
+        self.columns = [col for g in expanded for col in GROUPS[g]]
+        self.personal = [g for g in expanded if g in BLOCKS]
+        self.core = [g for g in self.groups if g in {"F1", "F5", "F7"}]
+        self.context = {
+            "data": identity["data_sha256"],
+            "code": ":".join(
+                digest(Path(__file__).with_name(p)) for p in ("relative.py", "text_features.py")
+            ),
+            "fold": row["fold"],
+            "fraction": row["fraction"],
+            "seed": config["seed"],
+            "nlp": self.settings,
+            "groups": self.core,
+        }
+        self.legacy = identity.get("legacy_feature_code", [])
+        self.events = []
+
+    def transform_parts(self, train, **parts):
+        """Use only the supplied training partition to fit TF-IDF and BM25."""
+        output = self.core_parts(train, **parts)
+        if self.personal:
+            priors = (
+                fit_priors(train.select("search_id", *INPUTS))
+                if "F3_SMOOTH" in self.personal
+                else None
+            )
+            for role, frame in output.items():
+                block = transform(frame.select("search_id", *INPUTS), self.personal, priors)
+                output[role] = frame.hstack(
+                    block.select(c for g in self.personal for c in GROUPS[g])
+                )
+        return output
+
+    def core_parts(self, train, **parts):
+        additions = [c for g in self.core for c in GROUPS[g]]
+        if not additions:
+            return {"train": train, **parts}
+        ids = train.select("search_id").unique().sort("search_id")
+        input_cols = [*KEY, "price", "pctr", "item_age_days", "category", "location_id"]
+        if "F5" in self.groups:
+            input_cols += ["query", "title"]
+        context = self.context | {
+            "fit_ids": keys_digest(ids, ["search_id"]),
+            "fit_rows": keys_digest(train, input_cols),
+        }
+        fitted = None
+        output = {}
+        for role, frame in {"train": train, **parts}.items():
+            context_key = context | {"transform_rows": keys_digest(frame, input_cols)}
+            key = hashlib.sha256(json.dumps(context_key, sort_keys=True).encode()).hexdigest()
+            path = self.directory / f"{key}.parquet"
+            feature_data = None
+            if self.cache and not path.exists():
+                for version in self.legacy:
+                    old_key = hashlib.sha256(
+                        json.dumps(context_key | {"code": version}, sort_keys=True).encode()
+                    ).hexdigest()
+                    candidate = self.directory / f"{old_key}.parquet"
+                    if candidate.exists():
+                        key, path = old_key, candidate
+                        break
+            if self.cache and path.exists():
+                feature_data = pl.read_parquet(path)
+                if feature_data.columns != [*KEY, *additions] or not feature_data.select(
+                    KEY
+                ).equals(frame.select(KEY)):
+                    raise ValueError(f"Feature cache keys or schema mismatch: {path}")
+            self.events.append({"part": role, "key": key, "hit": feature_data is not None})
+            if feature_data is None:
+                features = frame.select(input_cols)
+                if "F1" in self.groups:
+                    features = f1(features)
+                if "F5" in self.groups:
+                    if fitted is None:
+                        fitted = TextFeatures(train.select("query", "title"), self.settings)
+                    features = fitted.transform(features)
+                if "F7" in self.groups:
+                    features = f7(features)
+                feature_data = features.select(*KEY, *additions)
+                if self.cache:
+                    self.directory.mkdir(parents=True, exist_ok=True)
+                    tmp = self.directory / f"{key}.{uuid4().hex}.tmp"
+                    try:
+                        feature_data.write_parquet(tmp, compression="zstd")
+                        tmp.replace(path)
+                    finally:
+                        tmp.unlink(missing_ok=True)
+            output[role] = frame.hstack(feature_data.select(additions))
+        return output
