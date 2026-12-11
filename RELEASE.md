@@ -15,6 +15,8 @@ $ReleaseOut = 'D:/ltr-release-01'
 
 ## Контрольная оценка
 
+Результаты восстановления RELEASE-02 и диагностика Logistic Regression приведены в [отчёте](reports/release-02/README.md).
+
 ```powershell
 uv run --locked experiment release control --config $ReleaseConfig --out $ReleaseOut
 uv run --locked experiment release compare --config $ReleaseConfig --out $ReleaseOut
@@ -30,6 +32,28 @@ uv run --locked experiment release compare --config $ReleaseConfig --out $Releas
 | `cat-classifier` | CatBoostClassifier на 229 признаках |
 
 Можно ограничить контроль одним кандидатом через `--candidate`. Во всей серии четыре кандидата используют шесть уникальных моделей. Хеш обучающей конфигурации учитывает данные, дни, признаки, их порядок, objective, параметры, seed, код и версии библиотек. Повторный запуск с тем же `--out` пропускает уже проверенные компоненты и прогнозы. При изменении плана используйте новый каталог.
+
+### Частичный контроль и безопасное продолжение
+
+Чтобы восстановить доступные оценки без обучения и без записи в исходный каталог, выполните:
+
+```powershell
+$ReleaseConfig = 'configs/release/release-01.yaml'
+$OldControl = 'D:/ltr-release-01'
+$NewControl = 'D:/ltr-release-02'
+uv run --locked experiment release control --config $ReleaseConfig --out $NewControl --reuse-from $OldControl --reuse-only
+uv run --locked experiment release compare --config $ReleaseConfig --out $NewControl
+```
+
+Для выбранного поднабора укажите `--candidate` несколько раз. Следующая команда по запросу пользователя досчитывает Transfer, используя подтверждённые прогнозы CatBoost и запуская только недостающие компоненты:
+
+```powershell
+uv run --locked experiment release control --config $ReleaseConfig --out $NewControl --reuse-from $OldControl --candidate transfer-b --continue-on-error
+```
+
+При `--continue-on-error` ошибка модели попадает в отчёт, и доступные кандидаты продолжают рассчитываться. Ансамбль формируется только при наличии всех активных компонентов. Неполные кандидаты получают `PARTIAL` или `FAILED`, их метрика остаётся пустой. `control/status.json` учитывает весь набор из YAML. Код выхода 1 указывает, что не все выбранные кандидаты завершились. При восстановлении трёх доступных кандидатов без Transfer общий контроль сохраняет статус `PARTIAL`.
+
+Обычная идентичность компонента включает весь хеш исходников и lockfile. Изменение кода, конфигурации или данных не превращает старый артефакт в артефакт нового плана. `--reuse-from` — отдельный режим чтения. Он восстанавливает точный хеш чистого старого Git-коммита, проверяет версии Python и библиотек, данные, временное окно и параметры. Для CatBoost сверяется код общей подготовки и его ветви fit. Затем проверяются оригинальные манифесты, SHA‑256 модели и прогнозов, ключи и метки дня 4. Старые файлы и хеши не изменяются. Если доказательство совместимости не проходит, CatBoost из указанного источника не подменяется повторным обучением. Источник, коммит и исходный ключ компонента сохраняются в новой записи. Мост предназначен только для чтения контрольных прогнозов CatBoost.
 
 Файл `fit.json` для компонента содержит параметры обученной модели и хеш обучающих строк после отбора дней. Хеш вычисляется по упорядоченным строкам через Polars с фиксированным seed, поэтому версия Polars входит в план.
 

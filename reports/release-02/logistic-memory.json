@@ -1,0 +1,73 @@
+{
+  "pilot": {
+    "train_days": [
+      0,
+      1,
+      2
+    ],
+    "fraction_searches": 0.02,
+    "rows": 39104,
+    "numeric_input": 227,
+    "numeric_output": 265,
+    "missing_indicators": 38,
+    "all_empty_numeric": 0,
+    "onehot_width": 1104,
+    "onehot_width_in_pilot_alone": 304,
+    "categorical_vocabulary_scope": "all control train rows",
+    "csr_format": "csr",
+    "value_dtype": "float64",
+    "index_dtype": "int32",
+    "nnz": 10166992,
+    "nnz_per_row": 259.9987725040917,
+    "observed_density": 0.1899187527422145,
+    "csr_actual_array_bytes": 122160324,
+    "peak_process_commit_bytes": 1299689472,
+    "seconds_feature_and_design": 2.389452900039032
+  },
+  "estimates": [
+    {
+      "scope": "control",
+      "rows": 1965827,
+      "categories": 42,
+      "locations": 1062,
+      "onehot_width": 1104,
+      "columntransformer_density_at_pilot_width": 0.19503287070854639,
+      "columntransformer_density_at_max_width": 0.2926829268292683,
+      "old_argsort_int64_bytes": 3569941832,
+      "float32_input_bytes": 1800697532,
+      "csr_expected_data_index_ptr_bytes": 6141214595,
+      "csr_reserved_at_pilot_width_bytes": 6306373020,
+      "two_dense_solver_N_by_3_bytes": 94359696
+    },
+    {
+      "scope": "final",
+      "rows": 3241272,
+      "categories": 42,
+      "locations": 1332,
+      "onehot_width": 1374,
+      "columntransformer_density_at_pilot_width": 0.16290420988407567,
+      "columntransformer_density_at_max_width": 0.24945295404814005,
+      "old_argsort_int64_bytes": 5886149952,
+      "float32_input_bytes": 2969005152,
+      "csr_expected_data_index_ptr_bytes": 10125685988,
+      "csr_reserved_at_pilot_width_bytes": 10398000580,
+      "two_dense_solver_N_by_3_bytes": 155581056
+    }
+  ],
+  "fit_smoke": {
+    "train_rows": 9850,
+    "validation_rows": 1313,
+    "maximum_absolute_probability_difference": 0.0,
+    "max_iter": 20,
+    "new_fit_seconds": 0.14988090004771948,
+    "old_fit_seconds": 0.23676200001500547,
+    "train_days": [
+      0,
+      1,
+      2
+    ],
+    "fit_search_fraction": 0.005,
+    "serialized_inference_identical": true,
+    "combined_process_peak_bytes": 1080324096
+  }
+}

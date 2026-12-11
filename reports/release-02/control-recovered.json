@@ -1,0 +1,140 @@
+{
+  "status": "PARTIAL",
+  "created_at": "2026-12-11T20:39:59.165693+00:00",
+  "git_commit": "4c0e13a416e2bbed2fbddffdb83210b607301608",
+  "train_days": [
+    0,
+    1,
+    2
+  ],
+  "gap_day": 3,
+  "validation_day": 4,
+  "data": {
+    "raw_sha256": "fa744dbefb700509a3905f1f2f768541f71368846681ffa4083a590fe2b467d8",
+    "parquet_sha256": "5382d74045cdb74c500aecd76fa2757fe00266d4f45c9cc3fca3e256cb1e3d5c"
+  },
+  "config_sha256": "5b9eada4898178ff8f42de4c360e0e1b1ff0e8be3bfd8bcecc0577ff0ed5ea1e",
+  "baseline": "cat-classifier",
+  "rows": 646811,
+  "positive_searches": 6397,
+  "contact_searches": 281,
+  "components": {
+    "cat-classifier": {
+      "metrics": {
+        "ndcg": 0.30030055479842854,
+        "contact_ndcg": 0.34825826720671965,
+        "no_contact_ndcg": 0.29809713472211563
+      },
+      "status": "FINISHED",
+      "model_sha256": "384baf8094b16fcbc0fdba5186499e9b04ac192f0b4a90f005d48ead1c88e216",
+      "prediction_sha256": "ce6c6fed360a40c3c23c3795d05cbb14132ec37cc8633a16195bc10720f96829",
+      "component_key": "62843cb5880e55c922a825a403741601743cdd95cffdf390d2ad8413d5f10fb2"
+    },
+    "cat-idcg": {
+      "metrics": {
+        "ndcg": 0.2969771654413813,
+        "contact_ndcg": 0.34474474873492356,
+        "no_contact_ndcg": 0.29478248085905867
+      },
+      "status": "FINISHED",
+      "model_sha256": "7ce4867d75d713aeaccc0e51f6ec25dace633872f40950909ffe82adda445c6e",
+      "prediction_sha256": "f15df888849739185afe29e568380643f2de15a3bec4fc11dc621678d192a3dc",
+      "component_key": "7c9b43162543f6631947a87f1f5999f018eab6e4f84cbc11063bfdb12b41d601"
+    },
+    "cat-reg": {
+      "metrics": {
+        "ndcg": 0.2959883924540645,
+        "contact_ndcg": 0.359742836257043,
+        "no_contact_ndcg": 0.2930591905723384
+      },
+      "status": "FINISHED",
+      "model_sha256": "f41ef13b1b0317b7574e1ebba897e28743e09eaa51a276496fdf6bb801e9cdf5",
+      "prediction_sha256": "7b344263a820a3e1436f1d5767df66edfe4f706bf279489336d2ee67d19bfb0f",
+      "component_key": "a2636a2ce3c82ef5209b73280a7af40d1ed338f7bd5791e901a31459ac79a28d"
+    },
+    "yeti": {
+      "metrics": {
+        "ndcg": 0.29757173761148253,
+        "contact_ndcg": 0.3471243460860104,
+        "no_contact_ndcg": 0.295295039936312
+      },
+      "status": "FINISHED",
+      "model_sha256": "30aa480b63fcee279cccb2d13e7ff9bd44503b109a21296c9709a4b2d1691f71",
+      "prediction_sha256": "f9921dc2656bc334507d8b112968f5b965ef0c900dd4fd3a408d287c6394bbc5",
+      "component_key": "d9aea2ae9534e1ca81e63b4fdd08cb2296cc7cadaff908a6a7f5087c6d0b922e"
+    }
+  },
+  "candidates": {
+    "cat-classifier": {
+      "status": "FINISHED",
+      "metrics": {
+        "ndcg": 0.30030055479842854,
+        "contact_ndcg": 0.34825826720671965,
+        "no_contact_ndcg": 0.29809713472211563
+      },
+      "vs_cat_classifier": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "contact_vs_cat_classifier": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "extended-a": {
+      "status": "FINISHED",
+      "metrics": {
+        "ndcg": 0.29929278546035804,
+        "contact_ndcg": 0.35378198477535244,
+        "no_contact_ndcg": 0.2967892758123015
+      },
+      "vs_cat_classifier": {
+        "delta": -0.00100776933807053,
+        "low": -0.0030705505883736675,
+        "high": 0.0010699417441499806
+      },
+      "contact_vs_cat_classifier": {
+        "delta": 0.00552371756863286,
+        "low": -0.003967572774698818,
+        "high": 0.015321854962207742
+      }
+    },
+    "pairs-ab": {
+      "status": "FINISHED",
+      "metrics": {
+        "ndcg": 0.2993351227838495,
+        "contact_ndcg": 0.34731892960914695,
+        "no_contact_ndcg": 0.2971305037979259
+      },
+      "vs_cat_classifier": {
+        "delta": -0.0009654320145790711,
+        "low": -0.003036948892854044,
+        "high": 0.0010437189518706957
+      },
+      "contact_vs_cat_classifier": {
+        "delta": -0.0009393375975726793,
+        "low": -0.009238530701594977,
+        "high": 0.007653280347191484
+      }
+    },
+    "transfer-b": {
+      "status": "PARTIAL",
+      "metrics": null,
+      "missing_components": [
+        "logistic",
+        "lgb-conditional-3"
+      ]
+    }
+  },
+  "bootstrap": {
+    "draws": 3000,
+    "seed": 42
+  },
+  "pctr": {
+    "ndcg": 0.2635636164993221,
+    "contact_ndcg": 0.31543994672232345,
+    "no_contact_ndcg": 0.2611801552840403
+  }
+}

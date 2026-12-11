@@ -27,8 +27,27 @@ def register(commands):
             type=Path,
             help="Local directory for models, scores and manifests",
         )
-        if name != "compare":
-            p.add_argument("--candidate", required=name != "control")
+        if name == "control":
+            p.add_argument(
+                "--candidate", action="append", help="Select a candidate; repeat for a subset"
+            )
+            p.add_argument(
+                "--continue-on-error",
+                action="store_true",
+                help="Write complete candidates and record missing components",
+            )
+            p.add_argument(
+                "--reuse-from",
+                type=Path,
+                help="Verify and read completed historical CatBoost predictions from this release",
+            )
+            p.add_argument(
+                "--reuse-only",
+                action="store_true",
+                help="Recover available predictions without fitting or predicting",
+            )
+        elif name != "compare":
+            p.add_argument("--candidate", required=True)
         if name == "infer":
             p.add_argument(
                 "--recompute", action="store_true", help="Recompute scores using saved models"
@@ -119,7 +138,7 @@ def make_plan(cfg, path, root, mode, write):
     _, train_hash = prepared(cfg, "train")
     plan = {
         "mode": mode,
-        "windows": WINDOWS[mode][:2],
+        "windows": list(WINDOWS[mode][:2]),
         "config_sha256": config_sha,
         "code_sha256": code,
         "libraries": libs,
@@ -263,6 +282,7 @@ def write_results(cfg, plan, root, mode, candidates, runs, peak):
                     "fit_identity": runs[k]["job"]["fit_identity"],
                     "fit": runs[k]["fit"] or read_json(runs[k]["directory"] / "fit.json"),
                     "prediction": runs[k]["prediction"],
+                    "provenance": runs[k].get("provenance"),
                 }
                 for k in selected["order"]
             },
@@ -272,7 +292,9 @@ def write_results(cfg, plan, root, mode, candidates, runs, peak):
             raise ValueError("Non-finite ensemble predictions")
         if mode == "control":
             groups = per_search(scores)
-            result.update(metrics=summarize(groups), positive_searches=len(groups))
+            result.update(
+                status="FINISHED", metrics=summarize(groups), positive_searches=len(groups)
+            )
             sha = write_binary(folder, name + "-groups.parquet", groups.write_parquet)
         else:
             sha = write_binary(folder, name + "-scores.parquet", scores.write_parquet)
@@ -284,6 +306,129 @@ def write_results(cfg, plan, root, mode, candidates, runs, peak):
             print(name, json.dumps(result["metrics"]))
         else:
             print(folder / (name + "-scores.parquet"))
+
+
+def existing_predictions(directory, job):
+    fit_record = verified_artifact(directory, "fit.json", "model.joblib", job["fit_identity"])
+    if fit_record is None:
+        return None
+    expected = job["prediction_identity"] | {"model_sha256": fit_record["sha256"]}
+    name = job["prediction_name"]
+    prediction = verified_artifact(directory, name + ".json", name + ".parquet", expected)
+    if prediction is None:
+        return None
+    return {"directory": directory, "job": job, "fit": fit_record, "prediction": prediction}
+
+
+def write_control_candidates(cfg, plan, root, candidates, runs, errors, peak, *, keep_going):
+    from polars.exceptions import PolarsError
+
+    folder = root / "candidates"
+    folder.mkdir(exist_ok=True)
+    for candidate in candidates:
+        required = cfg["candidates"][candidate]["order"]
+        missing = [name for name in required if name not in runs]
+        if missing:
+            row = {
+                "candidate": candidate,
+                "mode": "control",
+                "config_sha256": plan["config_sha256"],
+                "status": "PARTIAL" if len(missing) < len(required) else "FAILED",
+                "metrics": None,
+                "missing_components": missing,
+                "component_errors": {k: errors.get(k, "Not available") for k in missing},
+            }
+        else:
+            try:
+                write_results(cfg, plan, root, "control", [candidate], runs, peak)
+                continue
+            except (OSError, ValueError, PolarsError) as error:
+                if not keep_going:
+                    raise
+                row = {
+                    "candidate": candidate,
+                    "mode": "control",
+                    "config_sha256": plan["config_sha256"],
+                    "status": "FAILED",
+                    "metrics": None,
+                    "missing_components": [],
+                    "error": str(error),
+                }
+        write_json(folder / (candidate + ".json"), row)
+        print(candidate, row["status"], row["missing_components"])
+    states = {}
+    for name in cfg["candidates"]:
+        path = folder / (name + ".json")
+        status = "NOT_RUN"
+        if path.is_file():
+            saved = read_json(path)
+            if saved["config_sha256"] == plan["config_sha256"]:
+                status = saved.get("status", "FINISHED" if saved.get("metrics") else "FAILED")
+                if status == "FINISHED":
+                    artifact = folder / (name + "-groups.parquet")
+                    if not artifact.is_file() or digest(artifact) != saved["sha256"]:
+                        raise ValueError(
+                            f"Control metrics file failed SHA-256 verification for {name}"
+                        )
+        states[name] = status
+    finished = sum(s == "FINISHED" for s in states.values())
+    status = (
+        "FINISHED"
+        if finished == len(states)
+        else "PARTIAL"
+        if finished or "PARTIAL" in states.values()
+        else "FAILED"
+    )
+    write_json(
+        root / "status.json",
+        {"status": status, "selected_candidates": candidates, "candidates": states},
+    )
+    print("control", status)
+    return states
+
+
+def run_control(args, cfg, plan, root, peak):
+    from polars.exceptions import PolarsError
+
+    from .release_recovery import CAT_MODELS, HistoricalControl
+
+    candidates = list(dict.fromkeys(args.candidate or cfg["candidates"]))
+    if set(candidates) - set(cfg["candidates"]):
+        raise ValueError(f"Unknown control candidates: {set(candidates) - set(cfg['candidates'])}")
+    data = (Path(cfg["parquet"]).resolve() / "train.parquet", plan["train_hashes"])
+    if args.reuse_from is not None and (args.reuse_from.resolve() / "control") == root:
+        raise ValueError("Historical control must be read from a different directory")
+    bridge = HistoricalControl(args.reuse_from, plan, data) if args.reuse_from is not None else None
+    required = list(dict.fromkeys(k for n in candidates for k in cfg["candidates"][n]["order"]))
+    runs, errors = {}, {}
+    keep_going = args.continue_on_error or args.reuse_only
+    for name in required:
+        try:
+            directory, job = component_job(cfg, plan, "control", name, root, data)
+            record = existing_predictions(directory, job)
+            if record is None and bridge is not None and job["component"]["model"] in CAT_MODELS:
+                record = bridge.use(cfg, plan, root, name)
+            if record is None:
+                if args.reuse_only:
+                    raise ValueError(
+                        "No compatible saved prediction; training disabled by --reuse-only"
+                    )
+                record = {
+                    "directory": directory,
+                    "job": job,
+                    "fit": worker(directory, job, "fit"),
+                    "prediction": worker(directory, job, "predict"),
+                }
+            runs[name] = record
+        except (OSError, ValueError, PolarsError) as error:
+            errors[name] = str(error)
+            print(f"{name}: {error}", file=sys.stderr)
+            if not keep_going:
+                raise
+    states = write_control_candidates(
+        cfg, plan, root, candidates, runs, errors, peak, keep_going=keep_going
+    )
+    return int(any(states[k] != "FINISHED" for k in candidates))
 
 
 def verify_or_package(cfg, plan, root, name, action):
@@ -403,11 +548,23 @@ def run(args):
             paths = sorted((root / "candidates").glob("*.json"))
             if not paths:
                 raise ValueError("No control results. Run control first.")
+            if (root / "status.json").exists():
+                print("control", read_json(root / "status.json")["status"])
             for path in paths:
                 row = read_json(path)
-                print(row["candidate"], json.dumps(row["metrics"]))
+                print(
+                    row["candidate"],
+                    row.get("status", "FINISHED"),
+                    json.dumps(
+                        row["metrics"]
+                        if row["metrics"] is not None
+                        else row.get("missing_components", [])
+                    ),
+                )
             return
         plan = make_plan(cfg, args.config, root, mode, action in {"control", "fit"})
+        if action == "control":
+            return run_control(args, cfg, plan, root, peak)
         candidate = args.candidate
         if candidate is not None and candidate not in cfg["candidates"]:
             raise ValueError(f"Unknown candidate: {candidate}")
@@ -416,18 +573,14 @@ def run(args):
             return
         candidates = list(cfg["candidates"]) if candidate is None else [candidate]
         names = list(dict.fromkeys(k for n in candidates for k in cfg["candidates"][n]["order"]))
-        data = None
-        if action == "control":
-            data = (Path(cfg["parquet"]).resolve() / "train.parquet", plan["train_hashes"])
-        elif action == "infer":
-            data = prepared(cfg, "test")
+        data = prepared(cfg, "test") if action == "infer" else None
         runs = run_models(
             cfg,
             plan,
             root,
             mode,
             names,
-            fit=action in {"control", "fit"},
+            fit=action == "fit",
             data=data,
             recompute=getattr(args, "recompute", False),
         )

@@ -5,11 +5,6 @@ import polars as pl
 from catboost import CatBoostClassifier, CatBoostRanker, CatBoostRegressor, Pool
 from lightgbm import LGBMClassifier, LGBMRanker, LGBMRegressor, early_stopping
 from lightgbm.callback import EarlyStopException
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBRanker
 
 from benchmark.benchmark import xgb_categories
@@ -210,30 +205,9 @@ def fit(
             x["train"], y["train"], verbose=False, **kwargs
         )
 
-    prep = ColumnTransformer(
-        [
-            (
-                "num",
-                make_pipeline(
-                    SimpleImputer(strategy="median", add_indicator=True), StandardScaler()
-                ),
-                [c for c in data.columns if c not in data.categories],
-            ),
-            (
-                "cat",
-                make_pipeline(
-                    SimpleImputer(strategy="constant", fill_value=-1),
-                    OneHotEncoder(handle_unknown="ignore"),
-                ),
-                data.categories,
-            ),
-        ]
-    )
-    logit = LogisticRegression(
-        **({"max_iter": iterations, "C": 1, "random_state": seed} | overrides)
-    )
-    kwargs = {} if weights is None else {"logisticregression__sample_weight": weights}
-    return make_pipeline(prep, logit).fit(matrix, target, **kwargs)
+    from .logistic_preprocess import fit_logistic
+
+    return fit_logistic(data, matrix, target, weights, iterations, seed, overrides)
 
 
 def predict(model, data, key, iteration=None):

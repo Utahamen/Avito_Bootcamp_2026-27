@@ -51,3 +51,9 @@ submission*.txt
 /benchmark/results.json
 /reports/*
 !/reports/README.md
+!/reports/release-02/
+/reports/release-02/*
+!/reports/release-02/README.md
+!/reports/release-02/control-recovered.json
+!/reports/release-02/logistic-memory.json
+!/reports/release-02/recovery-verification.json

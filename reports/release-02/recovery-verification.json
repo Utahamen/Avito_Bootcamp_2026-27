@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL",
+  "historical_git_commit": "4c0e13a416e2bbed2fbddffdb83210b607301608",
+  "metrics_exactly_equal": true,
+  "original_artifact_hashes_unchanged": true,
+  "new_component_fits": 0,
+  "missing_components": [
+    "logistic",
+    "lgb-conditional-3"
+  ],
+  "candidates": {
+    "extended-a": "FINISHED",
+    "transfer-b": "PARTIAL",
+    "pairs-ab": "FINISHED",
+    "cat-classifier": "FINISHED"
+  }
+}

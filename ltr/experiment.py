@@ -620,7 +620,7 @@ def main():
         elif args.command == "release":
             from .release import run
 
-            run(args)
+            return run(args)
         elif args.command == "ensemble":
             from .ensemble_cli import run
 
