@@ -57,11 +57,24 @@ class FeaturePipeline:
                 else None
             )
             for role, frame in output.items():
-                block = transform(frame.select("search_id", *INPUTS), self.personal, priors)
-                output[role] = frame.hstack(
-                    block.select(c for g in self.personal for c in GROUPS[g])
-                )
+                output[role] = self.attach_personal(frame, priors)
         return output
+
+    def attach_personal(self, frame, priors):
+        if not self.personal:
+            return frame
+        block = transform(frame.select("search_id", *INPUTS), self.personal, priors)
+        return frame.hstack(block.select(c for g in self.personal for c in GROUPS[g]))
+
+    def build_core(self, frame, fitted):
+        features = frame
+        if "F1" in self.core:
+            features = f1(features)
+        if "F5" in self.core:
+            features = fitted.transform(features)
+        if "F7" in self.core:
+            features = f7(features)
+        return features.select(*KEY, *(c for g in self.core for c in GROUPS[g]))
 
     def core_parts(self, train, **parts):
         additions = [c for g in self.core for c in GROUPS[g]]
@@ -99,16 +112,9 @@ class FeaturePipeline:
                     raise ValueError(f"Feature cache keys or schema mismatch: {path}")
             self.events.append({"part": role, "key": key, "hit": feature_data is not None})
             if feature_data is None:
-                features = frame.select(input_cols)
-                if "F1" in self.groups:
-                    features = f1(features)
-                if "F5" in self.groups:
-                    if fitted is None:
-                        fitted = TextFeatures(train.select("query", "title"), self.settings)
-                    features = fitted.transform(features)
-                if "F7" in self.groups:
-                    features = f7(features)
-                feature_data = features.select(*KEY, *additions)
+                if "F5" in self.core and fitted is None:
+                    fitted = TextFeatures(train.select("query", "title"), self.settings)
+                feature_data = self.build_core(frame.select(input_cols), fitted)
                 if self.cache:
                     self.directory.mkdir(parents=True, exist_ok=True)
                     tmp = self.directory / f"{key}.{uuid4().hex}.tmp"

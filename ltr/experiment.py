@@ -538,8 +538,15 @@ def report(args, rows):
 
 
 def parser():
+    from .ensemble_cli import register
+    from .release import register as register_release
+    from .review_command import register as register_review
+
     cli = argparse.ArgumentParser(description="Local ranking experiment runner")
     commands = cli.add_subparsers(dest="command", required=True)
+    register(commands)
+    register_release(commands)
+    register_review(commands)
     commands.add_parser("list", help="Models, features, folds and parameters")
     boot = commands.add_parser("bootstrap", help="Paired NDCG@10 bootstrap on saved runs")
     boot.add_argument("--first", nargs="+", required=True, metavar="RUN_ID")
@@ -606,6 +613,18 @@ def main():
             return execute_run(args)
         elif args.command == "journal":
             journal(args)
+        elif args.command == "review":
+            from .review_command import run
+
+            run(args)
+        elif args.command == "release":
+            from .release import run
+
+            run(args)
+        elif args.command == "ensemble":
+            from .ensemble_cli import run
+
+            run(args)
         elif args.command == "contact-search":
             from .contact_search import contact_search
 

@@ -136,6 +136,13 @@ class TextFeatures:
         self.word = SparseSimilarity(corpus, "word", settings["word_limit"])
         self.char = SparseSimilarity(corpus, "char", settings["char_limit"])
 
+    def __getstate__(self):
+        return {key: value for key, value in vars(self).items() if key != "parse"}
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+        self.parse = lru_cache(maxsize=32768)(tokenise)
+
     def bm25(self, query, title):
         if not self.avgdl or not query or not title:
             return 0.0

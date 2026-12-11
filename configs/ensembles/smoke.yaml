@@ -1,0 +1,20 @@
+id: ens-smoke
+components:
+  cat-classifier:
+    runs:
+      A: 6b35afd81f8d4610bf90e7ee469b4833
+      B: 083023d0a39f47dea3f63946261b28b9
+  lgb-conditional-7:
+    score: contact
+    contact_gain: 7
+    runs:
+      A: 49fc2971ba734f3b8db434548c645ab3
+      B: 81bdc120e09c4dc6812cdd32bbad4f88
+  pctr:
+    score: pctr
+baseline: cat-classifier
+methods:
+- name: rank
+strategy: pair
+budget: 6
+max_active: 2

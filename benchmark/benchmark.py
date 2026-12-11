@@ -33,7 +33,7 @@ class Metric:
   return dict(ndcg=avg(self.pos),contact_ndcg=avg(self.contact),no_contact_ndcg=avg(self.pos&~self.contact))
 def main(argv=None, *, observe=None, replay_legacy_xgb=False):
  p=argparse.ArgumentParser();p.add_argument('--train',required=True);p.add_argument('--out',required=True);p.add_argument('--fraction',type=float,default=.3);p.add_argument('--iterations',type=int,default=80);p.add_argument('--threads',type=int,default=4);a=p.parse_args(argv)
- out=[];dtype={c:'float32' for c in F};dtype.update(search_id='string',item_id='string',day='int8',target='int8')
+ out=[];dtype={c:'Int32' if c in C else 'float32' for c in F};dtype.update(search_id='string',item_id='string',day='int8',target='int8')
  for c in pd.read_csv(a.train,usecols=['search_id','item_id','day','target']+F,dtype=dtype,chunksize=200000):
   h=pd.util.hash_pandas_object(c.search_id,index=False).to_numpy();m=((c.day<=2)&(h%10000<int(a.fraction*10000)))|(c.day==4);out.append(c.loc[m].copy())
  d=pd.concat(out,ignore_index=True);del out;tr=d[d.day<=2].sort_values(['search_id','item_id']).reset_index(drop=True);va=d[d.day==4].sort_values(['search_id','item_id']).reset_index(drop=True);del d;gc.collect()

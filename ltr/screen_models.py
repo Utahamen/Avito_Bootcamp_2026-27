@@ -50,10 +50,15 @@ class ModelData:
         self.columns = BASE if columns is None else columns
         self.categories = [c for c in CAT if c in self.columns]
         frames = {"train": train, **parts}
+        dtypes = {c: pl.Int32 if c in self.categories else pl.Float32 for c in self.columns}
+        for frame in frames.values():
+            if any(not frame.schema[c].is_integer() for c in self.categories):
+                raise ValueError("Categorical IDs must be integer columns")
         self.x = {
-            k: v.select(self.columns).cast(dict.fromkeys(self.columns, pl.Float32)).to_pandas()
+            k: v.select(self.columns).cast(dtypes).to_pandas(use_pyarrow_extension_array=False)
             for k, v in frames.items()
         }
+        # Pandas can convert nullable integers to Float64, which preserves all Int32 IDs.
         if name != "logistic":
             for frame in self.x.values():
                 for col in self.categories:

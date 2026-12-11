@@ -1543,5 +1543,65 @@
         "updated": "2026-12-11T20:17:20.695529+03:00"
       }
     ]
+  },
+  {
+    "id": "ENS-01",
+    "hypothesis": "Разнообразие рангов и ошибок оставляет возможности для ансамбля.",
+    "config": "configs/ensembles/diversity.yaml",
+    "method": "Сохранённые прогнозы фолдов A и B. Официальная NDCG@10 и оценка переноса.",
+    "decision": "pending",
+    "comment": "",
+    "results": [],
+    "mlflow_ids": []
+  },
+  {
+    "id": "ENS-02",
+    "hypothesis": "Нормализация внутри выдачи меняет качество ансамбля равных весов.",
+    "config": "configs/ensembles/equal.yaml",
+    "method": "Сохранённые прогнозы фолдов A и B. Официальная NDCG@10 и оценка переноса.",
+    "decision": "pending",
+    "comment": "",
+    "results": [],
+    "mlflow_ids": []
+  },
+  {
+    "id": "ENS-03",
+    "hypothesis": "Отдельные пары улучшают перенос A → B.",
+    "config": "configs/ensembles/pairs.yaml",
+    "method": "Сохранённые прогнозы фолдов A и B. Официальная NDCG@10 и оценка переноса.",
+    "decision": "pending",
+    "comment": "",
+    "results": [],
+    "mlflow_ids": []
+  },
+  {
+    "id": "ENS-04",
+    "hypothesis": "Поиск с ограниченным числом активных моделей улучшает результат относительно пар.",
+    "config": "configs/ensembles/extended.yaml",
+    "method": "Сохранённые прогнозы фолдов A и B. Официальная NDCG@10 и оценка переноса.",
+    "decision": "pending",
+    "comment": "",
+    "results": [],
+    "mlflow_ids": []
+  },
+  {
+    "id": "ENS-05",
+    "hypothesis": "Веса и способы объединения переносятся между временными фолдами.",
+    "config": "configs/ensembles/transfer.yaml",
+    "method": "Сохранённые прогнозы фолдов A и B. Официальная NDCG@10 и оценка переноса.",
+    "decision": "pending",
+    "comment": "",
+    "results": [],
+    "mlflow_ids": []
+  },
+  {
+    "id": "ENS-06",
+    "hypothesis": "Варианты веса контакта 3 и 7 дают различный вклад в ансамбль.",
+    "config": "configs/ensembles/transfer.yaml",
+    "method": "Сохранённые прогнозы фолдов A и B. Официальная NDCG@10 и оценка переноса.",
+    "decision": "pending",
+    "comment": "",
+    "results": [],
+    "mlflow_ids": []
   }
 ]

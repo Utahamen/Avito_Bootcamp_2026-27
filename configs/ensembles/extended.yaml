@@ -1,0 +1,50 @@
+id: ens-extended
+components:
+  cat-classifier:
+    runs:
+      A: 6b35afd81f8d4610bf90e7ee469b4833
+      B: 083023d0a39f47dea3f63946261b28b9
+  cat-idcg:
+    runs:
+      A: de30b0c790f04dc5ac51ab6d5f43b718
+      B: 0ce72ebe8cb449b99f24826a374131b4
+  yeti:
+    runs:
+      A: f9eebcc1129446af8f0bc5506b9e75fb
+      B: f3fb5be0284c4080b64ef756341c96be
+  cat-reg:
+    runs:
+      A: 55baa2b5736b4bb893f5235199c57bff
+      B: ddb8f82e7704485581b00dc642e3a63b
+  logistic:
+    runs:
+      A: ff40f5cbb42c46f2a45b0ec8bbb11b3b
+      B: e83ec111d66d4873af157afd3abff096
+  lgb-idcg:
+    runs:
+      A: 1951993f779545da9aa095ac149a63aa
+      B: 82cdf2dd7550463d9eca00cf07bc26d0
+  lgb-conditional-3:
+    score: contact
+    contact_gain: 3
+    runs:
+      A: 49fc2971ba734f3b8db434548c645ab3
+      B: 81bdc120e09c4dc6812cdd32bbad4f88
+  lgb-conditional-7:
+    score: contact
+    contact_gain: 7
+    runs:
+      A: 49fc2971ba734f3b8db434548c645ab3
+      B: 81bdc120e09c4dc6812cdd32bbad4f88
+  pctr:
+    score: pctr
+baseline: cat-classifier
+methods:
+- name: rank
+- name: zscore
+  parameter: 3
+- name: rrf
+  parameter: 10
+strategy: extended
+max_active: 5
+budget: 240

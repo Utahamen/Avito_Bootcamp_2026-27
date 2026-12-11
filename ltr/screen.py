@@ -63,9 +63,30 @@ class SearchMetric:
 
     def __init__(self, frame):
         import numpy as np
+        import polars as pl
 
         from .screen_models import group_sizes
 
+        search, item = pl.col("search_id"), pl.col("item_id")
+        if not frame.height or any(
+            frame.schema.get(k) != pl.String for k in ("search_id", "item_id")
+        ):
+            raise ValueError("SearchMetric requires nonempty string search_id and item_id")
+        invalid = frame.select(
+            (
+                search.is_null()
+                | item.is_null()
+                | (search == "")
+                | (item == "")
+                | (search < search.shift(1))
+                | ((search == search.shift(1)) & (item <= item.shift(1)))
+                | ~pl.col("target").is_in([0, 1, 3]).fill_null(False)
+            ).any()
+        ).item()
+        if invalid:
+            raise ValueError(
+                "SearchMetric requires strictly sorted unique (search_id, item_id) and valid target"
+            )
         counts = group_sizes(frame)
         self.n = frame.height
         starts = np.r_[0, np.cumsum(counts, dtype=np.int64)]
@@ -96,6 +117,7 @@ class SearchMetric:
     def values(self, scores):
         import numpy as np
 
+        scores = np.asarray(scores)
         if np.shape(scores) != (self.n,) or not np.isfinite(scores).all() or not self.ids:
             raise ValueError("Missing or invalid predictions or no eligible searches")
         return self._dcg(scores[self.eligible].astype(float)) / self.ideal
