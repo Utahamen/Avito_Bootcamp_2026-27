@@ -65,6 +65,10 @@ def allowed(path, packer=False):
         return ext in SOURCES[parts[0]] and (ext != ".txt" or path == "benchmark/requirements.txt")
     if parts[0] == "reports":
         return ext == ".md" or path in {
+            "reports/drift-01/smoke-summary.json",
+            "reports/drift-01/ranking-restored.json",
+            "reports/robust-01/columns.json",
+            "reports/robust-01/smoke-summary.json",
             "reports/release-02/control-recovered.json",
             "reports/release-02/logistic-memory.json",
             "reports/release-02/recovery-verification.json",

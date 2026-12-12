@@ -1,0 +1,118 @@
+{
+  "experiment": "EXP-DRIFT-01-FIX",
+  "mlflow_run": "f5ed79b7a2564fd69e9bcf4cc7ba302f",
+  "original_mlflow_run": "40247775db9546fdbb7f844f5a393525",
+  "day_4": [
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "cat-classifier",
+      "searches": 6397,
+      "ndcg": 0.30030055479842854,
+      "contact_ndcg": 0.34825826720671965,
+      "no_contact_ndcg": 0.29809713472211563
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "yeti",
+      "searches": 6397,
+      "ndcg": 0.29757173761148253,
+      "contact_ndcg": 0.3471243460860104,
+      "no_contact_ndcg": 0.295295039936312
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "pairs-ab",
+      "searches": 6397,
+      "ndcg": 0.2993351227838495,
+      "contact_ndcg": 0.34731892960914695,
+      "no_contact_ndcg": 0.2971305037979259
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "extended-a",
+      "searches": 6397,
+      "ndcg": 0.29929278546035804,
+      "contact_ndcg": 0.35378198477535244,
+      "no_contact_ndcg": 0.2967892758123015
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "transfer-b",
+      "searches": 6397,
+      "ndcg": 0.2990061734647608,
+      "contact_ndcg": 0.35389955065222534,
+      "no_contact_ndcg": 0.29648409383924124
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "pctr",
+      "searches": 6397,
+      "ndcg": 0.2635636164993221,
+      "contact_ndcg": 0.31543994672232345,
+      "no_contact_ndcg": 0.2611801552840403
+    }
+  ],
+  "control_provenance": [
+    {
+      "component": "cat-classifier",
+      "prediction_sha256": "ce6c6fed360a40c3c23c3795d05cbb14132ec37cc8633a16195bc10720f96829",
+      "model_sha256": "384baf8094b16fcbc0fdba5186499e9b04ac192f0b4a90f005d48ead1c88e216",
+      "mode": "verified-historical-read-only",
+      "git_commit": "4c0e13a416e2bbed2fbddffdb83210b607301608",
+      "source_code_sha256": "f6f48a153132a7896cd9f231e2da78f5c81b80cd90e0bd18c96068762a1b2331",
+      "component_key": "62843cb5880e55c922a825a403741601743cdd95cffdf390d2ad8413d5f10fb2"
+    },
+    {
+      "component": "cat-idcg",
+      "prediction_sha256": "f15df888849739185afe29e568380643f2de15a3bec4fc11dc621678d192a3dc",
+      "model_sha256": "7ce4867d75d713aeaccc0e51f6ec25dace633872f40950909ffe82adda445c6e",
+      "mode": "verified-historical-read-only",
+      "git_commit": "4c0e13a416e2bbed2fbddffdb83210b607301608",
+      "source_code_sha256": "f6f48a153132a7896cd9f231e2da78f5c81b80cd90e0bd18c96068762a1b2331",
+      "component_key": "7c9b43162543f6631947a87f1f5999f018eab6e4f84cbc11063bfdb12b41d601"
+    },
+    {
+      "component": "cat-reg",
+      "prediction_sha256": "7b344263a820a3e1436f1d5767df66edfe4f706bf279489336d2ee67d19bfb0f",
+      "model_sha256": "f41ef13b1b0317b7574e1ebba897e28743e09eaa51a276496fdf6bb801e9cdf5",
+      "mode": "verified-historical-read-only",
+      "git_commit": "4c0e13a416e2bbed2fbddffdb83210b607301608",
+      "source_code_sha256": "f6f48a153132a7896cd9f231e2da78f5c81b80cd90e0bd18c96068762a1b2331",
+      "component_key": "a2636a2ce3c82ef5209b73280a7af40d1ed338f7bd5791e901a31459ac79a28d"
+    },
+    {
+      "component": "lgb-conditional-3",
+      "prediction_sha256": "df52a10c312da5d82a2af76bf2bbfd1773e160832da3f722b435f9fb7e9e2888",
+      "model_sha256": "8659d5c0fd35afd7158621808b63ced10626ddbcb198279ba33ce5b0f4242ab5",
+      "mode": "verified-current-read-only"
+    },
+    {
+      "component": "logistic",
+      "prediction_sha256": "041edbddd9ce893459862b066f64e0cc71d1202ba755bc10d52c6f2f7d8c0c8d",
+      "model_sha256": "1f26c8250962776566f82f1a7d472c3255a33e903b5314632e64cf1ffa5f1967",
+      "mode": "verified-current-read-only"
+    },
+    {
+      "component": "yeti",
+      "prediction_sha256": "f9921dc2656bc334507d8b112968f5b965ef0c900dd4fd3a408d287c6394bbc5",
+      "model_sha256": "30aa480b63fcee279cccb2d13e7ff9bd44503b109a21296c9709a4b2d1691f71",
+      "mode": "verified-historical-read-only",
+      "git_commit": "4c0e13a416e2bbed2fbddffdb83210b607301608",
+      "source_code_sha256": "f6f48a153132a7896cd9f231e2da78f5c81b80cd90e0bd18c96068762a1b2331",
+      "component_key": "d9aea2ae9534e1ca81e63b4fdd08cb2296cc7cadaff908a6a7f5087c6d0b922e"
+    }
+  ],
+  "logistic_diagnostics": {
+    "fit_count": 15,
+    "hit_iteration_cap": 10,
+    "max_iter": 500
+  },
+  "segment_rows": 1044,
+  "training": false
+}

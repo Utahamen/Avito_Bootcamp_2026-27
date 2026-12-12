@@ -1,0 +1,320 @@
+{
+  "experiment": "EXP-DRIFT-01",
+  "smoke": true,
+  "mlflow_run": "e1bb7b70ab524b3795f1269aafd9ffb6",
+  "elapsed_seconds": 14.000090300105512,
+  "peak_memory_bytes": 2254024704,
+  "data": {
+    "raw_sha256": "fa744dbefb700509a3905f1f2f768541f71368846681ffa4083a590fe2b467d8",
+    "parquet_sha256": "5382d74045cdb74c500aecd76fa2757fe00266d4f45c9cc3fca3e256cb1e3d5c"
+  },
+  "reports": {
+    "distribution": 4130,
+    "category_frequencies": 1200,
+    "daily_profiles": 5,
+    "adversarial": 6,
+    "permutation": 22,
+    "ranking": 17,
+    "rank_segments": 811,
+    "rank_temporal": 848,
+    "ranking_unavailable": 3
+  },
+  "daily_profiles": [
+    {
+      "day": 0,
+      "rows": 2327,
+      "searches": 70,
+      "min_user_item_hours_since_view": 24.107777777777777,
+      "min_user_logcat_hours_since_view": 0.9088888888888889,
+      "median_user_views_7d": 84.0,
+      "median_user_logcat_hours_since_view": 26.185833333333335,
+      "median_search_size": 35.0,
+      "history_share_rows": 0.8100558659217877,
+      "history_share_searches": 0.8142857142857143
+    },
+    {
+      "day": 1,
+      "rows": 2396,
+      "searches": 70,
+      "min_user_item_hours_since_view": 24.060277777777777,
+      "min_user_logcat_hours_since_view": 1.5227777777777778,
+      "median_user_views_7d": 53.0,
+      "median_user_logcat_hours_since_view": 26.07777777777778,
+      "median_search_size": 35.0,
+      "history_share_rows": 0.7595993322203672,
+      "history_share_searches": 0.7714285714285715
+    },
+    {
+      "day": 2,
+      "rows": 2430,
+      "searches": 70,
+      "min_user_item_hours_since_view": 22.1575,
+      "min_user_logcat_hours_since_view": 1.1666666666666667,
+      "median_user_views_7d": 46.0,
+      "median_user_logcat_hours_since_view": 23.3925,
+      "median_search_size": 35.0,
+      "history_share_rows": 0.6316872427983539,
+      "history_share_searches": 0.6857142857142857
+    },
+    {
+      "day": 3,
+      "rows": 2356,
+      "searches": 70,
+      "min_user_item_hours_since_view": 24.1825,
+      "min_user_logcat_hours_since_view": 3.9941666666666666,
+      "median_user_views_7d": 51.0,
+      "median_user_logcat_hours_since_view": 23.470555555555556,
+      "median_search_size": 35.0,
+      "history_share_rows": 0.7809847198641766,
+      "history_share_searches": 0.8142857142857143
+    },
+    {
+      "day": 4,
+      "rows": 2352,
+      "searches": 70,
+      "min_user_item_hours_since_view": 21.274722222222223,
+      "min_user_logcat_hours_since_view": 5.376111111111111,
+      "median_user_views_7d": 69.0,
+      "median_user_logcat_hours_since_view": 21.66888888888889,
+      "median_search_size": 35.0,
+      "history_share_rows": 0.7576530612244898,
+      "history_share_searches": 0.7714285714285715
+    }
+  ],
+  "adversarial": [
+    {
+      "reference": 0,
+      "other": 4,
+      "group": "listing",
+      "model": "LogisticRegression",
+      "train_reference": 52,
+      "train_other": 52,
+      "holdout_reference": 18,
+      "holdout_other": 18,
+      "auc_row_query_weighted": 0.48581693903212886,
+      "auc_search": 0.48765432098765427,
+      "fit_rows": 3478,
+      "holdout_rows": 1201,
+      "fit_seconds": 0.020594399888068438,
+      "iterations": 48
+    },
+    {
+      "reference": 0,
+      "other": 4,
+      "group": "listing",
+      "model": "CatBoostClassifier",
+      "train_reference": 52,
+      "train_other": 52,
+      "holdout_reference": 18,
+      "holdout_other": 18,
+      "auc_row_query_weighted": 0.5751343882683386,
+      "auc_search": 0.611111111111111,
+      "fit_rows": 3478,
+      "holdout_rows": 1201,
+      "fit_seconds": 0.3298927000723779,
+      "iterations": 12
+    },
+    {
+      "reference": 0,
+      "other": 4,
+      "group": "without_personal",
+      "model": "LogisticRegression",
+      "train_reference": 52,
+      "train_other": 52,
+      "holdout_reference": 18,
+      "holdout_other": 18,
+      "auc_row_query_weighted": 0.8358962445060335,
+      "auc_search": 0.8364197530864198,
+      "fit_rows": 3478,
+      "holdout_rows": 1201,
+      "fit_seconds": 0.12998689990490675,
+      "iterations": 96
+    },
+    {
+      "reference": 0,
+      "other": 4,
+      "group": "without_personal",
+      "model": "CatBoostClassifier",
+      "train_reference": 52,
+      "train_other": 52,
+      "holdout_reference": 18,
+      "holdout_other": 18,
+      "auc_row_query_weighted": 0.6689825415488556,
+      "auc_search": 0.6666666666666667,
+      "fit_rows": 3478,
+      "holdout_rows": 1201,
+      "fit_seconds": 0.2661847001872957,
+      "iterations": 12
+    },
+    {
+      "reference": 0,
+      "other": 4,
+      "group": "with_personal",
+      "model": "LogisticRegression",
+      "train_reference": 52,
+      "train_other": 52,
+      "holdout_reference": 18,
+      "holdout_other": 18,
+      "auc_row_query_weighted": 0.7107741320465093,
+      "auc_search": 0.728395061728395,
+      "fit_rows": 3478,
+      "holdout_rows": 1201,
+      "fit_seconds": 0.1576570998877287,
+      "iterations": 70
+    },
+    {
+      "reference": 0,
+      "other": 4,
+      "group": "with_personal",
+      "model": "CatBoostClassifier",
+      "train_reference": 52,
+      "train_other": 52,
+      "holdout_reference": 18,
+      "holdout_other": 18,
+      "auc_row_query_weighted": 0.6355629111726997,
+      "auc_search": 0.6358024691358024,
+      "fit_rows": 3478,
+      "holdout_rows": 1201,
+      "fit_seconds": 0.28638950013555586,
+      "iterations": 12
+    }
+  ],
+  "ranking": [
+    {
+      "fold": "A",
+      "day": 2,
+      "model": "cat-classifier",
+      "searches": 166,
+      "ndcg": 0.3484666335995627
+    },
+    {
+      "fold": "A",
+      "day": 2,
+      "model": "yeti",
+      "searches": 166,
+      "ndcg": 0.3262713518417913
+    },
+    {
+      "fold": "A",
+      "day": 2,
+      "model": "pairs-ab",
+      "searches": 166,
+      "ndcg": 0.3436198701557849
+    },
+    {
+      "fold": "A",
+      "day": 2,
+      "model": "extended-a",
+      "searches": 166,
+      "ndcg": 0.34721173442471853
+    },
+    {
+      "fold": "A",
+      "day": 2,
+      "model": "transfer-b",
+      "searches": 166,
+      "ndcg": 0.35219502017617754
+    },
+    {
+      "fold": "A",
+      "day": 2,
+      "model": "pctr",
+      "searches": 166,
+      "ndcg": 0.3019236105033059
+    },
+    {
+      "fold": "B",
+      "day": 3,
+      "model": "cat-classifier",
+      "searches": 160,
+      "ndcg": 0.2847529553570559
+    },
+    {
+      "fold": "B",
+      "day": 3,
+      "model": "yeti",
+      "searches": 160,
+      "ndcg": 0.28030793951226396
+    },
+    {
+      "fold": "B",
+      "day": 3,
+      "model": "pairs-ab",
+      "searches": 160,
+      "ndcg": 0.28478184056451944
+    },
+    {
+      "fold": "B",
+      "day": 3,
+      "model": "extended-a",
+      "searches": 160,
+      "ndcg": 0.2832647555073319
+    },
+    {
+      "fold": "B",
+      "day": 3,
+      "model": "transfer-b",
+      "searches": 160,
+      "ndcg": 0.27772380118281953
+    },
+    {
+      "fold": "B",
+      "day": 3,
+      "model": "pctr",
+      "searches": 160,
+      "ndcg": 0.26691000209025284
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "cat-classifier",
+      "searches": 167,
+      "ndcg": 0.3026180171012635
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "yeti",
+      "searches": 167,
+      "ndcg": 0.30349320020357173
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "pairs-ab",
+      "searches": 167,
+      "ndcg": 0.30997906946469583
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "extended-a",
+      "searches": 167,
+      "ndcg": 0.3014236256527671
+    },
+    {
+      "fold": "control",
+      "day": 4,
+      "model": "pctr",
+      "searches": 167,
+      "ndcg": 0.26571695916022053
+    }
+  ],
+  "ranking_unavailable": [
+    {
+      "fold": "control",
+      "name": "lgb-conditional-3",
+      "reason": "verified control score unavailable"
+    },
+    {
+      "fold": "control",
+      "name": "logistic",
+      "reason": "verified control score unavailable"
+    },
+    {
+      "fold": "control",
+      "name": "transfer-b",
+      "reason": "missing components lgb-conditional-3, logistic"
+    }
+  ]
+}

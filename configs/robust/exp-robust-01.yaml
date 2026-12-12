@@ -1,0 +1,19 @@
+id: EXP-ROBUST-01
+raw: data/raw
+parquet: data/processed
+release_config: configs/release/release-01.yaml
+ensemble_config: configs/ensembles/equal.yaml
+control_root: D:/ltr-release-02-verified/control
+historical_release_root: D:/ltr-release-01
+cache: artifacts/robust-cache
+seed: 42
+threads: 4
+memory_bytes: 24000000000
+screening_fraction: 0.30
+bootstrap_draws: 2000
+models:
+  cat-classifier:
+    iterations: {A: 200, B: 400}
+  yeti:
+    iterations: {A: 80, B: 80}
+variants: [baseline, relative-pctr, no-pctr, no-personal]

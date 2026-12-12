@@ -538,15 +538,19 @@ def report(args, rows):
 
 
 def parser():
+    from .drift import register as register_drift
     from .ensemble_cli import register
     from .release import register as register_release
     from .review_command import register as register_review
+    from .robust import register as register_robust
 
     cli = argparse.ArgumentParser(description="Local ranking experiment runner")
     commands = cli.add_subparsers(dest="command", required=True)
     register(commands)
     register_release(commands)
     register_review(commands)
+    register_robust(commands)
+    register_drift(commands)
     commands.add_parser("list", help="Models, features, folds and parameters")
     boot = commands.add_parser("bootstrap", help="Paired NDCG@10 bootstrap on saved runs")
     boot.add_argument("--first", nargs="+", required=True, metavar="RUN_ID")
@@ -625,6 +629,14 @@ def main():
             from .ensemble_cli import run
 
             run(args)
+        elif args.command == "drift":
+            from .drift import run
+
+            return run(args)
+        elif args.command == "robust":
+            from .robust import run
+
+            return run(args)
         elif args.command == "contact-search":
             from .contact_search import contact_search
 

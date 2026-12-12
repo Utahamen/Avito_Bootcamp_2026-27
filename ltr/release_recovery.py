@@ -51,6 +51,20 @@ def equal_ast(first, second):
     return ast.dump(first, include_attributes=False) == ast.dump(second, include_attributes=False)
 
 
+def review_code_unchanged(old, new):
+    """The review guide formats Markdown and is outside model training and inference."""
+
+    def without_guide(source):
+        tree = ast.parse(source)
+        guide = next(
+            node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "guide"
+        )
+        guide.body = [ast.Pass()]
+        return tree
+
+    return equal_ast(without_guide(old), without_guide(new))
+
+
 def cat_adapter_unchanged(old, new):
     """Only the trailing logistic branch and sklearn imports may have changed."""
     previous, current = ast.parse(old), ast.parse(new)
@@ -107,6 +121,8 @@ def prove_code(plan, repo=None):
         if before == current:
             continue
         if name == ADAPTER and cat_adapter_unchanged(before, current):
+            continue
+        if name == "ltr/review_command.py" and review_code_unchanged(before, current):
             continue
         if name in ORCHESTRATION and all(
             equal_ast(definition(before, f), definition(current, f)) for f in ORCHESTRATION[name]
