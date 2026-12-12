@@ -1,7 +1,7 @@
 number,git_tag,git_commit,config,local_ndcg_at_10,organizer_metric,submission_sha256,comment
-1,,,,,,,
-2,,,,,,,
-3,,,,,,,
+1,submission-01,59416b5b3d140ed59f82172097b802e0febd6173,configs/release/release-01.yaml#cat-classifier,0.30030055479842854,0.29488862,7b58837642248ce98b5920b40a528b35ae8d351eb909363be0f2350b03ed6284,CatBoostClassifier
+2,submission-02,59416b5b3d140ed59f82172097b802e0febd6173,configs/release/release-01.yaml#pairs-ab,0.2993351227838495,0.29659693,c3c4d8a555ce175ae6e0e077b02bf3a788b071267b8539e94ba32a218d4ec134,Pairs RRF k=10
+3,submission-03,59416b5b3d140ed59f82172097b802e0febd6173,configs/release/release-01.yaml#extended-a,0.29929278546035804,0.29622760,6d0cf78d13fce710361c301610ab8a0519c66fc4009dddd268ada6d99c265384,Extended RRF k=10
 4,,,,,,,
 5,,,,,,,
 6,,,,,,,
