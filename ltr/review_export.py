@@ -65,6 +65,19 @@ def allowed(path, packer=False):
         return True
     if parts[0] in SOURCES:
         return ext in SOURCES[parts[0]] and (ext != ".txt" or path == "benchmark/requirements.txt")
+    if parts[0] == "reports" and len(parts) == 3 and parts[1] == "ltr-04":
+        return ext == ".md" or file in {
+            "prior.json",
+            "screening.json",
+            "promotion.json",
+            "confirm.json",
+            "ensemble.json",
+            "control.json",
+            "selection.json",
+            "control-plan.json",
+            "smoke.json",
+            "statuses.json",
+        }
     if parts[0] == "reports" and len(parts) == 3 and parts[1] == "ltr-03":
         return ext == ".md" or file in {
             "prior.json",

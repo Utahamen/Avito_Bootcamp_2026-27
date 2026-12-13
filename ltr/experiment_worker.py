@@ -138,6 +138,16 @@ def execute(directory):
             def save(model, frame, scores, components):
                 if cfg.get("optuna_protocol"):
                     effective.update(fitted_parameters(model))
+                if cfg.get("ltr04"):
+                    if row["model"] == "lgb_xendcg":
+                        effective.update(
+                            model.get_params(), device_type=model.booster_.params["device_type"]
+                        )
+                    else:
+                        effective.update(
+                            fitted_parameters(model), random_seed=int(model.random_seed_)
+                        )
+                    mlflow.log_dict(effective, "effective.json")
                 if "model_seed" in row:
                     actual = int(model.random_seed_)
                     if actual != row["model_seed"]:
@@ -167,6 +177,7 @@ def execute(directory):
                     pipeline=pipeline,
                     objective=feature_config.get("objective"),
                     ranking_loss=feature_config.get("ranking_loss"),
+                    raw_rank_labels=feature_config.get("raw_rank_labels", False),
                 )
             groups.write_parquet(directory / "groups.parquet")
             if pipeline is not None:
@@ -206,7 +217,7 @@ def execute(directory):
                 feature_cache=pipeline.events if pipeline else [],
                 objective=feature_config.get("objective"),
             )
-            if cfg.get("optuna_protocol"):
+            if cfg.get("optuna_protocol") or cfg.get("ltr04"):
                 ids = ordered_ids(train, cfg["screen"]["seed"], "volume")
                 if args.fraction != 1:
                     ids = ids[: int(len(ids) * args.fraction)]
@@ -217,11 +228,13 @@ def execute(directory):
                     ),
                     effective_model_parameters=effective,
                 )
-            if "model_seed" in row:
+            if "model_seed" in row or cfg.get("ltr04"):
                 from .runtime import digest
 
                 result["prediction_sha256"] = digest(directory / "predictions.parquet")
                 result["groups_sha256"] = digest(directory / "groups.parquet")
+                if save_settings["weights"]:
+                    result["model_sha256"] = digest(directory / "model.joblib")
             mlflow.log_param("feature_count", len(result["feature_columns"]))
             mlflow.log_metrics(
                 {k: float(v) for k, v in stats.items() if isinstance(v, (int, float))}

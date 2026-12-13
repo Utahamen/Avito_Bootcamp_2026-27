@@ -55,20 +55,31 @@ def release_yaml(name, out):
     print(out)
 
 
-def verified_reuse(cfg, active, train_hashes, test):
+def verified_reuse(cfg, active, train_hashes, test, *, source=None):
     """Call only during explicit final inference. Prior artifacts remain read-only."""
     import polars as pl
 
     from ltr.ensemble import KEY, align, blend
 
-    study, baseline = settings()
-    old = Path(study["final_baseline"])
+    if source is None:
+        study, baseline = settings()
+        source = {
+            "root": study["final_baseline"],
+            "candidate": "features-01",
+            "config": study["release"],
+            "packed_sha256": study["baseline_submission_sha256"],
+            "aliases": ORIGINAL,
+            "label": "submission-05",
+        }
+    else:
+        baseline = load_release(source["config"])
+    old = Path(source["root"])
     plan = read(old / "plan.json")
-    name = "features-01"
+    name = source["candidate"]
     result = read(old / "candidates" / f"{name}.json")
     lineage = read(old / "submissions" / name / "manifest.json")
     test_path, test_hash = test
-    config_hash = digest(Path(study["release"]))
+    config_hash = digest(Path(source["config"]))
     expected = baseline["candidates"][name]
     if (
         result["config_sha256"] != config_hash
@@ -79,17 +90,17 @@ def verified_reuse(cfg, active, train_hashes, test):
         or train_hashes != plan["train_hashes"]
         or result["windows"] != list(WINDOWS["final"][:2])
         or result["mode"] != "final"
-        or lineage["submission_top10_sha256"] != study["baseline_submission_sha256"]
+        or lineage["submission_top10_sha256"] != source["packed_sha256"]
         or lineage["lineage"]["test_hashes"] != test_hash
         or lineage["lineage"]["ensemble_score_sha256"] != result["sha256"]
         or lineage["lineage"]["config_sha256"] != config_hash
         or digest(old / "candidates" / f"{name}-scores.parquet") != result["sha256"]
     ):
-        raise ValueError("Submission-05 candidate provenance differs from the requested data")
+        raise ValueError(f"{source['label']} candidate provenance differs from the requested data")
     truth = pl.read_parquet(test_path, columns=KEY).sort(KEY)
     output = {}
     frames = {}
-    for alias, parent in ORIGINAL.items():
+    for alias, parent in source["aliases"].items():
         ref = result["components"][parent]
         ident = ref["fit_identity"]
         comp = baseline["components"][parent] | {
@@ -105,7 +116,7 @@ def verified_reuse(cfg, active, train_hashes, test):
             "libraries": plan["libraries"],
         }
         if ident != expected_fit or ref["definition"] != comp:
-            raise ValueError("Submission-05 model definition differs")
+            raise ValueError(f"{source['label']} model definition differs")
         folder = old / "components" / content_key(ident)
         fit = verified_artifact(folder, "fit.json", "model.joblib", ident)
         base_pid = {
@@ -116,12 +127,12 @@ def verified_reuse(cfg, active, train_hashes, test):
         }
         key = "predict-" + content_key(base_pid)[:24]
         if fit != ref["fit"]:
-            raise ValueError("Submission-05 fitted model does not match the candidate")
+            raise ValueError(f"{source['label']} fitted model does not match the candidate")
         pred = verified_artifact(
             folder, key + ".json", key + ".parquet", base_pid | {"model_sha256": fit["sha256"]}
         )
         if pred != ref["prediction"]:
-            raise ValueError("Submission-05 prediction does not match the candidate")
+            raise ValueError(f"{source['label']} prediction does not match the candidate")
         frames[parent] = pl.read_parquet(folder / (key + ".parquet"))
         if alias in active:
             requested = cfg["components"][alias] | {
@@ -134,13 +145,13 @@ def verified_reuse(cfg, active, train_hashes, test):
                 "job": {"component": comp, "fit_identity": ident, "prediction_name": key},
                 "fit": fit,
                 "prediction": pred,
-                "provenance": {"source": "submission-05", "candidate_sha256": result["sha256"]},
+                "provenance": {"source": source["label"], "candidate_sha256": result["sha256"]},
             }
     aligned = align(frames, target=False)
     historical = pl.read_parquet(old / "candidates" / f"{name}-scores.parquet").sort(KEY)
     rebuilt = aligned.select(KEY).with_columns(pl.Series("score", blend(aligned, expected)))
     if not aligned.select(KEY).equals(truth) or not rebuilt.equals(historical):
-        raise ValueError("Submission-05 sizes, keys or RRF scores differ")
+        raise ValueError(f"{source['label']} sizes, keys or ensemble scores differ")
     return output
 
 

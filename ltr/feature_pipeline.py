@@ -44,7 +44,11 @@ class FeaturePipeline:
         self.directory = Path(config["cache"]["directory"]) / "features"
         self.cache = config["cache"]["features"]
         expanded = list(dict.fromkeys(b for g in self.groups for b in ALIASES.get(g, (g,))))
-        self.columns = [col for g in expanded for col in GROUPS[g]]
+        columns = [col for g in expanded for col in GROUPS[g]]
+        removed = config.get("exclude_columns", [])
+        if removed and (removed != ["location_id"] or "location_id" not in columns):
+            raise ValueError("This ablation requires the direct location_id feature")
+        self.columns = [col for col in columns if col not in removed]
         self.personal = [g for g in expanded if g in BLOCKS]
         self.core = [g for g in self.groups if g in {"F1", "F5", "F7"}]
         self.context = {

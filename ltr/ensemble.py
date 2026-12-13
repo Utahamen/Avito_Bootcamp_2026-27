@@ -14,9 +14,9 @@ class Method:
     parameter: float | None = None
 
     def __post_init__(self):
-        if self.name not in {"raw", "minmax", "zscore", "rank", "rrf", "discounted"}:
+        if self.name not in {"raw", "minmax", "zscore", "rank", "rrf", "discounted", "median_rank"}:
             raise ValueError(f"Unknown ensemble method: {self.name}")
-        if self.name in {"raw", "minmax", "rank"} and self.parameter is not None:
+        if self.name in {"raw", "minmax", "rank", "median_rank"} and self.parameter is not None:
             raise ValueError(f"{self.name} has no parameter")
         if self.parameter is not None and (
             isinstance(self.parameter, bool)
@@ -86,13 +86,13 @@ def transform(frame, names, method, rank_frame=None):
         return frame.select(names).to_numpy().T.copy()
     group = "search_id"
     size = pl.len().over(group)
-    if method.name in {"rank", "rrf", "discounted"}:
+    if method.name in {"rank", "rrf", "discounted", "median_rank"}:
         ranked = ranks(frame, names) if rank_frame is None else rank_frame
         base = frame.select(group).hstack(ranked)
 
         def formula(k):
             r = pl.col(k)
-            if method.name == "rank":
+            if method.name in {"rank", "median_rank"}:
                 return pl.when(size > 1).then((size - r) / (size - 1)).otherwise(0)
             if method.name == "rrf":
                 return 1 / (method.parameter + r)
@@ -226,13 +226,22 @@ def blend_families(frame, spec):
     )
 
 
-def blend(frame, spec):
+def blend(frame, spec, *, transforms=None):
     if "families" in spec:
         return blend_families(frame, spec)
     names = spec["order"]
     weights = weights_array(spec["weights"], len(names))
-    values = transform(frame, names, Method(**spec["method"]))
+    method = Method(**spec["method"])
+    median = method.name == "median_rank"
+    input_method = Method("rank") if median else method
+    values = (
+        transforms(names, input_method) if transforms else transform(frame, names, input_method)
+    )
     layout = spec.get("numerical_layout")
+    if median:
+        if len(names) < 3 or layout is not None or not np.all(weights == weights[0]):
+            raise ValueError("Median rank requires at least three equally weighted components")
+        return np.median(values, axis=0)
     if layout is None:
         return weights @ values
     size, slots = layout_slots(layout, len(names))

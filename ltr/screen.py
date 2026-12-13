@@ -146,6 +146,7 @@ def train_run(
     pipeline=None,
     objective=None,
     ranking_loss=None,
+    raw_rank_labels=False,
 ):
     import numpy as np
 
@@ -192,15 +193,19 @@ def train_run(
 
         def model_data(train_part, **parts):
             if pipeline is None:
-                return ModelData(name, train_part, **parts)
+                return ModelData(name, train_part, raw_rank_labels=raw_rank_labels, **parts)
             processed = pipeline.transform_parts(train_part, **parts)
-            return ModelData(name, columns=pipeline.columns, **processed)
+            return ModelData(
+                name, columns=pipeline.columns, raw_rank_labels=raw_rank_labels, **processed
+            )
 
         def timed_fit(data, n, patience=0, stop_metric=None):
             nonlocal train_seconds
             tic = time.perf_counter()
             extra = {"ranking_loss": ranking_loss} if ranking_loss is not None else {}
-            model = fit(data, n, threads, model_seed, patience, stop_metric, hyperparameters, **extra)
+            model = fit(
+                data, n, threads, model_seed, patience, stop_metric, hyperparameters, **extra
+            )
             elapsed = time.perf_counter() - tic
             train_seconds += elapsed
             return model, elapsed

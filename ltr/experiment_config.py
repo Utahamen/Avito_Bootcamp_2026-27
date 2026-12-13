@@ -27,6 +27,7 @@ LGB = {"num_leaves": 31, "learning_rate": 0.1, "min_child_samples": 20, "reg_lam
 PARAMS = {
     **{m: CAT for m in DEFAULTS if m.startswith("cat_")},
     **{m: LGB for m in DEFAULTS if m.startswith("lgb_")},
+    "lgb_xendcg": LGB | {"objective_seed": 5},
     "xgb_ndcg": {"max_depth": 6, "learning_rate": 0.1, "reg_lambda": 1.0, "min_child_weight": 1.0},
     "logistic": {"C": 1.0, "tol": 0.0001},
 }

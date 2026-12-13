@@ -102,6 +102,7 @@ def pipeline_for(job):
         "features": comp["features"],
         "nlp": comp["nlp"],
         "seed": comp["seed"],
+        "exclude_columns": comp.get("exclude_columns", []),
         "cache": {"directory": job["shared"], "features": False},
     }
     pipeline = FeaturePipeline(
@@ -217,7 +218,12 @@ def train_model(job, directory, peak):
         convergence = {"model": None}
         del processed
     else:
-        data = ModelData(component["model"], processed, columns=pipeline.columns)
+        data = ModelData(
+            component["model"],
+            processed,
+            columns=pipeline.columns,
+            raw_rank_labels=component.get("raw_rank_labels", False),
+        )
         del processed
         params = component["parameters"].copy()
         iterations = params.pop("max_iter" if component["model"] == "logistic" else "iterations")
@@ -324,7 +330,12 @@ def predict_model(job, directory, peak):
                     scores, probs = score(comp["ltr03"], model, features, pipeline.columns), {}
                     del features
                 else:
-                    data = ModelData(comp["model"], features, columns=pipeline.columns)
+                    data = ModelData(
+                        comp["model"],
+                        features,
+                        columns=pipeline.columns,
+                        raw_rank_labels=comp.get("raw_rank_labels", False),
+                    )
                     del features
                     if comp.get("objective") is None:
                         scores, probs = predict(model, data, "train"), {}

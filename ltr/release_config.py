@@ -22,7 +22,7 @@ WINDOWS = {
     "control": ([0, 1, 2], [4], "train"),
     "final": ([0, 1, 2, 3, 4], [8, 9, 10, 11, 12], "test"),
 }
-MODELS = {"cat_multi", "cat_reg", "cat_yeti", "logistic", "lgb_reg", "lgb_multi"}
+MODELS = {"cat_multi", "cat_reg", "cat_yeti", "logistic", "lgb_reg", "lgb_multi", "lgb_xendcg"}
 
 
 def load_release(path):
@@ -68,6 +68,8 @@ def load_release(path):
                 "objective",
                 "ranking_loss",
                 "ltr03",
+                "exclude_columns",
+                "raw_rank_labels",
                 "nlp",
                 "seed",
                 "score",
@@ -114,6 +116,12 @@ def load_release(path):
             validate_adapter(c, params.get(name))
             if c["ltr03"] != "residual":
                 continue
+        if "exclude_columns" in c and (
+            c["exclude_columns"] != ["location_id"] or model != "cat_multi"
+        ):
+            raise ValueError("Expected classifier location_id ablation")
+        if "raw_rank_labels" in c and (c["raw_rank_labels"] is not True or model != "lgb_xendcg"):
+            raise ValueError("Expected original XENDCG labels")
         cap = "max_iter" if model == "logistic" else "iterations"
         from .catboost_device import DEVICE_FIELDS, device_options
 

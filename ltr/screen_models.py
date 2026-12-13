@@ -40,8 +40,9 @@ def group_sizes(frame):
 
 
 class ModelData:
-    def __init__(self, name, train, *, columns=None, **parts):
+    def __init__(self, name, train, *, columns=None, raw_rank_labels=False, **parts):
         self.name = name
+        self.raw_rank_labels = raw_rank_labels
         self.columns = BASE if columns is None else columns
         self.categories = [c for c in CAT if c in self.columns]
         frames = {"train": train, **parts}
@@ -73,9 +74,20 @@ class ModelData:
                         train_column, self.x[key][col]
                     )
         self.y = {k: v["target"].to_numpy() for k, v in frames.items() if "target" in v.columns}
-        if name == "lgb_xendcg":
+        if name == "lgb_xendcg" and not raw_rank_labels:
             self.y = {k: np.where(y == 3, 2, y) for k, y in self.y.items()}
         self.groups = {k: group_sizes(v) for k, v in frames.items()}
+        if raw_rank_labels:
+            if name != "lgb_xendcg":
+                raise ValueError("raw_rank_labels requires rank_xendcg")
+            for key, frame in frames.items():
+                ids = frame["search_id"].to_numpy()
+                if not len(ids) or np.count_nonzero(ids[1:] != ids[:-1]) + 1 != len(
+                    self.groups[key]
+                ):
+                    raise ValueError("XENDCG requires contiguous search groups")
+            if any(not np.isin(y, [0, 1, 3]).all() for y in self.y.values()):
+                raise ValueError("XENDCG requires original labels 0, 1, 3")
 
 
 def fit(
@@ -115,7 +127,9 @@ def fit(
 
             validate(ranking_loss, name)
             if pointwise is not None or patience:
-                raise ValueError("Fixed-budget ranking objectives require the unmodified training pool")
+                raise ValueError(
+                    "Fixed-budget ranking objectives require the unmodified training pool"
+                )
             loss = LOSSES[ranking_loss]
         if binary:
             loss = "Logloss"
@@ -173,6 +187,8 @@ def fit(
                 )
             else:
                 options["objective"] = "rank_xendcg"
+                if data.raw_rank_labels:
+                    options["device_type"] = "cpu"
         if patience:
 
             def evaluate(labels, pred):
