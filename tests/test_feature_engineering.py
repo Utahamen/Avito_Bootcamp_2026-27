@@ -1,15 +1,12 @@
 import math
 
-import numpy as np
 import polars as pl
 import pytest
 
-from ltr.experiment import baseline_for, ranking
-from ltr.experiment_config import NLP, load
 from ltr.feature_pipeline import FeaturePipeline
 from ltr.features import BASE
 from ltr.relative import F1, F7, f1
-from ltr.screen_models import ModelData, fit, predict
+from ltr.release_config import NLP
 from ltr.text_features import F5, LEXICAL, TextFeatures, lexical, tokenise
 
 
@@ -110,38 +107,3 @@ def test_pipeline_cache_order_no_labels_and_isolation(tmp_path):
     smaller = pipeline("A")
     smaller.transform_parts(train.head(3), test=test)
     assert not any(x["hit"] for x in smaller.events)
-
-
-def test_config_groups_variants_baseline(tmp_path, monkeypatch):
-    cfg = tmp_path / "cfg.yaml"
-    base = "id: x\ntitle: T\nhypothesis: H\nmodels: {lgb_reg: {params: {num_leaves: [15,31]}}}\n"
-    cfg.write_text(base + "features: [F5]\n")
-    _, rows = load(cfg)
-    assert len(rows) == 4 and rows[0]["axes"] == {"num_leaves": 15}
-    cfg.write_text(base + "features: [F0,F7]\n")
-    with pytest.raises(ValueError, match="requires"):
-        load(cfg)
-    common = {
-        "experiment": "x",
-        "status": "FINISHED",
-        "model": "lgb_reg",
-        "fraction": 1.0,
-        "identity": {"raw_sha256": "raw", "data_sha256": "data", "config_sha256": "c"},
-        "metrics": {"positive_searches": 1, "ndcg": 0.3},
-    }
-    finished = [r | common | {"run_id": str(i) * 32} for i, r in enumerate(rows)]
-    assert [r["folds"] for r in ranking(finished)] == ["A+B", "A+B"]
-    monkeypatch.setattr("ltr.experiment.records", lambda name: finished)
-    assert baseline_for({"run_id": "0" * 32}, "A", "raw", "data")["ndcg"] == 0.3
-    with pytest.raises(ValueError):
-        baseline_for("x", "A", "raw", "data")
-
-
-def test_ltr_adapters_text_only_and_f0_contract():
-    base = examples()
-    frame = TextFeatures(base, NLP).transform(base)
-    data = ModelData("logistic", frame, columns=F5, valid=frame)
-    model = fit(data, 8, 2, 42)
-    assert np.isfinite(predict(model, data, "valid")).all()
-    full = base.with_columns(pl.lit(1).alias(k) for k in BASE if k not in base.columns)
-    assert list(ModelData("logistic", full).x["train"].columns) == BASE

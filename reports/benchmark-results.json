@@ -1,0 +1,134 @@
+{
+  "settings": {
+    "fraction": 0.3,
+    "iterations": 80,
+    "threads": 4
+  },
+  "features": [
+    "pctr",
+    "price",
+    "item_age_days",
+    "category",
+    "location_id",
+    "user_known",
+    "user_history_present",
+    "user_views_7d",
+    "user_item_views_7d",
+    "user_logcat_views_7d",
+    "user_item_hours_since_view",
+    "user_logcat_view_share_7d",
+    "user_logcat_hours_since_view",
+    "user_logcat_median_view_price_7d",
+    "price_vs_user_logcat_median_7d"
+  ],
+  "train": {
+    "rows": 597198,
+    "groups": 17506,
+    "counts": {
+      "0": 585525,
+      "1": 11372,
+      "3": 301
+    }
+  },
+  "val": {
+    "rows": 646811,
+    "groups": 19084,
+    "counts": {
+      "0": 634148,
+      "1": 12344,
+      "3": 319
+    },
+    "positive_groups": 6397,
+    "contact_groups": 281
+  },
+  "results": [
+    {
+      "model": "pctr",
+      "fit_seconds": 0.0,
+      "total_seconds": 0.0001471419999461432,
+      "ndcg": 0.2635636164993221,
+      "contact_ndcg": 0.31543994672232345,
+      "no_contact_ndcg": 0.2611801552840403
+    },
+    {
+      "model": "constant",
+      "fit_seconds": 0.0,
+      "total_seconds": 0.00021559399999659945,
+      "ndcg": 0.17777013967568733,
+      "contact_ndcg": 0.17567607509364813,
+      "no_contact_ndcg": 0.1778663516030178
+    },
+    {
+      "model": "LightGBM regression",
+      "fit_seconds": 1.8856059969999706,
+      "total_seconds": 2.4747868619999736,
+      "ndcg": 0.26109943013078063,
+      "contact_ndcg": 0.3181587237443859,
+      "no_contact_ndcg": 0.25847783734048907
+    },
+    {
+      "model": "LightGBM LambdaRank",
+      "fit_seconds": 2.6463035089999494,
+      "total_seconds": 3.192146747000038,
+      "ndcg": 0.2537834964680827,
+      "contact_ndcg": 0.2864061222207825,
+      "no_contact_ndcg": 0.2522846479009622
+    },
+    {
+      "model": "LightGBM multiclass",
+      "fit_seconds": 4.597038393000048,
+      "total_seconds": 5.846756208999977,
+      "ndcg": 0.2546286252939135,
+      "contact_ndcg": 0.30173224572717483,
+      "no_contact_ndcg": 0.25246444652645983
+    },
+    {
+      "model": "LightGBM RankXENDCG",
+      "fit_seconds": 1.9154247679999798,
+      "total_seconds": 2.3626186519999237,
+      "ndcg": 0.25336764144128476,
+      "contact_ndcg": 0.2936678514669139,
+      "no_contact_ndcg": 0.25151604578772
+    },
+    {
+      "model": "CatBoost regression",
+      "fit_seconds": 3.9662916009999662,
+      "total_seconds": 4.112819185000035,
+      "ndcg": 0.2700164562872213,
+      "contact_ndcg": 0.3100233675214796,
+      "no_contact_ndcg": 0.26817833626484944
+    },
+    {
+      "model": "CatBoost multiclass",
+      "fit_seconds": 15.900310656999977,
+      "total_seconds": 16.163369374000013,
+      "ndcg": 0.2751461100580134,
+      "contact_ndcg": 0.3165684445512562,
+      "no_contact_ndcg": 0.2732429583260642
+    },
+    {
+      "model": "CatBoost YetiRank",
+      "fit_seconds": 28.549767918000043,
+      "total_seconds": 28.75903085699997,
+      "ndcg": 0.27659218905940214,
+      "contact_ndcg": 0.3150605064947811,
+      "no_contact_ndcg": 0.2748247598247159
+    },
+    {
+      "model": "XGBoost rank:ndcg",
+      "fit_seconds": 3.5131248299999243,
+      "total_seconds": 4.157449014000122,
+      "ndcg": 0.24701039080211706,
+      "contact_ndcg": 0.28560754436558594,
+      "no_contact_ndcg": 0.2452370421835208
+    },
+    {
+      "model": "LogisticRegression multiclass",
+      "fit_seconds": 9.091894443000001,
+      "total_seconds": 10.030656655999792,
+      "ndcg": 0.2714592108183192,
+      "contact_ndcg": 0.32236662504018404,
+      "no_contact_ndcg": 0.2691202665089104
+    }
+  ]
+}

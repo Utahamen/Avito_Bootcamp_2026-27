@@ -1,0 +1,175 @@
+{
+  "run_id": "53f2a53f69d94e8bb20798856ba08610",
+  "results": [
+    {
+      "model": "pctr",
+      "fit_seconds": 0.0,
+      "total_seconds": 6.280001252889633e-05,
+      "ndcg": 0.2635636164993221,
+      "contact_ndcg": 0.31543994672232345,
+      "no_contact_ndcg": 0.2611801552840403,
+      "metric_max_error": 5.551115123125783e-17,
+      "delta_reference": 0.0
+    },
+    {
+      "model": "constant",
+      "fit_seconds": 0.0,
+      "total_seconds": 3.050011582672596e-05,
+      "ndcg": 0.17777013967568733,
+      "contact_ndcg": 0.17567607509364813,
+      "no_contact_ndcg": 0.1778663516030178,
+      "metric_max_error": 5.551115123125783e-17,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": -0.08579347682363472,
+      "vs_pctr_low": -0.0939077300986935,
+      "vs_pctr_high": -0.0772621887319652
+    },
+    {
+      "model": "LightGBM regression",
+      "fit_seconds": 1.2770601001102477,
+      "total_seconds": 1.5827603000216186,
+      "ndcg": 0.26109943013078063,
+      "contact_ndcg": 0.3181587237443859,
+      "no_contact_ndcg": 0.25847783734048907,
+      "metric_max_error": 5.551115123125783e-17,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": -0.0024641863685414605,
+      "vs_pctr_low": -0.00753817562198282,
+      "vs_pctr_high": 0.0025852053623665115
+    },
+    {
+      "model": "LightGBM LambdaRank",
+      "fit_seconds": 1.9300053999759257,
+      "total_seconds": 2.3073958000168204,
+      "ndcg": 0.2537834964680827,
+      "contact_ndcg": 0.2864061222207825,
+      "no_contact_ndcg": 0.2522846479009622,
+      "metric_max_error": 0.0,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": -0.009780120031239407,
+      "vs_pctr_low": -0.015721873739950813,
+      "vs_pctr_high": -0.0038270078747534315
+    },
+    {
+      "model": "LightGBM multiclass",
+      "fit_seconds": 3.50662889983505,
+      "total_seconds": 4.403932000044733,
+      "ndcg": 0.2546286252939135,
+      "contact_ndcg": 0.30173224572717483,
+      "no_contact_ndcg": 0.25246444652645983,
+      "metric_max_error": 5.551115123125783e-17,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": -0.008934991205408605,
+      "vs_pctr_low": -0.014775588003397259,
+      "vs_pctr_high": -0.0034304805754266027
+    },
+    {
+      "model": "LightGBM RankXENDCG",
+      "fit_seconds": 1.5490806000307202,
+      "total_seconds": 1.8888724998105317,
+      "ndcg": 0.25336764144128476,
+      "contact_ndcg": 0.2936678514669139,
+      "no_contact_ndcg": 0.25151604578772,
+      "metric_max_error": 5.551115123125783e-17,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": -0.010195975058037321,
+      "vs_pctr_low": -0.01571233556564194,
+      "vs_pctr_high": -0.004429819341530609
+    },
+    {
+      "model": "CatBoost regression",
+      "fit_seconds": 6.454629099927843,
+      "total_seconds": 6.765437999973074,
+      "ndcg": 0.2700164562872213,
+      "contact_ndcg": 0.3100233675214796,
+      "no_contact_ndcg": 0.26817833626484944,
+      "metric_max_error": 0.0,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": 0.006452839787899279,
+      "vs_pctr_low": 0.0022765538786812907,
+      "vs_pctr_high": 0.010806363234317867
+    },
+    {
+      "model": "CatBoost multiclass",
+      "fit_seconds": 17.43058619997464,
+      "total_seconds": 17.755818400066346,
+      "ndcg": 0.2751461100580134,
+      "contact_ndcg": 0.3165684445512562,
+      "no_contact_ndcg": 0.2732429583260642,
+      "metric_max_error": 5.551115123125783e-17,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": 0.011582493558691356,
+      "vs_pctr_low": 0.0075191103418952646,
+      "vs_pctr_high": 0.015501949723318606
+    },
+    {
+      "model": "CatBoost YetiRank",
+      "fit_seconds": 26.518476099940017,
+      "total_seconds": 26.81641239998862,
+      "ndcg": 0.27659218905940214,
+      "contact_ndcg": 0.3150605064947811,
+      "no_contact_ndcg": 0.2748247598247159,
+      "metric_max_error": 0.0,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": 0.013028572560080094,
+      "vs_pctr_low": 0.008778948637937612,
+      "vs_pctr_high": 0.017405239707009346
+    },
+    {
+      "model": "XGBoost rank:ndcg",
+      "fit_seconds": 2.565296099986881,
+      "total_seconds": 2.9426565000321716,
+      "ndcg": 0.24701039080211706,
+      "contact_ndcg": 0.28560754436558594,
+      "no_contact_ndcg": 0.2452370421835208,
+      "metric_max_error": 0.0,
+      "delta_reference": 0.0,
+      "vs_pctr_delta": -0.016553225697205003,
+      "vs_pctr_low": -0.022598892487996555,
+      "vs_pctr_high": -0.010225939457230576
+    },
+    {
+      "model": "XGBoost rank:ndcg (train-only)",
+      "fit_seconds": 2.4496000001672655,
+      "total_seconds": 2.815051699988544,
+      "ndcg": 0.24531591572691144,
+      "contact_ndcg": 0.2767727897876683,
+      "no_contact_ndcg": 0.24387062769370796,
+      "metric_max_error": 0.0,
+      "vs_pctr_delta": -0.018247700772410603,
+      "vs_pctr_low": -0.02410174049048114,
+      "vs_pctr_high": -0.01210685363540859
+    },
+    {
+      "model": "LogisticRegression multiclass",
+      "fit_seconds": 6.973798400023952,
+      "total_seconds": 7.6317552998661995,
+      "ndcg": 0.2714633694968052,
+      "contact_ndcg": 0.32236662504018404,
+      "no_contact_ndcg": 0.2691246162581379,
+      "metric_max_error": 0.0,
+      "delta_reference": 4.158678486021472e-06,
+      "vs_pctr_delta": 0.007899752997483156,
+      "vs_pctr_low": 0.003994613605213384,
+      "vs_pctr_high": 0.011510782175006862
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "CatBoost YetiRank",
+      "second": "CatBoost multiclass",
+      "delta": 0.0014460790013887403,
+      "low": -0.001963126889200811,
+      "high": 0.00464197418061667
+    },
+    {
+      "first": "XGBoost rank:ndcg (train-only)",
+      "second": "XGBoost rank:ndcg",
+      "delta": -0.0016944750752056002,
+      "low": -0.006163242953681283,
+      "high": 0.002909553959220961
+    }
+  ],
+  "seconds": 87.84476549993269,
+  "peak_bytes": 2416160768
+}

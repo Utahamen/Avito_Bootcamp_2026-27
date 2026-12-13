@@ -1,0 +1,8 @@
+attempt,stepik_id,ndcg_at_10,internal_release,comment
+1,1858498260,0.29488862,submission-01,CatBoostClassifier
+2,1858992331,0.29659693,submission-02,Pairs RRF
+3,1858998331,0.29622760,submission-03,Extended RRF
+4,1859115916,0.29746015,submission-04,GPU Best-Best
+5,1859330725,0.29780974,submission-05,Both E5-base
+6,1859330959,0.29780974,,Вероятный повтор Both E5-base. Побайтовое совпадение не подтверждено.
+7,1859425915,0.29733271,submission-06,Seed Ensemble

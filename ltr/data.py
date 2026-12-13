@@ -34,11 +34,12 @@ SCHEMA = {
 }
 
 
-def prepare(cfg):
+def prepare(cfg, splits=("train", "test")):
     raw, cache = Path(cfg["raw"]), Path(cfg["cache"])
     cache.mkdir(parents=True, exist_ok=True)
-    metadata = {}
-    for split in ("train", "test"):
+    manifest = cache / "manifest.json"
+    metadata = json.loads(manifest.read_text()) if manifest.exists() else {}
+    for split in splits:
         source, dest = raw / f"{split}.csv.gz", cache / f"{split}.parquet"
         schema = SCHEMA | ({"target": pl.Int8} if split == "train" else {})
         with gzip.open(source, "rt", encoding="utf-8") as file:
@@ -55,16 +56,6 @@ def prepare(cfg):
             pl.scan_parquet(dest).group_by("day").len().sort("day").collect().rows(),
             flush=True,
         )
-    (cache / "manifest.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    from .runtime import write_json
 
-
-def checked_scan(cfg, split):
-    cache = Path(cfg["cache"])
-    meta = json.loads((cache / "manifest.json").read_text(encoding="utf-8"))[split]
-    parquet = cache / f"{split}.parquet"
-    if (
-        digest(Path(cfg["raw"]) / f"{split}.csv.gz") != meta["raw_sha256"]
-        or digest(parquet) != meta["parquet_sha256"]
-    ):
-        raise ValueError("Source or cache changed. Run prepare again.")
-    return pl.scan_parquet(parquet)
+    write_json(manifest, metadata)

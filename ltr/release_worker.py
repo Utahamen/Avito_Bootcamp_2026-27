@@ -6,9 +6,8 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
-from .experiment_config import needs_text
-from .experiment_worker import write_json
-from .runtime import configure_values, digest
+from .release_config import needs_text
+from .runtime import configure_values, digest, write_json
 
 
 def read_json(path):
@@ -102,7 +101,6 @@ def pipeline_for(job):
         "features": comp["features"],
         "nlp": comp["nlp"],
         "seed": comp["seed"],
-        "exclude_columns": comp.get("exclude_columns", []),
         "cache": {"directory": job["shared"], "features": False},
     }
     pipeline = FeaturePipeline(
@@ -115,7 +113,7 @@ def pipeline_for(job):
     return pipeline
 
 
-def state_for(job, pipeline, train=None):
+def state_for(job, pipeline, train=None, *, expected_sha=None):
     import joblib
 
     from .personal import INPUTS, fit_priors
@@ -143,8 +141,10 @@ def state_for(job, pipeline, train=None):
         sha = write_binary(root, "state.joblib", lambda file: joblib.dump(state, file, compress=3))
         write_json(root / "state.json", {"identity": identity, "sha256": sha})
     else:
-        state = joblib.load(root / "state.joblib")
         sha = meta["sha256"]
+        if train is None and sha != expected_sha:
+            raise ValueError("Fitted feature state SHA-256 differs from the training state")
+        state = joblib.load(root / "state.joblib")
     return state, sha
 
 
@@ -183,8 +183,7 @@ def train_model(job, directory, peak):
     import joblib
 
     from .feature_pipeline import keys_digest
-    from .pointwise import PointwiseModel, fit_pointwise
-    from .screen_models import ModelData, fit, iteration_counts
+    from .models import fit
 
     component = job["component"]
     ident = job["fit_identity"]
@@ -194,76 +193,16 @@ def train_model(job, directory, peak):
         job["train"], ident["train_days"], labeled=True, include_text=needs_text(pipeline.groups)
     )
     selected_rows_sha256 = keys_digest(frame, frame.columns)
+    row_count = len(frame)
     state, state_sha = state_for(job, pipeline, frame)
     processed = build_matrix(job, pipeline, state, state_sha, frame, ident["train_sha256"])
     pipeline.encoder = None
-    target = frame.select("search_id", "item_id", "target")
     del state, frame
-    if "ltr03" in component:
-        from .ltr03.models import fit_model
-
-        model, effective = fit_model(
-            component["ltr03"],
-            processed,
-            pipeline.columns,
-            component["parameters"],
-            job["threads"],
-            component["seed"],
-        )
-        counts = {
-            "model": component["parameters"].get(
-                "epochs", component["parameters"].get("iterations")
-            )
-        }
-        convergence = {"model": None}
-        del processed
-    else:
-        data = ModelData(
-            component["model"],
-            processed,
-            columns=pipeline.columns,
-            raw_rank_labels=component.get("raw_rank_labels", False),
-        )
-        del processed
-        params = component["parameters"].copy()
-        iterations = params.pop("max_iter" if component["model"] == "logistic" else "iterations")
-        if component.get("objective") is None:
-            model = fit(
-                data,
-                iterations,
-                job["threads"],
-                component["seed"],
-                hyperparameters=params,
-                ranking_loss=component.get("ranking_loss"),
-            )
-            if component["model"].startswith("cat_") and model.random_seed_ != component["seed"]:
-                raise ValueError(
-                    "CatBoost fitted model seed differs from the release configuration"
-                )
-            count, _, converged = iteration_counts(component["model"], model)
-            counts, convergence = {"model": count}, {"model": converged}
-        else:
-            model, counts, convergence = fit_pointwise(
-                data,
-                target,
-                iterations,
-                job["threads"],
-                component["seed"],
-                component["objective"],
-                params,
-            )
-        del data
-        estimators = model.components if isinstance(model, PointwiseModel) else {"model": model}
-        effective = {}
-        for label, estimator in estimators.items():
-            if component["model"] == "logistic":
-                effective[label] = estimator.named_steps["logisticregression"].get_params(
-                    deep=False
-                )
-            elif component["model"].startswith("cat_"):
-                effective[label] = estimator.get_all_params()
-            else:
-                effective[label] = estimator.get_params(deep=False)
+    model = fit(processed, pipeline.columns, component, job["threads"])
+    del processed
+    effective = {"model": model.get_all_params()}
+    counts = {"model": int(model.tree_count_)}
+    convergence = {"model": None}
     sha = write_binary(directory, "model.joblib", lambda file: joblib.dump(model, file, compress=3))
     write_json(
         directory / "fit.json",
@@ -275,7 +214,7 @@ def train_model(job, directory, peak):
             "component": component,
             "estimator_parameters": effective,
             "selected_rows_sha256": selected_rows_sha256,
-            "rows": len(target),
+            "rows": row_count,
             "iterations": counts,
             "converged": convergence,
             "seconds": time.perf_counter() - started,
@@ -290,8 +229,7 @@ def predict_model(job, directory, peak):
     import pyarrow.parquet as pq
 
     from .data import KEY
-    from .ensemble import component_score
-    from .screen_models import ModelData, predict
+    from .models import predict
 
     started = time.perf_counter()
     ident = job["fit_identity"]
@@ -301,12 +239,12 @@ def predict_model(job, directory, peak):
     pipeline = pipeline_for(job)
     if fit_record["columns"] != pipeline.columns:
         raise ValueError("Fitted columns do not match the current feature schema")
-    state, state_sha = state_for(job, pipeline)
-    if fit_record["state_sha256"] != state_sha:
-        raise ValueError("Fitted feature state differs from the training state")
+    state, state_sha = state_for(job, pipeline, expected_sha=fit_record["state_sha256"])
     model = joblib.load(directory / "model.joblib")
+    if model.feature_names_ != pipeline.columns:
+        raise ValueError("CatBoost feature names differ from the frozen schema")
     comp = job["component"]
-    labeled = job["mode"] == "control"
+    labeled = job["mode"] != "final"
     frame = frame_for(
         job["predict"],
         job["predict_days"],
@@ -324,28 +262,9 @@ def predict_model(job, directory, peak):
                 features = build_matrix(
                     job, pipeline, state, state_sha, part, prediction_identity["data_sha256"]
                 )
-                if "ltr03" in comp:
-                    from .ltr03.models import score
-
-                    scores, probs = score(comp["ltr03"], model, features, pipeline.columns), {}
-                    del features
-                else:
-                    data = ModelData(
-                        comp["model"],
-                        features,
-                        columns=pipeline.columns,
-                        raw_rank_labels=comp.get("raw_rank_labels", False),
-                    )
-                    del features
-                    if comp.get("objective") is None:
-                        scores, probs = predict(model, data, "train"), {}
-                    else:
-                        scores, probs = model.predict(data.x["train"])
-                    del data
-                output = part.select(*KEY, *target_cols).with_columns(
-                    pl.Series("score", scores), *(pl.Series(k, v) for k, v in probs.items())
-                )
-                output = component_score(output, comp["score"]).select(*KEY, *target_cols, "score")
+                scores = predict(model, features, pipeline.columns, comp["model"])
+                del features
+                output = part.select(*KEY, *target_cols).with_columns(pl.Series("score", scores))
                 if not output["score"].is_finite().all():
                     raise ValueError("Non-finite component prediction")
                 table = output.to_arrow()
@@ -375,7 +294,33 @@ def main():
     job = read_json(Path(sys.argv[3]))
     _, peak = configure_values({"threads": job["threads"], "memory_bytes": job["memory_bytes"]})
     if action == "fit":
-        train_model(job, directory, peak)
+        import mlflow
+
+        from .gpu_telemetry import NvidiaMonitor
+        from .tracking import setup
+
+        setup({"output": job["tracking"], "experiment": "both-e5-base"})
+        with mlflow.start_run(run_name=f"{job['mode']}/{job['component']['model']}") as run:
+            mlflow.log_params(
+                job["component"]["parameters"]
+                | {
+                    "seed": job["component"]["seed"],
+                    "train_days": str(job["fit_identity"]["train_days"]),
+                    "train_sha256": job["fit_identity"]["train_sha256"],
+                }
+            )
+            monitor = NvidiaMonitor("0")
+            monitor.start()
+            try:
+                train_model(job, directory, peak)
+            finally:
+                gpu = monitor.stop()
+            record = read_json(directory / "fit.json")
+            record["gpu_telemetry"] = gpu
+            record["mlflow_run_id"] = run.info.run_id
+            mlflow.log_metrics({"seconds": record["seconds"], "peak_bytes": record["peak_bytes"]})
+            mlflow.log_dict(record, "fit.json")
+            write_json(directory / "fit.json", record)
     elif action == "predict":
         predict_model(job, directory, peak)
     else:

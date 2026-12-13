@@ -30,6 +30,7 @@ models/
 *.parquet
 *.csv
 !experiments/submissions.csv
+!experiments/stepik_attempts.csv
 *.csv.gz
 *.npy
 *.npz
@@ -46,11 +47,21 @@ models/
 *.bin
 submission*.txt
 
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.log
+*.ckpt
+*.h5
+*.pfx
+
 # Generated research reports
-/benchmark/run.log
-/benchmark/results.json
 /reports/*
 !/reports/README.md
+!/reports/audit.json
+!/reports/comparison.json
+!/reports/benchmark-results.json
 !/reports/release-02/
 /reports/release-02/*
 !/reports/release-02/README.md
@@ -78,7 +89,6 @@ submission*.txt
 !/reports/robust-01/confirm-results.json
 !/reports/robust-01/stress-results.json
 !/reports/robust-01/control-results.json
-/configs/drift/exp-drift-01-local.yaml
 
 !/reports/features-01/
 
@@ -87,3 +97,8 @@ submission*.txt
 !/reports/ltr-03/
 
 !/reports/ltr-04/
+
+!/reports/cleanup/
+/reports/cleanup/*
+!/reports/cleanup/*.md
+!/reports/cleanup/regression.json

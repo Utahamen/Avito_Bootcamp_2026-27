@@ -44,8 +44,6 @@ def test_full_zip_explicit_sources_and_hashes(repo, tmp_path):
         "ltr/run.py": "print(1)",
         "tests/test_run.py": "assert True",
         "configs/x.yaml": "folds: [A]",
-        "benchmark/README.md": "# Benchmark",
-        "benchmark/requirements.txt": "pytest",
         "README.md": "# Review fixture",
         "FEATURES.md": "# Features",
         "uv.lock": "version = 1",
@@ -77,7 +75,7 @@ def test_full_zip_explicit_sources_and_hashes(repo, tmp_path):
     git(repo, "add", "README.md")
     git(repo, "commit", "-qm", "Base")
     out = tmp_path / "review"
-    archive = snapshot(repo, out, with_zip=True, aggregates=False)
+    archive = snapshot(repo, out, with_zip=True)
     m = manifest(out)
     with zipfile.ZipFile(archive) as z:
         names = z.namelist()
@@ -94,7 +92,7 @@ def test_full_zip_explicit_sources_and_hashes(repo, tmp_path):
     assert "configs/unsafe.yaml" in {r["path"] for r in m["excluded"]}
     assert "data/raw/pack_submission.py" not in names
     with pytest.raises(ValueError):
-        snapshot(repo, out, with_zip=True, aggregates=False)
+        snapshot(repo, out, with_zip=True)
 
 
 def test_delta_tracked_renamed_deleted_and_worktree(repo, tmp_path):
@@ -117,7 +115,7 @@ def test_delta_tracked_renamed_deleted_and_worktree(repo, tmp_path):
     write(repo, "ltr/private.py", "SERVICE_" + "PASSWORD = " + repr(credential))
     git(repo, "add", "ltr/private.py")
     out = tmp_path / "delta"
-    snapshot(repo, out, "delta", base, aggregates=False)
+    snapshot(repo, out, "delta", base)
     m = manifest(out)
     assert m["base_commit"] == base and m["git_dirty"]
     changes = json.loads((out / "git/changed-files.json").read_text(encoding="utf-8"))

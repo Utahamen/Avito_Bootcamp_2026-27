@@ -4,7 +4,6 @@ import csv
 import hashlib
 import io
 import json
-import math
 import re
 import subprocess
 import zipfile
@@ -14,9 +13,8 @@ SOURCES = {
     "ltr": {".py"},
     "tests": {".py"},
     "configs": {".yaml", ".yml", ".md"},
-    "benchmark": {".py", ".md", ".txt"},
 }
-ROOT_FILES = {"pyproject.toml", "uv.lock", ".python-version", ".gitignore"}
+ROOT_FILES = {"pyproject.toml", "uv.lock", ".python-version", ".gitignore", ".gitattributes"}
 PRIVATE_DIRS = {
     ".git",
     ".venv",
@@ -61,10 +59,10 @@ def allowed(path, packer=False):
         return False
     if len(parts) == 1:
         return file in ROOT_FILES or ext == ".md"
-    if path in {"configs/ltr-03/torch/pyproject.toml", "configs/ltr-03/torch/uv.lock"}:
+    if path == "configs/release/both-base-reference.json":
         return True
     if parts[0] in SOURCES:
-        return ext in SOURCES[parts[0]] and (ext != ".txt" or path == "benchmark/requirements.txt")
+        return ext in SOURCES[parts[0]]
     if parts[0] == "reports" and len(parts) == 3 and parts[1] == "ltr-04":
         return ext == ".md" or file in {
             "prior.json",
@@ -129,6 +127,7 @@ def allowed(path, packer=False):
         "experiments/JOURNAL.md",
         "experiments/journal.json",
         "experiments/submissions.csv",
+        "experiments/stepik_attempts.csv",
         "data/raw/README.md",
     } or (packer and path == "data/raw/pack_submission.py")
 
@@ -198,6 +197,22 @@ def inspect_bytes(data, *, kind="source"):
             return "invalid or excessively nested JSON"
     if kind == "csv":
         rows = list(csv.reader(io.StringIO(text)))
+        if rows and rows[0] == [
+            "attempt",
+            "stepik_id",
+            "ndcg_at_10",
+            "internal_release",
+            "comment",
+        ]:
+            if len(rows) != 8 or any(
+                len(r) != 5
+                or not re.fullmatch(r"[1-7]", r[0])
+                or not re.fullmatch(r"\d{10}", r[1])
+                or not re.fullmatch(r"0\.\d+", r[2])
+                for r in rows[1:]
+            ):
+                return "unexpected Stepik attempts schema"
+            return None
         if not rows or rows[0] != [
             "number",
             "git_tag",
@@ -335,97 +350,6 @@ class Export:
             else:
                 parts.append(patch)
         self.payload[path] = b"".join(parts)
-
-    def aggregate(self):
-        from .experiment import ARCHIVE, archive_rows, ranking
-
-        release_smoke = safe_path(self.root, "artifacts/release-smoke-summary.json")
-        if release_smoke is not None:
-            self.add("aggregates/release-smoke.json", release_smoke.read_bytes(), "json")
-        saved = safe_path(self.root, "artifacts/release-saved-equivalence.json")
-        if saved is not None:
-            self.add("aggregates/release-saved-equivalence.json", saved.read_bytes(), "json")
-        rows = archive_rows() if safe_path(self.root, ARCHIVE.as_posix()) else []
-        if safe_directory(self.root, "artifacts/experiments"):
-            for experiment in sorted((self.root / "artifacts/experiments").iterdir()):
-                if not safe_directory(self.root, experiment.relative_to(self.root)):
-                    continue
-                for run in sorted(experiment.iterdir()):
-                    path = (run / "result.json").relative_to(self.root).as_posix()
-                    source = safe_path(self.root, path)
-                    if source is None:
-                        continue
-                    try:
-                        rows.append(json.loads(source.read_text(encoding="utf-8")))
-                    except (ValueError, OSError):
-                        self.excluded[path] = "unreadable result"
-        safe = []
-        for r in rows:
-            if r.get("fold") not in {"A", "B"}:
-                continue
-            metrics = {
-                k: v
-                for k, v in r.get("metrics", {}).items()
-                if isinstance(v, (int, float)) and math.isfinite(v)
-            }
-            item = {
-                k: r[k]
-                for k in (
-                    "experiment",
-                    "model",
-                    "fold",
-                    "fraction",
-                    "variant",
-                    "status",
-                    "run_id",
-                    "features",
-                    "parameters",
-                    "params",
-                    "objective",
-                    "identity",
-                    "baseline",
-                )
-                if k in r
-            }
-            item["metrics"] = metrics
-            # Failed runs are summarized by status; free-form errors can contain raw rows.
-            issue = inspect_bytes(json.dumps(item, ensure_ascii=False).encode(), kind="json")
-            if issue:
-                self.excluded[f"aggregate/run/{r.get('run_id', 'unknown')}"] = issue
-            else:
-                safe.append(item)
-        self.json("aggregates/experiment-runner.json", {"ranking": ranking(safe), "runs": safe})
-        root = self.root / "artifacts/ensembles"
-        if not safe_directory(self.root, "artifacts/ensembles"):
-            return
-        for directory in sorted(root.iterdir()):
-            if directory.is_symlink() or directory.is_junction():
-                self.excluded[directory.relative_to(self.root).as_posix()] = (
-                    "symbolic link or junction"
-                )
-                continue
-            paths = [directory / "result.json"] if directory.is_dir() else [directory]
-            for file in paths:
-                name = file.relative_to(self.root).as_posix()
-                source = safe_path(self.root, name)
-                if file.suffix != ".json" or source is None:
-                    continue
-                if source.stat().st_size > 8_000_000:
-                    self.excluded[name] = "aggregate exceeds size limit"
-                    continue
-                data = source.read_bytes()
-                issue = inspect_bytes(name.encode()) or inspect_bytes(data, kind="json")
-                if not issue:
-                    obj = json.loads(data)
-                    if not isinstance(obj, dict) or not (
-                        {"config", "components", "choices", "timing"}.issubset(obj)
-                        or {"order", "weights", "method", "components"}.issubset(obj)
-                    ):
-                        issue = "unexpected ensemble aggregate schema"
-                if issue:
-                    self.excluded[name] = issue
-                else:
-                    self.payload[name] = data
 
     def emit(self, out, with_zip, meta):
         index = [

@@ -1,0 +1,4 @@
+# Match the byte hashes used by the frozen release.
+data/raw/pack_submission.py text eol=crlf
+ltr/semantic.py text eol=crlf
+configs/release/features-01-both-base.yaml text eol=crlf

@@ -1,11 +1,10 @@
 """Set resource limits before loading numerical libraries."""
 
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
-
-import yaml
 
 
 def digest(path: Path) -> str:
@@ -13,9 +12,10 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def configure(path: Path):
-    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
-    return configure_values(cfg)
+def write_json(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def configure_values(cfg):

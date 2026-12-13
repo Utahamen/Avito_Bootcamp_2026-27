@@ -1,0 +1,297 @@
+{
+  "train": {
+    "rows": 3241272,
+    "searches": 95040,
+    "size_min_median_max": [
+      1,
+      35.0,
+      100
+    ],
+    "varying_within_search": {
+      "query": 0,
+      "category": 0,
+      "user_known": 1,
+      "user_views_7d": 1
+    },
+    "nulls": {
+      "search_id": 0,
+      "item_id": 0,
+      "day": 0,
+      "pctr": 0,
+      "price": 0,
+      "item_age_days": 0,
+      "category": 0,
+      "location_id": 0,
+      "query": 46,
+      "title": 17,
+      "user_known": 33,
+      "user_history_present": 33,
+      "user_views_7d": 33,
+      "user_item_views_7d": 33,
+      "user_logcat_views_7d": 33,
+      "user_item_hours_since_view": 3225636,
+      "user_logcat_view_share_7d": 836020,
+      "user_logcat_hours_since_view": 1243611,
+      "user_logcat_median_view_price_7d": 1250611,
+      "price_vs_user_logcat_median_7d": 1271845,
+      "target": 0
+    },
+    "days": [
+      {
+        "day": 0,
+        "rows": 696351,
+        "user_history_present": 0.7293084506738854,
+        "user_views_7d": 147.04030674890677,
+        "user_logcat_hours_since_view": 0.006111111111111111,
+        "user_item_hours_since_view": 0.02638888888888889,
+        "pctr": 0.15780546972719234,
+        "opens_only": 12797,
+        "contacts": 315,
+        "searches": 20258,
+        "positive_searches": 6577,
+        "contact_searches": 280
+      },
+      {
+        "day": 1,
+        "rows": 650481,
+        "user_history_present": 0.744839524469117,
+        "user_views_7d": 166.08249842806697,
+        "user_logcat_hours_since_view": 0.004722222222222222,
+        "user_item_hours_since_view": 0.0275,
+        "pctr": 0.15105302287076894,
+        "opens_only": 12950,
+        "contacts": 338,
+        "searches": 19048,
+        "positive_searches": 6422,
+        "contact_searches": 297
+      },
+      {
+        "day": 2,
+        "rows": 618995,
+        "user_history_present": 0.7490581461472846,
+        "user_views_7d": 195.7834446971851,
+        "user_logcat_hours_since_view": 0.006666666666666667,
+        "user_item_hours_since_view": 0.07166666666666667,
+        "pctr": 0.15600095105776285,
+        "opens_only": 11569,
+        "contacts": 324,
+        "searches": 18349,
+        "positive_searches": 5958,
+        "contact_searches": 284
+      },
+      {
+        "day": 3,
+        "rows": 628634,
+        "user_history_present": 0.7365676580256811,
+        "user_views_7d": 143.2577772051057,
+        "user_logcat_hours_since_view": 0.005,
+        "user_item_hours_since_view": 0.023333333333333334,
+        "pctr": 0.15090756786938006,
+        "opens_only": 11418,
+        "contacts": 272,
+        "searches": 18301,
+        "positive_searches": 5938,
+        "contact_searches": 241
+      },
+      {
+        "day": 4,
+        "rows": 646811,
+        "user_history_present": 0.7517234661962533,
+        "user_views_7d": 171.12498009452588,
+        "user_logcat_hours_since_view": 0.008611111111111111,
+        "user_item_hours_since_view": 0.008611111111111111,
+        "pctr": 0.15052631504411562,
+        "opens_only": 12344,
+        "contacts": 319,
+        "searches": 19084,
+        "positive_searches": 6397,
+        "contact_searches": 281
+      }
+    ]
+  },
+  "test": {
+    "rows": 979632,
+    "searches": 29368,
+    "size_min_median_max": [
+      1,
+      35.0,
+      100
+    ],
+    "varying_within_search": {
+      "query": 0,
+      "category": 0,
+      "user_known": 0,
+      "user_views_7d": 0
+    },
+    "nulls": {
+      "search_id": 0,
+      "item_id": 0,
+      "day": 0,
+      "pctr": 0,
+      "price": 0,
+      "item_age_days": 0,
+      "category": 0,
+      "location_id": 0,
+      "query": 0,
+      "title": 10,
+      "user_known": 0,
+      "user_history_present": 0,
+      "user_views_7d": 0,
+      "user_item_views_7d": 0,
+      "user_logcat_views_7d": 0,
+      "user_item_hours_since_view": 976233,
+      "user_logcat_view_share_7d": 222989,
+      "user_logcat_hours_since_view": 380898,
+      "user_logcat_median_view_price_7d": 382656,
+      "price_vs_user_logcat_median_7d": 387829
+    },
+    "days": [
+      {
+        "day": 8,
+        "rows": 198917,
+        "user_history_present": 0.8211213722306289,
+        "user_views_7d": 194.64686276185546,
+        "user_logcat_hours_since_view": 0.009444444444444445,
+        "user_item_hours_since_view": 0.011944444444444445,
+        "pctr": 0.15224178541803846,
+        "searches": 5965
+      },
+      {
+        "day": 9,
+        "rows": 206947,
+        "user_history_present": 0.8034134343575892,
+        "user_views_7d": 172.37069877794798,
+        "user_logcat_hours_since_view": 24.124166666666667,
+        "user_item_hours_since_view": 31.313055555555554,
+        "pctr": 0.15206442161519604,
+        "searches": 6255
+      },
+      {
+        "day": 10,
+        "rows": 189393,
+        "user_history_present": 0.8005100505298506,
+        "user_views_7d": 139.8374491137476,
+        "user_logcat_hours_since_view": 48.134166666666665,
+        "user_item_hours_since_view": 48.485,
+        "pctr": 0.1543123212579133,
+        "searches": 5627
+      },
+      {
+        "day": 11,
+        "rows": 202955,
+        "user_history_present": 0.7279396910645217,
+        "user_views_7d": 83.6260895272351,
+        "user_logcat_hours_since_view": 72.17472222222223,
+        "user_item_hours_since_view": 72.59138888888889,
+        "pctr": 0.15017487078416458,
+        "searches": 6107
+      },
+      {
+        "day": 12,
+        "rows": 181420,
+        "user_history_present": 0.7038584500055121,
+        "user_views_7d": 67.56208797266012,
+        "user_logcat_hours_since_view": 96.9413888888889,
+        "user_item_hours_since_view": 102.76027777777777,
+        "pctr": 0.15710802574137261,
+        "searches": 5414
+      }
+    ]
+  },
+  "train_to_test": {
+    "search_id": {
+      "unseen_values": 29368,
+      "unseen_rows": 979632,
+      "non_null_rows": 979632
+    },
+    "item_id": {
+      "unseen_values": 787587,
+      "unseen_rows": 864883,
+      "non_null_rows": 979632
+    },
+    "query": {
+      "unseen_values": 12896,
+      "unseen_rows": 704289,
+      "non_null_rows": 979632
+    },
+    "category": {
+      "unseen_values": 0,
+      "unseen_rows": 0,
+      "non_null_rows": 979632
+    },
+    "location_id": {
+      "unseen_values": 271,
+      "unseen_rows": 24226,
+      "non_null_rows": 979632
+    }
+  },
+  "benchmark": {
+    "train": {
+      "rows": 597198,
+      "groups": 17506,
+      "counts": {
+        "1": 11372,
+        "0": 585525,
+        "3": 301
+      }
+    },
+    "val": {
+      "rows": 646811,
+      "groups": 19084,
+      "counts": {
+        "0": 634148,
+        "1": 12344,
+        "3": 319
+      },
+      "positive_groups": 6397,
+      "contact_groups": 281
+    },
+    "pctr": {
+      "ndcg": 0.26356361649932203,
+      "contact_ndcg": 0.31543994672232345,
+      "no_contact_ndcg": 0.2611801552840403
+    },
+    "constant": {
+      "ndcg": 0.17777013967568733,
+      "contact_ndcg": 0.1756760750936481,
+      "no_contact_ndcg": 0.17786635160301775
+    },
+    "coverage": {
+      "search_id": {
+        "unseen_values": 19084,
+        "unseen_rows": 646811,
+        "non_null_rows": 646811
+      },
+      "item_id": {
+        "unseen_values": 517002,
+        "unseen_rows": 613704,
+        "non_null_rows": 646811
+      },
+      "query": {
+        "unseen_values": 6323,
+        "unseen_rows": 511945,
+        "non_null_rows": 646811
+      },
+      "category": {
+        "unseen_values": 0,
+        "unseen_rows": 0,
+        "non_null_rows": 646811
+      },
+      "location_id": {
+        "unseen_values": 195,
+        "unseen_rows": 28977,
+        "non_null_rows": 646811
+      }
+    }
+  },
+  "sources": {
+    "train": {
+      "raw_sha256": "fa744dbefb700509a3905f1f2f768541f71368846681ffa4083a590fe2b467d8",
+      "parquet_sha256": "5382d74045cdb74c500aecd76fa2757fe00266d4f45c9cc3fca3e256cb1e3d5c"
+    },
+    "test": {
+      "raw_sha256": "77a09b9b08742985b896bce4761c7845cccf97dcf5a61f43bca470c36cefde48",
+      "parquet_sha256": "9f180906ce60649803974d9136b22062575c09905a7d893b9a252bb965bea4ca"
+    }
+  }
+}

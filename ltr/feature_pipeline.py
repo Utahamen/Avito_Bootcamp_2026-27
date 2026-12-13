@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
@@ -11,9 +12,6 @@ import polars as pl
 from . import semantic
 from .data import KEY
 from .features import BASE
-from .history_features import COVERAGE, FREQ, ExposureHistory, diagnostic
-from .lexical_extra import COLUMNS as NLP_COLS
-from .lexical_extra import LexicalExtra
 from .personal import ALIASES, BLOCKS, INPUTS, fit_priors, transform
 from .relative import F1, F7, f1, f7
 from .runtime import digest
@@ -24,13 +22,7 @@ GROUPS = {"F0": BASE, "F1": F1, "F5": F5, "F7": F7} | {
 }
 
 
-GROUPS.update(
-    F4_FREQ=FREQ,
-    F4_COVERAGE=COVERAGE,
-    NLP_EXTRA=NLP_COLS,
-    F6_SMALL=semantic.COLUMNS,
-    F6_BASE=semantic.COLUMNS,
-)
+GROUPS["F6_BASE"] = semantic.COLUMNS
 
 
 def keys_digest(frame, names):
@@ -44,11 +36,7 @@ class FeaturePipeline:
         self.directory = Path(config["cache"]["directory"]) / "features"
         self.cache = config["cache"]["features"]
         expanded = list(dict.fromkeys(b for g in self.groups for b in ALIASES.get(g, (g,))))
-        columns = [col for g in expanded for col in GROUPS[g]]
-        removed = config.get("exclude_columns", [])
-        if removed and (removed != ["location_id"] or "location_id" not in columns):
-            raise ValueError("This ablation requires the direct location_id feature")
-        self.columns = [col for col in columns if col not in removed]
+        self.columns = [col for g in expanded for col in GROUPS[g]]
         self.personal = [g for g in expanded if g in BLOCKS]
         self.core = [g for g in self.groups if g in {"F1", "F5", "F7"}]
         self.context = {
@@ -62,14 +50,9 @@ class FeaturePipeline:
             "nlp": self.settings,
             "groups": self.core,
         }
-        self.legacy = identity.get("legacy_feature_code", [])
         self.events = []
         self.build_seconds = 0.0
-        self.extra = [
-            g
-            for g in self.groups
-            if g in {"F4_FREQ", "F4_COVERAGE", "NLP_EXTRA", "F6_SMALL", "F6_BASE"}
-        ]
+        self.extra = ["F6_BASE"] if "F6_BASE" in self.groups else []
         self.encoder = None
 
     def transform_parts(self, train, **parts):
@@ -88,34 +71,22 @@ class FeaturePipeline:
             state = self.fit_extra(train)
             for role, frame in output.items():
                 output[role] = self.attach_extra(frame, state)
-                if "F4_FREQ" in self.extra:
-                    self.events.append({"part": role, "history": diagnostic(output[role])})
             self.encoder = None
         self.build_seconds += perf_counter() - started
         return output
 
     def fit_extra(self, train):
-        state = {}
-        if any(g.startswith("F4_") for g in self.extra):
-            state["history"] = ExposureHistory(train)
-        if "NLP_EXTRA" in self.extra:
-            state["lexical"] = LexicalExtra(train)
-        if any(g.startswith("F6_") for g in self.extra):
-            state["encoder"] = self.get_encoder().spec
-        return state
+        return {"encoder": self.get_encoder().spec} if self.extra else {}
 
     def get_encoder(self):
         if self.encoder is None:
-            name = "base" if "F6_BASE" in self.extra else "small"
-            self.encoder = semantic.Encoder(name, Path("artifacts/embedding-cache"))
+            self.encoder = semantic.Encoder(
+                "base", Path(os.environ.get("LTR_EMBEDDING_CACHE", "artifacts/embedding-cache"))
+            )
             self.encoder.session.disable_fallback()
         return self.encoder
 
     def attach_extra(self, frame, state):
-        if "history" in state:
-            frame = state["history"].transform(frame, self.extra)
-        if "lexical" in state:
-            frame = state["lexical"].transform(frame)
         if "encoder" in state:
             encoder = self.get_encoder()
             if encoder.spec != state["encoder"]:
@@ -158,15 +129,6 @@ class FeaturePipeline:
             key = hashlib.sha256(json.dumps(context_key, sort_keys=True).encode()).hexdigest()
             path = self.directory / f"{key}.parquet"
             feature_data = None
-            if self.cache and not path.exists():
-                for version in self.legacy:
-                    old_key = hashlib.sha256(
-                        json.dumps(context_key | {"code": version}, sort_keys=True).encode()
-                    ).hexdigest()
-                    candidate = self.directory / f"{old_key}.parquet"
-                    if candidate.exists():
-                        key, path = old_key, candidate
-                        break
             if self.cache and path.exists():
                 feature_data = pl.read_parquet(path)
                 if feature_data.columns != [*KEY, *additions] or not feature_data.select(

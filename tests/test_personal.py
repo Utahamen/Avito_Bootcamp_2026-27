@@ -3,9 +3,9 @@ import math
 import polars as pl
 import pytest
 
-from ltr.experiment_config import NLP, load
 from ltr.feature_pipeline import FeaturePipeline
 from ltr.personal import ALIASES, MED, TC, TI, C, I, U, fit_priors, transform
+from ltr.release_config import NLP
 
 
 def frame():
@@ -61,12 +61,12 @@ def test_priors_invalid_counts_and_relative():
 
 
 def test_groups_and_fit_scope(tmp_path):
-    p = tmp_path / "cfg.yaml"
-    p.write_text(
-        "id: sample\ntitle: T\nhypothesis: H\nmodels: {cat_reg: {}}\nfeatures: [F2,F2_LOG,F3_SMOOTH]\nresources: {}"
-    )
-    cfg, _ = load(p)
-    assert cfg["resources"]["memory_limit_gb"] == 24
+    cfg = {
+        "features": ["F2", "F2_LOG", "F3_SMOOTH"],
+        "nlp": NLP,
+        "seed": 42,
+        "cache": {"directory": str(tmp_path), "features": False},
+    }
     pipeline = FeaturePipeline(
         cfg, {"data_sha256": "a", "code_sha256": "b"}, {"fold": "A", "fraction": 1}
     )

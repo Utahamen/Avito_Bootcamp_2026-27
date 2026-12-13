@@ -9,49 +9,9 @@ from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
-from .experiment_worker import write_json
-from .release_config import WINDOWS, check_sha, load_release
+from .release_config import CANDIDATE, WINDOWS, check_sha
 from .release_worker import content_key, read_json, verified_artifact, write_binary
-from .runtime import configure_values, digest
-
-
-def register(commands):
-    cli = commands.add_parser("release", help="Control evaluation and final submission pipeline")
-    modes = cli.add_subparsers(dest="release_command", required=True)
-    for name in ("control", "compare", "fit", "infer", "submission", "verify", "pack"):
-        p = modes.add_parser(name)
-        p.add_argument("--config", default=Path("configs/release/release-01.yaml"), type=Path)
-        p.add_argument(
-            "--out",
-            required=True,
-            type=Path,
-            help="Local directory for models, scores and manifests",
-        )
-        if name == "control":
-            p.add_argument(
-                "--candidate", action="append", help="Select a candidate; repeat for a subset"
-            )
-            p.add_argument(
-                "--continue-on-error",
-                action="store_true",
-                help="Write complete candidates and record missing components",
-            )
-            p.add_argument(
-                "--reuse-from",
-                type=Path,
-                help="Verify and read completed historical CatBoost predictions from this release",
-            )
-            p.add_argument(
-                "--reuse-only",
-                action="store_true",
-                help="Recover available predictions without fitting or predicting",
-            )
-        elif name != "compare":
-            p.add_argument("--candidate", required=True)
-        if name == "infer":
-            p.add_argument(
-                "--recompute", action="store_true", help="Recompute scores using saved models"
-            )
+from .runtime import digest, write_json
 
 
 @contextmanager
@@ -102,20 +62,10 @@ def make_plan(cfg, path, root, mode, write):
 
     plan_path = root / "plan.json"
     code = code_identity()["code_sha256"]
-    if cfg.get("fingerprint_scope") == "recursive":
-        from .ltr02.protocol import source_hash
-
-        configs = [path]
-        if any(c.get("ltr03", "residual") != "residual" for c in cfg["components"].values()):
-            from .ltr03.protocol import TORCH_LOCK
-
-            configs += [TORCH_LOCK, TORCH_LOCK.with_name("pyproject.toml")]
-        code = source_hash(configs)
     libs = {
         lib: version(lib)
         for lib in (
             "catboost",
-            "lightgbm",
             "scikit-learn",
             "joblib",
             "polars",
@@ -124,6 +74,8 @@ def make_plan(cfg, path, root, mode, write):
             "pandas",
             "rapidfuzz",
             "scipy",
+            "onnxruntime-directml",
+            "tokenizers",
         )
     }
     config_sha = digest(path)
@@ -137,6 +89,8 @@ def make_plan(cfg, path, root, mode, write):
             raise ValueError(
                 "Configuration, code or library version differs from the saved plan. Use another --out."
             )
+        if plan["mode"] != mode:
+            raise ValueError("Release mode differs from saved plan")
         if write:
             _, train_hash = prepared(cfg, "train")
             if plan["train_hashes"] != train_hash:
@@ -164,7 +118,9 @@ def make_plan(cfg, path, root, mode, write):
 
 def component_job(cfg, plan, mode, name, root, data=None):
     component = cfg["components"][name].copy()
-    component["parameters"] = cfg["final_fit"]["parameters"][name]
+    component["parameters"] = cfg["final_fit"]["parameters"][name].copy()
+    if mode == "A" and component["model"] == "cat_multi":
+        component["parameters"]["iterations"] = 300
     train_days, predict_days, _ = WINDOWS[mode]
     # Score definitions can differ while fitted models are identical.
     fit_definition = {k: v for k, v in component.items() if k not in {"score", "source"}}
@@ -188,6 +144,7 @@ def component_job(cfg, plan, mode, name, root, data=None):
         "feature_cache": cfg["feature_cache"],
         "train": str((Path(cfg["parquet"]) / "train.parquet").resolve()),
         "shared": str(root / "feature_store"),
+        "tracking": str(root.parent / "tracking"),
         "predict_days": predict_days,
     }
     if data is not None:
@@ -296,10 +253,10 @@ def write_results(cfg, plan, root, mode, candidates, runs, peak):
                 for k in selected["order"]
             },
         }
-        scores = merged(cfg, name, runs, target=mode == "control")
+        scores = merged(cfg, name, runs, target=mode != "final")
         if not scores["score"].is_finite().all():
             raise ValueError("Non-finite ensemble predictions")
-        if mode == "control":
+        if mode != "final":
             groups = per_search(scores)
             result.update(
                 status="FINISHED", metrics=summarize(groups), positive_searches=len(groups)
@@ -311,136 +268,13 @@ def write_results(cfg, plan, root, mode, candidates, runs, peak):
             sha256=sha, rows=len(scores), seconds=time.perf_counter() - started, peak_bytes=peak()
         )
         write_json(folder / (name + ".json"), result)
-        if mode == "control":
+        if mode != "final":
             print(name, json.dumps(result["metrics"]))
         else:
             print(folder / (name + "-scores.parquet"))
 
 
-def existing_predictions(directory, job):
-    fit_record = verified_artifact(directory, "fit.json", "model.joblib", job["fit_identity"])
-    if fit_record is None:
-        return None
-    expected = job["prediction_identity"] | {"model_sha256": fit_record["sha256"]}
-    name = job["prediction_name"]
-    prediction = verified_artifact(directory, name + ".json", name + ".parquet", expected)
-    if prediction is None:
-        return None
-    return {"directory": directory, "job": job, "fit": fit_record, "prediction": prediction}
-
-
-def write_control_candidates(cfg, plan, root, candidates, runs, errors, peak, *, keep_going):
-    from polars.exceptions import PolarsError
-
-    folder = root / "candidates"
-    folder.mkdir(exist_ok=True)
-    for candidate in candidates:
-        required = cfg["candidates"][candidate]["order"]
-        missing = [name for name in required if name not in runs]
-        if missing:
-            row = {
-                "candidate": candidate,
-                "mode": "control",
-                "config_sha256": plan["config_sha256"],
-                "status": "PARTIAL" if len(missing) < len(required) else "FAILED",
-                "metrics": None,
-                "missing_components": missing,
-                "component_errors": {k: errors.get(k, "Not available") for k in missing},
-            }
-        else:
-            try:
-                write_results(cfg, plan, root, "control", [candidate], runs, peak)
-                continue
-            except (OSError, ValueError, PolarsError) as error:
-                if not keep_going:
-                    raise
-                row = {
-                    "candidate": candidate,
-                    "mode": "control",
-                    "config_sha256": plan["config_sha256"],
-                    "status": "FAILED",
-                    "metrics": None,
-                    "missing_components": [],
-                    "error": str(error),
-                }
-        write_json(folder / (candidate + ".json"), row)
-        print(candidate, row["status"], row["missing_components"])
-    states = {}
-    for name in cfg["candidates"]:
-        path = folder / (name + ".json")
-        status = "NOT_RUN"
-        if path.is_file():
-            saved = read_json(path)
-            if saved["config_sha256"] == plan["config_sha256"]:
-                status = saved.get("status", "FINISHED" if saved.get("metrics") else "FAILED")
-                if status == "FINISHED":
-                    artifact = folder / (name + "-groups.parquet")
-                    if not artifact.is_file() or digest(artifact) != saved["sha256"]:
-                        raise ValueError(
-                            f"Control metrics file failed SHA-256 verification for {name}"
-                        )
-        states[name] = status
-    finished = sum(s == "FINISHED" for s in states.values())
-    status = (
-        "FINISHED"
-        if finished == len(states)
-        else "PARTIAL"
-        if finished or "PARTIAL" in states.values()
-        else "FAILED"
-    )
-    write_json(
-        root / "status.json",
-        {"status": status, "selected_candidates": candidates, "candidates": states},
-    )
-    print("control", status)
-    return states
-
-
-def run_control(args, cfg, plan, root, peak):
-    from polars.exceptions import PolarsError
-
-    from .release_recovery import CAT_MODELS, HistoricalControl
-
-    candidates = list(dict.fromkeys(args.candidate or cfg["candidates"]))
-    if set(candidates) - set(cfg["candidates"]):
-        raise ValueError(f"Unknown control candidates: {set(candidates) - set(cfg['candidates'])}")
-    data = (Path(cfg["parquet"]).resolve() / "train.parquet", plan["train_hashes"])
-    if args.reuse_from is not None and (args.reuse_from.resolve() / "control") == root:
-        raise ValueError("Historical control must be read from a different directory")
-    bridge = HistoricalControl(args.reuse_from, plan, data) if args.reuse_from is not None else None
-    required = list(dict.fromkeys(k for n in candidates for k in cfg["candidates"][n]["order"]))
-    runs, errors = {}, {}
-    keep_going = args.continue_on_error or args.reuse_only
-    for name in required:
-        try:
-            directory, job = component_job(cfg, plan, "control", name, root, data)
-            record = existing_predictions(directory, job)
-            if record is None and bridge is not None and job["component"]["model"] in CAT_MODELS:
-                record = bridge.use(cfg, plan, root, name)
-            if record is None:
-                if args.reuse_only:
-                    raise ValueError(
-                        "No compatible saved prediction; training disabled by --reuse-only"
-                    )
-                record = {
-                    "directory": directory,
-                    "job": job,
-                    "fit": worker(directory, job, "fit"),
-                    "prediction": worker(directory, job, "predict"),
-                }
-            runs[name] = record
-        except (OSError, ValueError, PolarsError) as error:
-            errors[name] = str(error)
-            print(f"{name}: {error}", file=sys.stderr)
-            if not keep_going:
-                raise
-    states = write_control_candidates(
-        cfg, plan, root, candidates, runs, errors, peak, keep_going=keep_going
-    )
-    return int(any(states[k] != "FINISHED" for k in candidates))
-
-
-def verify_or_package(cfg, plan, root, name, action):
+def verify_or_package(cfg, plan, root, name, action, *, packer=None):
     import polars as pl
 
     from .data import KEY
@@ -510,7 +344,7 @@ def verify_or_package(cfg, plan, root, name, action):
         print(csv, old["submission_csv_sha256"])
     else:
         packed = output / "submission-top10.txt"
-        script = Path(cfg["raw"]) / "pack_submission.py"
+        script = packer or Path(cfg["raw"]) / "pack_submission.py"
         script_sha = digest(script)
         if packed.exists():
             if (
@@ -520,7 +354,7 @@ def verify_or_package(cfg, plan, root, name, action):
                 raise ValueError("Packed submission exists with an unexpected hash")
         else:
             sha = pack_submission(
-                Path(cfg["raw"]) / "pack_submission.py",
+                script,
                 csv,
                 Path(cfg["raw"]) / "test.csv.gz",
                 packed,
@@ -531,77 +365,39 @@ def verify_or_package(cfg, plan, root, name, action):
         print(packed, digest(packed))
 
 
-def run(args):
-    # Configure the parent before importing Polars or model packages via validation.
-    import yaml
+def validate(cfg, config, out, folds, peak):
+    """Fit once per temporal fold and score only the held-out day."""
+    import mlflow
+    import polars as pl
 
-    raw = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    raw = raw if isinstance(raw, dict) else {}
-    limit = raw.get("memory_limit_gb", 24)
-    threads = raw.get("threads", 4)
-    if type(limit) not in (int, float) or not 1 <= limit <= 24 or type(threads) is not int:
-        raise ValueError("Invalid resource limits")
-    _, peak = configure_values({"threads": threads, "memory_bytes": int(limit * 1e9)})
-    cfg = load_release(args.config)
-    action = args.release_command
-    mode = "control" if action in {"control", "compare"} else "final"
-    out = args.out.resolve()
-    root = out / mode
-    with locked(out / "release.lock"):
-        if action == "compare":
-            plan_path = root / "plan.json"
-            if not plan_path.exists() or read_json(plan_path)["config_sha256"] != digest(
-                args.config
-            ):
-                raise ValueError("No matching control plan")
-            paths = sorted((root / "candidates").glob("*.json"))
-            if not paths:
-                raise ValueError("No control results. Run control first.")
-            if (root / "status.json").exists():
-                print("control", read_json(root / "status.json")["status"])
-            for path in paths:
-                row = read_json(path)
-                print(
-                    row["candidate"],
-                    row.get("status", "FINISHED"),
-                    json.dumps(
-                        row["metrics"]
-                        if row["metrics"] is not None
-                        else row.get("missing_components", [])
-                    ),
-                )
-            return
-        plan = make_plan(cfg, args.config, root, mode, action in {"control", "fit"})
-        if action == "control":
-            return run_control(args, cfg, plan, root, peak)
-        candidate = args.candidate
-        if candidate is not None and candidate not in cfg["candidates"]:
-            raise ValueError(f"Unknown candidate: {candidate}")
-        if action in {"submission", "verify", "pack"}:
-            verify_or_package(cfg, plan, root, candidate, action)
-            return
-        candidates = list(cfg["candidates"]) if candidate is None else [candidate]
-        names = list(dict.fromkeys(k for n in candidates for k in cfg["candidates"][n]["order"]))
-        data = prepared(cfg, "test") if action == "infer" else None
-        runs = run_models(
-            cfg,
-            plan,
-            root,
-            mode,
-            names,
-            fit=action == "fit",
-            data=data,
-            recompute=getattr(args, "recompute", False),
-        )
-        if action == "fit":
-            write_json(
-                root / f"fit-{candidate}.json",
-                {
-                    "candidate": candidate,
-                    "components": {k: r["fit"] for k, r in runs.items()},
-                    "peak_bytes": peak(),
-                },
-            )
-            print(root / f"fit-{candidate}.json")
-        else:
-            write_results(cfg, plan, root, mode, candidates, runs, peak)
+    from .metrics import summarize
+    from .splits import temporal_split
+    from .tracking import setup
+
+    groups = []
+    windows = {}
+    for fold in folds:
+        root = out / fold
+        plan = make_plan(cfg, config, root, fold, write=True)
+        data = (Path(cfg["parquet"]).resolve() / "train.parquet", plan["train_hashes"])
+        days, validation, _ = WINDOWS[fold]
+        temporal_split(pl.scan_parquet(data[0]), days, validation[0])
+        names = cfg["candidates"][CANDIDATE]["order"]
+        runs = run_models(cfg, plan, root, fold, names, fit=True, data=data)
+        write_results(cfg, plan, root, fold, [CANDIDATE], runs, peak)
+        row = read_json(root / "candidates" / f"{CANDIDATE}.json")
+        windows[fold] = row["metrics"]
+        groups.append(pl.read_parquet(root / "candidates" / f"{CANDIDATE}-groups.parquet"))
+    pooled = pl.concat(groups)
+    if pooled["search_id"].n_unique() != len(pooled):
+        raise ValueError("Validation folds contain overlapping searches")
+    metrics = windows | {"+".join(folds): summarize(pooled)}
+    write_json(out / "validation.json", {"metrics": metrics, "searches": len(pooled)})
+    setup({"output": out / "tracking", "experiment": "both-e5-base"})
+    with mlflow.start_run(run_name="validation-" + "-".join(folds)):
+        mlflow.log_params({"folds": ",".join(folds), "config_sha256": digest(config)})
+        for fold, values in metrics.items():
+            prefix = fold.replace("+", "_")
+            mlflow.log_metrics({f"{prefix}_{k}": v for k, v in values.items() if v is not None})
+        mlflow.log_artifact(str(out / "validation.json"))
+    print(json.dumps(metrics))

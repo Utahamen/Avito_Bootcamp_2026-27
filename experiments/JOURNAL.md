@@ -661,3 +661,9 @@ Residual CatBoost RMSE, RankNet, Neural LambdaRank, Top-One ListNet; A/B 30/50/1
 | both-percentile | Control 100% | 0.301993 |
 
 Записей MLflow — 6. Подробности и конфигурации в JSON.
+
+## EXP-CLEANUP-01
+
+Фактические семь попыток перечислены в experiments/stepik_attempts.csv. Попытки 5 и 6 получили 0.29780974. Вероятно, шестая повторяет Both E5-base, совпадение файлов не подтверждено. Внутренний submission-06 (Seed Ensemble) соответствует попытке Stepik 7. Joint RRF обучен, проверен и упакован в release-candidate-07 (8db2d13). Конкурсной метрики у него нет.
+
+Лучший конкурсный релиз — best-submission-05, 490ec8b7180ef732caa6720ce799f33ae2800c4f. Таблица внутренних релизов сохранена в прежнем виде.

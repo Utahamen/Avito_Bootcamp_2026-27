@@ -1,5 +1,6 @@
 """Fetch only public pinned encoder files. No project data enters HTTP requests."""
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -13,7 +14,7 @@ CONFIG = Path("configs/features-01/encoders.yaml")
 
 def assets(name, fetch=False):
     spec = yaml.safe_load(CONFIG.read_text())[name]
-    root = ROOT / spec["revision"]
+    root = Path(os.environ.get("LTR_ENCODER_ASSETS", ROOT)) / spec["revision"]
     root.mkdir(exist_ok=True, parents=True)
     for filename in ("onnx/model.onnx", "tokenizer.json"):
         path = root / Path(filename).name

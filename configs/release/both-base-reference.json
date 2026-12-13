@@ -1,0 +1,13 @@
+{
+  "tag": "best-submission-05",
+  "commit": "490ec8b7180ef732caa6720ce799f33ae2800c4f",
+  "fit_code_sha256": "50da866a02f80d8d9d4a9c63bdd0842778c4160fcae17a25d8729ec9856e564c",
+  "plan_sha256": "13c5900a26c1f751b1bc10e26bcabd88ea4c05af7ae5ecac17ab62e7516f32a3",
+  "candidate_sha256": "77870608eb17484a6a6db04aaeee50e7d69ab4e9f808634e248c30f3bfa99a4c",
+  "manifest_sha256": "2113426d90b11473649456714f526724f84b03443c34960cfb75adf704c64092",
+  "csv_sha256": "839ae2f3ef8c9a67486685b1a0a046176056f7dc0b8608f7067b54f750098a03",
+  "top10_sha256": "a2a3a602fbf317d3a99dc035105037da342553a70ebfeefdf5c3a32fefd82dac",
+  "rows": 979632,
+  "searches": 29368,
+  "top10_positions": 287393
+}

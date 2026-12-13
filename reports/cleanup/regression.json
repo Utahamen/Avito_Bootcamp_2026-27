@@ -1,0 +1,11 @@
+{
+  "rows": 979632,
+  "searches": 29368,
+  "top10_positions": 287393,
+  "numeric_scores_equal": true,
+  "ranking_equal": true,
+  "csv_byte_identical": true,
+  "txt_byte_identical": true,
+  "mode": "fixed-model-inference",
+  "historical_code_sha256": "50da866a02f80d8d9d4a9c63bdd0842778c4160fcae17a25d8729ec9856e564c"
+}
