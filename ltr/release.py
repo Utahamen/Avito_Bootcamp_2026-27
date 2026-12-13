@@ -102,6 +102,10 @@ def make_plan(cfg, path, root, mode, write):
 
     plan_path = root / "plan.json"
     code = code_identity()["code_sha256"]
+    if cfg.get("fingerprint_scope") == "recursive":
+        from .ltr02.protocol import source_hash
+
+        code = source_hash([path])
     libs = {
         lib: version(lib)
         for lib in (

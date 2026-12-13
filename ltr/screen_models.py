@@ -88,6 +88,7 @@ def fit(
     hyperparameters=None,
     *,
     pointwise=None,
+    ranking_loss=None,
 ):
     """Fit on train and allow an optional, disjoint inner evaluation set."""
     name, x, y, groups = data.name, data.x, data.y, data.groups
@@ -109,14 +110,24 @@ def fit(
             "cat_multi": (CatBoostClassifier, "MultiClass"),
             "cat_reg": (CatBoostRegressor, "RMSE"),
         }[name]
+        if ranking_loss is not None:
+            from .ltr02.objectives import LOSSES, normalized_target, validate
+
+            validate(ranking_loss, name)
+            if pointwise is not None or patience:
+                raise ValueError("Fixed-budget ranking objectives require the unmodified training pool")
+            loss = LOSSES[ranking_loss]
         if binary:
             loss = "Logloss"
 
         def pool(key):
             sizes = groups[key]
             ids = np.repeat(np.arange(len(sizes)), sizes) if name == "cat_yeti" else None
+            labels = y[key]
+            if key == "train" and ranking_loss == "qsm-idcg":
+                labels = normalized_target(labels, sizes)
             return Pool(
-                x[key], y[key], group_id=ids, cat_features=data.categories, thread_count=threads
+                x[key], labels, group_id=ids, cat_features=data.categories, thread_count=threads
             )
 
         if patience:

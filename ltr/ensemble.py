@@ -162,6 +162,10 @@ def compact_spec(spec):
     elif len(active) != len(names):
         # Retain only the original positions, not the definitions of inactive models.
         result["numerical_layout"] = {"size": len(names), "slots": active}
+    if "families" in spec:
+        if "numerical_layout" in spec or len(active) != len(names):
+            raise ValueError("Family fusion requires positive leaf weights and no numerical layout")
+        family_members(result)
     if "components" in spec:
         result["components"] = {k: spec["components"][k] for k, _ in pairs}
     return result
@@ -181,7 +185,50 @@ def layout_slots(layout, count):
     return size, slots
 
 
+def family_members(spec):
+    """Validate disjoint, named leaf groups. Other leaves act as singleton families."""
+    names = set(spec["order"])
+    families = spec["families"]
+    if not isinstance(families, dict) or not families:
+        raise ValueError("Expected named ensemble families")
+    seen = set()
+    for alias, family in families.items():
+        if alias in names | set(KEY) | {"target", "score"} or not isinstance(alias, str):
+            raise ValueError("Invalid ensemble family name")
+        if not isinstance(family, dict) or set(family) != {"order", "method"}:
+            raise ValueError("Expected family order and method")
+        leaves = family["order"]
+        if not isinstance(leaves, list) or len(leaves) < 2 or len(set(leaves)) != len(leaves):
+            raise ValueError("Family requires at least two distinct leaves")
+        if not set(leaves) <= names - seen:
+            raise ValueError("Families must have disjoint known leaves")
+        Method(**family["method"])
+        seen.update(leaves)
+    return seen
+
+
+def blend_families(frame, spec):
+    seen = family_members(spec)
+    weights = dict(
+        zip(spec["order"], weights_array(spec["weights"], len(spec["order"])), strict=True)
+    )
+    values = frame
+    for alias, family in spec["families"].items():
+        mass = sum(weights[k] for k in family["order"])
+        if mass <= 0:
+            raise ValueError("Each family must have positive mass")
+        inner = family | {"weights": [weights[k] / mass for k in family["order"]]}
+        values = values.with_columns(pl.Series(alias, blend(frame, inner)))
+        weights[alias] = mass
+    outer = [k for k in weights if k not in seen]
+    return blend(
+        values, {"order": outer, "weights": [weights[k] for k in outer], "method": spec["method"]}
+    )
+
+
 def blend(frame, spec):
+    if "families" in spec:
+        return blend_families(frame, spec)
     names = spec["order"]
     weights = weights_array(spec["weights"], len(names))
     values = transform(frame, names, Method(**spec["method"]))

@@ -134,6 +134,13 @@ def execute(directory):
             def save(model, frame, scores, components):
                 if cfg.get("optuna_protocol"):
                     effective.update(fitted_parameters(model))
+                if "model_seed" in row:
+                    actual = int(model.random_seed_)
+                    if actual != row["model_seed"]:
+                        raise ValueError("CatBoost fitted model seed differs from the request")
+                    effective["random_seed"] = actual
+                    mlflow.log_param("effective_model_seed", actual)
+                    mlflow.log_param("effective_loss_function", effective["loss_function"])
                 if save_settings["predictions"]:
                     frame.select("search_id", "item_id", "target").with_columns(
                         pl.Series("score", scores),
@@ -155,6 +162,7 @@ def execute(directory):
                     save=save,
                     pipeline=pipeline,
                     objective=feature_config.get("objective"),
+                    ranking_loss=feature_config.get("ranking_loss"),
                 )
             groups.write_parquet(directory / "groups.parquet")
             if pipeline is not None:
@@ -205,6 +213,11 @@ def execute(directory):
                     ),
                     effective_model_parameters=effective,
                 )
+            if "model_seed" in row:
+                from .runtime import digest
+
+                result["prediction_sha256"] = digest(directory / "predictions.parquet")
+                result["groups_sha256"] = digest(directory / "groups.parquet")
             mlflow.log_param("feature_count", len(result["feature_columns"]))
             mlflow.log_metrics(
                 {k: float(v) for k, v in stats.items() if isinstance(v, (int, float))}

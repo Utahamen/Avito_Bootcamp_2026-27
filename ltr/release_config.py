@@ -36,7 +36,11 @@ def load_release(path):
         "batch_rows": 50000,
         "feature_cache": True,
     }
-    cfg = defaults | keys(raw, [*defaults, "components", "candidates", "final_fit"], "release")
+    cfg = defaults | keys(
+        raw, [*defaults, "components", "candidates", "final_fit", "fingerprint_scope"], "release"
+    )
+    if "fingerprint_scope" in cfg and cfg["fingerprint_scope"] != "recursive":
+        raise ValueError("Invalid release fingerprint_scope")
     for field in ("raw", "parquet"):
         if not isinstance(cfg[field], str) or not cfg[field]:
             raise ValueError(f"{field} must name a directory")
@@ -56,7 +60,19 @@ def load_release(path):
     for name, c in components.items():
         check_id(name)
         keys(
-            c, ["model", "features", "columns", "objective", "nlp", "seed", "score", "source"], name
+            c,
+            [
+                "model",
+                "features",
+                "columns",
+                "objective",
+                "ranking_loss",
+                "nlp",
+                "seed",
+                "score",
+                "source",
+            ],
+            name,
         )
         model = c.get("model")
         if model not in MODELS:
@@ -73,6 +89,12 @@ def load_release(path):
         c["seed"] = number(c.get("seed", cfg["seed"]), 0, 2**31 - 1, "component seed", True)
         if c.get("objective") is not None:
             c["objective"] = objective_config(c["objective"], [model], {"enabled": False})
+        if "ranking_loss" in c:
+            from .ltr02.objectives import validate
+
+            validate(c["ranking_loss"], model)
+            if c.get("objective") is not None:
+                raise ValueError("ranking_loss and pointwise objective cannot be combined")
         score = keys(c.get("score", {}), ["score", "contact_gain"], "score")
         if score not in ({}, {"score": "saved"}):
             if (
@@ -111,7 +133,7 @@ def load_release(path):
         raise ValueError("Expected candidates")
     for name, spec in candidates.items():
         check_id(name)
-        keys(spec, ["order", "weights", "method", "source", "numerical_layout"], name)
+        keys(spec, ["order", "weights", "method", "source", "numerical_layout", "families"], name)
         spec["order"] = sequence(spec.get("order"), "order", components)
         Method(**keys(spec.get("method"), ["name", "parameter"], "method"))
         cfg["candidates"][name] = compact_spec(spec)

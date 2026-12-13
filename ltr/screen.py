@@ -145,6 +145,7 @@ def train_run(
     save=None,
     pipeline=None,
     objective=None,
+    ranking_loss=None,
 ):
     import numpy as np
 
@@ -154,6 +155,7 @@ def train_run(
     name, phase = args.model, args.phase
     spec, threads = cfg["screen"], cfg["threads"]
     seed = spec["seed"]
+    model_seed = getattr(args, "model_seed", seed)
     search_count = lambda frame: frame["search_id"].n_unique()
     start = time.perf_counter()
     prepare_seconds = 0.0
@@ -176,6 +178,8 @@ def train_run(
         "valid_searches": search_count(valid),
         **cfg["screen"]["folds"][args.fold],
     }
+    if hasattr(args, "model_seed"):
+        params.update(model_seed=model_seed, ranking_loss=ranking_loss or "default")
     metric = SearchMetric(valid)
     result = {}
     trajectory = []
@@ -195,7 +199,8 @@ def train_run(
         def timed_fit(data, n, patience=0, stop_metric=None):
             nonlocal train_seconds
             tic = time.perf_counter()
-            model = fit(data, n, threads, seed, patience, stop_metric, hyperparameters)
+            extra = {"ranking_loss": ranking_loss} if ranking_loss is not None else {}
+            model = fit(data, n, threads, model_seed, patience, stop_metric, hyperparameters, **extra)
             elapsed = time.perf_counter() - tic
             train_seconds += elapsed
             return model, elapsed

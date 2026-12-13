@@ -203,7 +203,16 @@ def train_model(job, directory, peak):
     params = component["parameters"].copy()
     iterations = params.pop("max_iter" if component["model"] == "logistic" else "iterations")
     if component.get("objective") is None:
-        model = fit(data, iterations, job["threads"], component["seed"], hyperparameters=params)
+        model = fit(
+            data,
+            iterations,
+            job["threads"],
+            component["seed"],
+            hyperparameters=params,
+            ranking_loss=component.get("ranking_loss"),
+        )
+        if component["model"].startswith("cat_") and model.random_seed_ != component["seed"]:
+            raise ValueError("CatBoost fitted model seed differs from the release configuration")
         count, _, converged = iteration_counts(component["model"], model)
         counts, convergence = {"model": count}, {"model": converged}
     else:
