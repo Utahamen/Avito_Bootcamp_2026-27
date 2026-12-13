@@ -27,6 +27,7 @@ def execute(directory):
     import polars as pl
 
     from .catboost_device import fitted_parameters
+    from .experiment_config import needs_text
     from .feature_pipeline import FeaturePipeline, keys_digest
     from .gpu_telemetry import NvidiaMonitor
     from .screen import SearchMetric, load_fold, ordered_ids, select_ids, train_run
@@ -62,6 +63,21 @@ def execute(directory):
             if device["task_type"] == "GPU":
                 monitor = NvidiaMonitor(device["devices"])
                 monitor.start()
+            if "-features01-" in spec["config"]["id"]:
+                from .experiment import fingerprint
+                from .runtime import digest
+
+                files = sorted(
+                    [
+                        *Path("ltr").rglob("*.py"),
+                        Path("uv.lock"),
+                        *Path("configs/features-01").glob("*.yaml"),
+                    ]
+                )
+                actual_sources = {p.as_posix(): digest(p) for p in files}
+                result["worker_sources_sha256"] = fingerprint(actual_sources)
+                mlflow.log_param("worker_sources_sha256", result["worker_sources_sha256"])
+                mlflow.log_dict(actual_sources, "worker-sources.json")
             mlflow.log_dict(spec["config"], "experiment.json")
             mlflow.log_dict(spec["identity"], "identity.json")
             mlflow.log_params(
@@ -96,7 +112,7 @@ def execute(directory):
                 if feature_config["features"] != ["F0"]
                 else None
             )
-            train, valid = load_fold(cfg, row["fold"], text="F5" in feature_config["features"])
+            train, valid = load_fold(cfg, row["fold"], text=needs_text(feature_config["features"]))
             if "smoke" in cfg:
                 train = select_ids(
                     train,
@@ -141,6 +157,8 @@ def execute(directory):
                     objective=feature_config.get("objective"),
                 )
             groups.write_parquet(directory / "groups.parquet")
+            if pipeline is not None:
+                stats["feature_seconds"] = pipeline.build_seconds
             pctr = reference["ndcg"].mean()
             baseline = spec["baseline"]
             stats.update(

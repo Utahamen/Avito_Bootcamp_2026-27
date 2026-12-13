@@ -68,6 +68,11 @@ FEATURE_GROUPS = (
     "F3_INTENSITY",
     "F3_PRICE",
     "F3_RELATIVE",
+    "F4_FREQ",
+    "F4_COVERAGE",
+    "F6_SMALL",
+    "F6_BASE",
+    "NLP_EXTRA",
 )
 NLP = {"batch_size": 4096, "word_limit": 60000, "char_limit": 80000}
 
@@ -123,6 +128,18 @@ def options(name, params, fold):
         yield dict(zip(values, combo, strict=True))
 
 
+def validate_text_groups(features):
+    semantic = set(features) & {"F6_SMALL", "F6_BASE"}
+    if len(semantic) > 1 or (semantic and "F5" not in features):
+        raise ValueError("Select one F6 encoder with F5 interactions")
+    if "F7" in features and "F5" not in features:
+        raise ValueError("F7 requires F5")
+
+
+def needs_text(features):
+    return bool(set(features) & {"F5", "F4_FREQ", "F4_COVERAGE", "NLP_EXTRA"})
+
+
 def load(path):
     cfg = keys(yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueLoader), TOP, "config")
     for k in ("id", "title", "hypothesis"):
@@ -140,8 +157,7 @@ def load(path):
         **cfg,
     }
     features = sequence(cfg["features"], "features", FEATURE_GROUPS)
-    if "F7" in features and "F5" not in features:
-        raise ValueError("F7 requires F5")
+    validate_text_groups(features)
     cfg["features"] = [g for g in FEATURE_GROUPS if g in features]
     cfg["nlp"] = NLP | keys(cfg.get("nlp", {}), NLP, "nlp")
     for k, v in cfg["nlp"].items():

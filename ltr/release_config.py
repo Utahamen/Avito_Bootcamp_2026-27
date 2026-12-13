@@ -15,6 +15,7 @@ from .experiment_config import (
     number,
     objective_config,
     sequence,
+    validate_text_groups,
 )
 
 WINDOWS = {
@@ -61,8 +62,7 @@ def load_release(path):
         if model not in MODELS:
             raise ValueError(f"Unsupported release model: {model}")
         features = sequence(c.get("features"), "features", FEATURE_GROUPS)
-        if "F7" in features and not "F5" in features:
-            raise ValueError(f"{name}: F7 requires F5")
+        validate_text_groups(features)
         if c.get("columns") is not None:
             cols = sequence(c["columns"], "columns")
             if not all(isinstance(col, str) for col in cols):

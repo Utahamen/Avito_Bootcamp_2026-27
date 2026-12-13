@@ -3,12 +3,17 @@
 import hashlib
 import json
 from pathlib import Path
+from time import perf_counter
 from uuid import uuid4
 
 import polars as pl
 
+from . import semantic
 from .data import KEY
 from .features import BASE
+from .history_features import COVERAGE, FREQ, ExposureHistory, diagnostic
+from .lexical_extra import COLUMNS as NLP_COLS
+from .lexical_extra import LexicalExtra
 from .personal import ALIASES, BLOCKS, INPUTS, fit_priors, transform
 from .relative import F1, F7, f1, f7
 from .runtime import digest
@@ -17,6 +22,15 @@ from .text_features import F5, TextFeatures
 GROUPS = {"F0": BASE, "F1": F1, "F5": F5, "F7": F7} | {
     g: [f"{g.lower()}_{x}" for x in cols] for g, cols in BLOCKS.items()
 }
+
+
+GROUPS.update(
+    F4_FREQ=FREQ,
+    F4_COVERAGE=COVERAGE,
+    NLP_EXTRA=NLP_COLS,
+    F6_SMALL=semantic.COLUMNS,
+    F6_BASE=semantic.COLUMNS,
+)
 
 
 def keys_digest(frame, names):
@@ -46,9 +60,17 @@ class FeaturePipeline:
         }
         self.legacy = identity.get("legacy_feature_code", [])
         self.events = []
+        self.build_seconds = 0.0
+        self.extra = [
+            g
+            for g in self.groups
+            if g in {"F4_FREQ", "F4_COVERAGE", "NLP_EXTRA", "F6_SMALL", "F6_BASE"}
+        ]
+        self.encoder = None
 
     def transform_parts(self, train, **parts):
         """Use only the supplied training partition to fit TF-IDF and BM25."""
+        started = perf_counter()
         output = self.core_parts(train, **parts)
         if self.personal:
             priors = (
@@ -58,7 +80,44 @@ class FeaturePipeline:
             )
             for role, frame in output.items():
                 output[role] = self.attach_personal(frame, priors)
+        if self.extra:
+            state = self.fit_extra(train)
+            for role, frame in output.items():
+                output[role] = self.attach_extra(frame, state)
+                if "F4_FREQ" in self.extra:
+                    self.events.append({"part": role, "history": diagnostic(output[role])})
+            self.encoder = None
+        self.build_seconds += perf_counter() - started
         return output
+
+    def fit_extra(self, train):
+        state = {}
+        if any(g.startswith("F4_") for g in self.extra):
+            state["history"] = ExposureHistory(train)
+        if "NLP_EXTRA" in self.extra:
+            state["lexical"] = LexicalExtra(train)
+        if any(g.startswith("F6_") for g in self.extra):
+            state["encoder"] = self.get_encoder().spec
+        return state
+
+    def get_encoder(self):
+        if self.encoder is None:
+            name = "base" if "F6_BASE" in self.extra else "small"
+            self.encoder = semantic.Encoder(name, Path("artifacts/embedding-cache"))
+            self.encoder.session.disable_fallback()
+        return self.encoder
+
+    def attach_extra(self, frame, state):
+        if "history" in state:
+            frame = state["history"].transform(frame, self.extra)
+        if "lexical" in state:
+            frame = state["lexical"].transform(frame)
+        if "encoder" in state:
+            encoder = self.get_encoder()
+            if encoder.spec != state["encoder"]:
+                raise ValueError("Pinned encoder state differs")
+            frame = semantic.attach(frame, encoder.scores(frame))
+        return frame
 
     def attach_personal(self, frame, priors):
         if not self.personal:

@@ -1,0 +1,1828 @@
+{
+  "partitions": [
+    {
+      "fold": "A",
+      "fraction": 0.3,
+      "role": "train",
+      "rows": 208826,
+      "searches": 6077,
+      "nonconstant": 0,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_history_rows": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_history_searches": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    {
+      "fold": "A",
+      "fraction": 0.3,
+      "role": "validation",
+      "rows": 618995,
+      "searches": 18349,
+      "nonconstant": 27,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 13,
+          "zero_fraction": 0.9802340891283451,
+          "mean": 0.027216698034717567,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 13,
+          "zero_fraction": 0.9802340891283451,
+          "mean": 0.016102983254621943,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 13,
+          "zero_fraction": 0.9802340891283451,
+          "mean": 1.3033193807012723e-07,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 16,
+          "zero_fraction": 0.8680053958432621,
+          "mean": 0.5948529471158894,
+          "median": 0.0,
+          "p95": 3.0
+        },
+        "f4_query_log1p": {
+          "unique": 16,
+          "zero_fraction": 0.8680053958432621,
+          "mean": 0.18004397126536156,
+          "median": 0.0,
+          "p95": 1.3862943649291992
+        },
+        "f4_query_share": {
+          "unique": 16,
+          "zero_fraction": 0.8680053958432621,
+          "mean": 9.788595310012943e-05,
+          "median": 0.0,
+          "p95": 0.000493664643727243
+        },
+        "f4_category_count": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 17012.8598340859,
+          "median": 10045.0,
+          "p95": 44650.0
+        },
+        "f4_category_log1p": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 9.168268178085311,
+          "median": 9.214929580688477,
+          "p95": 10.706631660461426
+        },
+        "f4_category_share": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 0.0814690656972128,
+          "median": 0.0481022447347641,
+          "p95": 0.2138143628835678
+        },
+        "f4_query_category_count": {
+          "unique": 17,
+          "zero_fraction": 0.8758196754416433,
+          "mean": 0.5521353161172545,
+          "median": 0.0,
+          "p95": 3.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 17,
+          "zero_fraction": 0.8758196754416433,
+          "mean": 0.16832599855761354,
+          "median": 0.0,
+          "p95": 1.3862943649291992
+        },
+        "f4_query_category_share": {
+          "unique": 17,
+          "zero_fraction": 0.8758196754416433,
+          "mean": 9.085655841545258e-05,
+          "median": 0.0,
+          "p95": 0.000493664643727243
+        },
+        "f4_query_item_count": {
+          "unique": 7,
+          "zero_fraction": 0.9963893084758358,
+          "mean": 0.004208434640021325,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 7,
+          "zero_fraction": 0.9963893084758358,
+          "mean": 0.002715748891838995,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 7,
+          "zero_fraction": 0.9963893084758358,
+          "mean": 2.015282827997517e-08,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 159,
+          "zero_fraction": 0.07518477532128692,
+          "mean": 9115.320564786469,
+          "median": 1971.0,
+          "p95": 32745.0
+        },
+        "f4_location_log1p": {
+          "unique": 159,
+          "zero_fraction": 0.07518477532128692,
+          "mean": 7.2579632073891425,
+          "median": 7.586803436279297,
+          "p95": 10.396535873413086
+        },
+        "f4_location_share": {
+          "unique": 159,
+          "zero_fraction": 0.07518477532128692,
+          "mean": 0.043650313834652114,
+          "median": 0.00943847931921482,
+          "p95": 0.15680518746376038
+        },
+        "f4_category_location_count": {
+          "unique": 193,
+          "zero_fraction": 0.3799045226536563,
+          "mean": 1021.6402878860088,
+          "median": 72.0,
+          "p95": 7210.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 193,
+          "zero_fraction": 0.3799045226536563,
+          "mean": 3.745277398143277,
+          "median": 4.290459632873535,
+          "p95": 8.883362770080566
+        },
+        "f4_category_location_share": {
+          "unique": 193,
+          "zero_fraction": 0.3799045226536563,
+          "mean": 0.004892303905036811,
+          "median": 0.00034478463931009173,
+          "p95": 0.03452635183930397
+        },
+        "f4_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.01976591087165486,
+          "mean": 0.9802340891283451,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.13199460415673794,
+          "mean": 0.8680053958432621,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.12418032455835669,
+          "mean": 0.8758196754416433,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.003610691524164169,
+          "mean": 0.9963893084758358,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.924815224678713,
+          "mean": 0.07518477532128692,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.6200954773463436,
+          "mean": 0.3799045226536563,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_history_rows": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 208826.0,
+          "median": 208826.0,
+          "p95": 208826.0
+        },
+        "f4_history_searches": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 6077.0,
+          "median": 6077.0,
+          "p95": 6077.0
+        }
+      }
+    },
+    {
+      "fold": "A",
+      "fraction": 1.0,
+      "role": "train",
+      "rows": 696351,
+      "searches": 20258,
+      "nonconstant": 0,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_count": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_share": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_history_rows": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_history_searches": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    {
+      "fold": "A",
+      "fraction": 1.0,
+      "role": "validation",
+      "rows": 618995,
+      "searches": 18349,
+      "nonconstant": 27,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 29,
+          "zero_fraction": 0.9515973473129832,
+          "mean": 0.09195712404785177,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 29,
+          "zero_fraction": 0.9515973473129832,
+          "mean": 0.04501510073394704,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 29,
+          "zero_fraction": 0.9515973473129832,
+          "mean": 1.3205570280757106e-07,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 37,
+          "zero_fraction": 0.8145009248863077,
+          "mean": 2.040418743285487,
+          "median": 0.0,
+          "p95": 11.0
+        },
+        "f4_query_log1p": {
+          "unique": 37,
+          "zero_fraction": 0.8145009248863077,
+          "mean": 0.3528451637219951,
+          "median": 0.0,
+          "p95": 2.4849066734313965
+        },
+        "f4_query_share": {
+          "unique": 37,
+          "zero_fraction": 0.8145009248863077,
+          "mean": 0.00010072162815126897,
+          "median": 0.0,
+          "p95": 0.000542995345313102
+        },
+        "f4_category_count": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 56476.67360964143,
+          "median": 34807.0,
+          "p95": 147878.0
+        },
+        "f4_category_log1p": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 10.375112229347852,
+          "median": 10.457602500915527,
+          "p95": 11.904150009155273
+        },
+        "f4_category_share": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 0.08110374220721707,
+          "median": 0.04998484626412392,
+          "p95": 0.21236129105091095
+        },
+        "f4_query_category_count": {
+          "unique": 37,
+          "zero_fraction": 0.8239969628187627,
+          "mean": 1.9090768099903876,
+          "median": 0.0,
+          "p95": 9.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 37,
+          "zero_fraction": 0.8239969628187627,
+          "mean": 0.3327840775170262,
+          "median": 0.0,
+          "p95": 2.3025851249694824
+        },
+        "f4_query_category_share": {
+          "unique": 37,
+          "zero_fraction": 0.8239969628187627,
+          "mean": 9.423816807524731e-05,
+          "median": 0.0,
+          "p95": 0.00044426892418414354
+        },
+        "f4_query_item_count": {
+          "unique": 16,
+          "zero_fraction": 0.9901275454567484,
+          "mean": 0.0155300123587428,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 16,
+          "zero_fraction": 0.9901275454567484,
+          "mean": 0.008703554561438027,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 16,
+          "zero_fraction": 0.9901275454567484,
+          "mean": 2.230198818354788e-08,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 241,
+          "zero_fraction": 0.05550125606830427,
+          "mean": 30347.460552993158,
+          "median": 6435.0,
+          "p95": 108281.0
+        },
+        "f4_location_log1p": {
+          "unique": 241,
+          "zero_fraction": 0.05550125606830427,
+          "mean": 8.452303687668321,
+          "median": 8.769662857055664,
+          "p95": 11.592494010925293
+        },
+        "f4_location_share": {
+          "unique": 241,
+          "zero_fraction": 0.05550125606830427,
+          "mean": 0.043580693989590344,
+          "median": 0.009241028688848019,
+          "p95": 0.1554977297782898
+        },
+        "f4_category_location_count": {
+          "unique": 363,
+          "zero_fraction": 0.30023990500731024,
+          "mean": 3428.27541741048,
+          "median": 245.0,
+          "p95": 23843.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 363,
+          "zero_fraction": 0.30023990500731024,
+          "mean": 4.795339065272556,
+          "median": 5.505331516265869,
+          "p95": 10.0792875289917
+        },
+        "f4_category_location_share": {
+          "unique": 363,
+          "zero_fraction": 0.30023990500731024,
+          "mean": 0.004923200066092408,
+          "median": 0.00035183405270799994,
+          "p95": 0.034239914268255234
+        },
+        "f4_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.04840265268701686,
+          "mean": 0.9515973473129832,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.18549907511369235,
+          "mean": 0.8145009248863077,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.17600303718123733,
+          "mean": 0.8239969628187627,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.009872454543251561,
+          "mean": 0.9901275454567484,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.9444987439316958,
+          "mean": 0.05550125606830427,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.6997600949926898,
+          "mean": 0.30023990500731024,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_history_rows": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 696351.0,
+          "median": 696351.0,
+          "p95": 696351.0
+        },
+        "f4_history_searches": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 20258.0,
+          "median": 20258.0,
+          "p95": 20258.0
+        }
+      }
+    },
+    {
+      "fold": "B",
+      "fraction": 0.3,
+      "role": "train",
+      "rows": 404143,
+      "searches": 11791,
+      "nonconstant": 31,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 13,
+          "zero_fraction": 0.9869872792551151,
+          "mean": 0.024224098895687912,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 13,
+          "zero_fraction": 0.9869872792551151,
+          "mean": 0.012483011969112006,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 13,
+          "zero_fraction": 0.9869872792551151,
+          "mean": 1.1487748133036387e-07,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 19,
+          "zero_fraction": 0.9389968402273453,
+          "mean": 0.3005050192629836,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_query_log1p": {
+          "unique": 19,
+          "zero_fraction": 0.9389968402273453,
+          "mean": 0.0846429479974826,
+          "median": 0.0,
+          "p95": 0.6931471824645996
+        },
+        "f4_query_share": {
+          "unique": 19,
+          "zero_fraction": 0.9389968402273453,
+          "mean": 4.898207456483027e-05,
+          "median": 0.0,
+          "p95": 0.00016299918934237212
+        },
+        "f4_category_count": {
+          "unique": 42,
+          "zero_fraction": 0.5217682849882344,
+          "mean": 7658.506743900055,
+          "median": 0.0,
+          "p95": 45155.0
+        },
+        "f4_category_log1p": {
+          "unique": 42,
+          "zero_fraction": 0.5217682849882344,
+          "mean": 4.367151237158448,
+          "median": 0.0,
+          "p95": 10.717878341674805
+        },
+        "f4_category_share": {
+          "unique": 42,
+          "zero_fraction": 0.5217682849882344,
+          "mean": 0.03631878989818539,
+          "median": 0.0,
+          "p95": 0.21413768827915192
+        },
+        "f4_query_category_count": {
+          "unique": 19,
+          "zero_fraction": 0.9423273445290404,
+          "mean": 0.28367434299245564,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 19,
+          "zero_fraction": 0.9423273445290404,
+          "mean": 0.08024524440577026,
+          "median": 0.0,
+          "p95": 0.6931471824645996
+        },
+        "f4_query_category_share": {
+          "unique": 19,
+          "zero_fraction": 0.9423273445290404,
+          "mean": 4.623868801172097e-05,
+          "median": 0.0,
+          "p95": 0.00016299918934237212
+        },
+        "f4_query_item_count": {
+          "unique": 10,
+          "zero_fraction": 0.9952962194074869,
+          "mean": 0.011097557052825361,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 10,
+          "zero_fraction": 0.9952962194074869,
+          "mean": 0.005275658596045228,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 10,
+          "zero_fraction": 0.9952962194074869,
+          "mean": 5.2627732688697946e-08,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 151,
+          "zero_fraction": 0.5638845656116771,
+          "mean": 4392.664403441356,
+          "median": 0.0,
+          "p95": 32920.0
+        },
+        "f4_location_log1p": {
+          "unique": 151,
+          "zero_fraction": 0.5638845656116771,
+          "mean": 3.4138557034350714,
+          "median": 0.0,
+          "p95": 10.40186595916748
+        },
+        "f4_location_share": {
+          "unique": 151,
+          "zero_fraction": 0.5638845656116771,
+          "mean": 0.02083124857888453,
+          "median": 0.0,
+          "p95": 0.15611588954925537
+        },
+        "f4_category_location_count": {
+          "unique": 178,
+          "zero_fraction": 0.7154546781708455,
+          "mean": 454.268734086697,
+          "median": 0.0,
+          "p95": 4477.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 178,
+          "zero_fraction": 0.7154546781708455,
+          "mean": 1.711257106962409,
+          "median": 0.0,
+          "p95": 8.40693187713623
+        },
+        "f4_category_location_share": {
+          "unique": 178,
+          "zero_fraction": 0.7154546781708455,
+          "mean": 0.0021542699483580005,
+          "median": 0.0,
+          "p95": 0.021231191232800484
+        },
+        "f4_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.013012720744884855,
+          "mean": 0.9869872792551151,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.061003159772654726,
+          "mean": 0.9389968402273453,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.47823171501176565,
+          "mean": 0.5217682849882344,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.05767265547095954,
+          "mean": 0.9423273445290404,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.004703780592513046,
+          "mean": 0.9952962194074869,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.43611543438832295,
+          "mean": 0.5638845656116771,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.28454532182915454,
+          "mean": 0.7154546781708455,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 2,
+          "zero_fraction": 0.5217682849882344,
+          "mean": 0.47823171501176565,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_history_rows": {
+          "unique": 2,
+          "zero_fraction": 0.5217682849882344,
+          "mean": 100844.24351281601,
+          "median": 0.0,
+          "p95": 210869.0
+        },
+        "f4_history_searches": {
+          "unique": 2,
+          "zero_fraction": 0.5217682849882344,
+          "mean": 2933.951571597182,
+          "median": 0.0,
+          "p95": 6135.0
+        }
+      }
+    },
+    {
+      "fold": "B",
+      "fraction": 0.3,
+      "role": "validation",
+      "rows": 628634,
+      "searches": 18301,
+      "nonconstant": 27,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 16,
+          "zero_fraction": 0.9654298049421444,
+          "mean": 0.056586185284283066,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 16,
+          "zero_fraction": 0.9654298049421444,
+          "mean": 0.030497202740919757,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 16,
+          "zero_fraction": 0.9654298049421444,
+          "mean": 1.4001525756501445e-07,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 26,
+          "zero_fraction": 0.8265906712013668,
+          "mean": 1.173180260692231,
+          "median": 0.0,
+          "p95": 6.0
+        },
+        "f4_query_log1p": {
+          "unique": 26,
+          "zero_fraction": 0.8265906712013668,
+          "mean": 0.2799257620783995,
+          "median": 0.0,
+          "p95": 1.945910096168518
+        },
+        "f4_query_share": {
+          "unique": 26,
+          "zero_fraction": 0.8265906712013668,
+          "mean": 9.949794109499013e-05,
+          "median": 0.0,
+          "p95": 0.0005088626639917493
+        },
+        "f4_category_count": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 32335.575194787427,
+          "median": 21039.0,
+          "p95": 82788.0
+        },
+        "f4_category_log1p": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 9.841219148042482,
+          "median": 9.954180717468262,
+          "p95": 11.324050903320312
+        },
+        "f4_category_share": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 0.08001023366649215,
+          "median": 0.05205830559134483,
+          "p95": 0.2048482894897461
+        },
+        "f4_query_category_count": {
+          "unique": 26,
+          "zero_fraction": 0.8355131920958777,
+          "mean": 1.0988953826869052,
+          "median": 0.0,
+          "p95": 6.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 26,
+          "zero_fraction": 0.8355131920958777,
+          "mean": 0.2637269921834327,
+          "median": 0.0,
+          "p95": 1.945910096168518
+        },
+        "f4_query_category_share": {
+          "unique": 26,
+          "zero_fraction": 0.8355131920958777,
+          "mean": 9.319780764877855e-05,
+          "median": 0.0,
+          "p95": 0.0005088626639917493
+        },
+        "f4_query_item_count": {
+          "unique": 9,
+          "zero_fraction": 0.99309296029168,
+          "mean": 0.009700398005834873,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 9,
+          "zero_fraction": 0.99309296029168,
+          "mean": 0.005753407974084359,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 9,
+          "zero_fraction": 0.99309296029168,
+          "mean": 2.4002390688946987e-08,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 234,
+          "zero_fraction": 0.05094379241339157,
+          "mean": 16588.326752927776,
+          "median": 3747.0,
+          "p95": 61281.0
+        },
+        "f4_location_log1p": {
+          "unique": 234,
+          "zero_fraction": 0.05094379241339157,
+          "mean": 7.871463688351964,
+          "median": 8.22897720336914,
+          "p95": 11.02324104309082
+        },
+        "f4_location_share": {
+          "unique": 234,
+          "zero_fraction": 0.05094379241339157,
+          "mean": 0.04104568762528371,
+          "median": 0.009271470829844475,
+          "p95": 0.15163198113441467
+        },
+        "f4_category_location_count": {
+          "unique": 295,
+          "zero_fraction": 0.31152308020247077,
+          "mean": 1723.26876210959,
+          "median": 135.0,
+          "p95": 14248.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 295,
+          "zero_fraction": 0.31152308020247077,
+          "mean": 4.320809027285232,
+          "median": 4.912654876708984,
+          "p95": 9.564441680908203
+        },
+        "f4_category_location_share": {
+          "unique": 295,
+          "zero_fraction": 0.31152308020247077,
+          "mean": 0.004264007429517447,
+          "median": 0.00033404017449356616,
+          "p95": 0.03525484725832939
+        },
+        "f4_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.03457019505785561,
+          "mean": 0.9654298049421444,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.17340932879863322,
+          "mean": 0.8265906712013668,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.16448680790412226,
+          "mean": 0.8355131920958777,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.006907039708319945,
+          "mean": 0.99309296029168,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.9490562075866085,
+          "mean": 0.05094379241339157,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.6884769197975292,
+          "mean": 0.31152308020247077,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 2.0,
+          "median": 2.0,
+          "p95": 2.0
+        },
+        "f4_history_rows": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 404143.0,
+          "median": 404143.0,
+          "p95": 404143.0
+        },
+        "f4_history_searches": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 11791.0,
+          "median": 11791.0,
+          "p95": 11791.0
+        }
+      }
+    },
+    {
+      "fold": "B",
+      "fraction": 1.0,
+      "role": "train",
+      "rows": 1346832,
+      "searches": 39306,
+      "nonconstant": 31,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 31,
+          "zero_fraction": 0.9738230157881607,
+          "mean": 0.0717973733917816,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_log1p": {
+          "unique": 31,
+          "zero_fraction": 0.9738230157881607,
+          "mean": 0.02812425481898099,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_item_share": {
+          "unique": 31,
+          "zero_fraction": 0.9738230157881607,
+          "mean": 1.0310514517197345e-07,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_count": {
+          "unique": 41,
+          "zero_fraction": 0.9169168834717322,
+          "mean": 0.98807497891348,
+          "median": 0.0,
+          "p95": 3.0
+        },
+        "f4_query_log1p": {
+          "unique": 41,
+          "zero_fraction": 0.9169168834717322,
+          "mean": 0.15995851290684893,
+          "median": 0.0,
+          "p95": 1.3862943649291992
+        },
+        "f4_query_share": {
+          "unique": 41,
+          "zero_fraction": 0.9169168834717322,
+          "mean": 4.877455724728457e-05,
+          "median": 0.0,
+          "p95": 0.00014808964624535292
+        },
+        "f4_category_count": {
+          "unique": 43,
+          "zero_fraction": 0.5170288499233757,
+          "mean": 25122.668049912685,
+          "median": 0.0,
+          "p95": 147878.0
+        },
+        "f4_category_log1p": {
+          "unique": 43,
+          "zero_fraction": 0.5170288499233757,
+          "mean": 4.986050902111549,
+          "median": 0.0,
+          "p95": 11.904150009155273
+        },
+        "f4_category_share": {
+          "unique": 43,
+          "zero_fraction": 0.5170288499233757,
+          "mean": 0.036077592021523754,
+          "median": 0.0,
+          "p95": 0.21236129105091095
+        },
+        "f4_query_category_count": {
+          "unique": 40,
+          "zero_fraction": 0.9220036351972629,
+          "mean": 0.9458410551575847,
+          "median": 0.0,
+          "p95": 3.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 40,
+          "zero_fraction": 0.9220036351972629,
+          "mean": 0.15164066644271432,
+          "median": 0.0,
+          "p95": 1.3862943649291992
+        },
+        "f4_query_category_share": {
+          "unique": 40,
+          "zero_fraction": 0.9220036351972629,
+          "mean": 4.668975491653277e-05,
+          "median": 0.0,
+          "p95": 0.00014808964624535292
+        },
+        "f4_query_item_count": {
+          "unique": 18,
+          "zero_fraction": 0.9927214381600675,
+          "mean": 0.030020819226154412,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 18,
+          "zero_fraction": 0.9927214381600675,
+          "mean": 0.009816802771171447,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 18,
+          "zero_fraction": 0.9927214381600675,
+          "mean": 4.3111617975235437e-08,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 260,
+          "zero_fraction": 0.5472419722727111,
+          "mean": 14537.119499685186,
+          "median": 0.0,
+          "p95": 108281.0
+        },
+        "f4_location_log1p": {
+          "unique": 260,
+          "zero_fraction": 0.5472419722727111,
+          "mean": 4.031926888151626,
+          "median": 0.0,
+          "p95": 11.592494010925293
+        },
+        "f4_location_share": {
+          "unique": 260,
+          "zero_fraction": 0.5472419722727111,
+          "mean": 0.020876137404557984,
+          "median": 0.0,
+          "p95": 0.1554977297782898
+        },
+        "f4_category_location_count": {
+          "unique": 379,
+          "zero_fraction": 0.6695408187509653,
+          "mean": 1476.9028149019327,
+          "median": 0.0,
+          "p95": 9830.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 379,
+          "zero_fraction": 0.6695408187509653,
+          "mean": 2.2515233592784507,
+          "median": 0.0,
+          "p95": 9.1932954788208
+        },
+        "f4_category_location_share": {
+          "unique": 379,
+          "zero_fraction": 0.6695408187509653,
+          "mean": 0.0021209171225664617,
+          "median": 0.0,
+          "p95": 0.014116443693637848
+        },
+        "f4_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.026176984211839338,
+          "mean": 0.9738230157881607,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.08308311652826782,
+          "mean": 0.9169168834717322,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.4829711500766243,
+          "mean": 0.5170288499233757,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.07799636480273708,
+          "mean": 0.9220036351972629,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.007278561839932523,
+          "mean": 0.9927214381600675,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.4527580277272889,
+          "mean": 0.5472419722727111,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.3304591812490348,
+          "mean": 0.6695408187509653,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 2,
+          "zero_fraction": 0.5170288499233757,
+          "mean": 0.4829711500766243,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_history_rows": {
+          "unique": 2,
+          "zero_fraction": 0.5170288499233757,
+          "mean": 336317.44332700735,
+          "median": 0.0,
+          "p95": 696351.0
+        },
+        "f4_history_searches": {
+          "unique": 2,
+          "zero_fraction": 0.5170288499233757,
+          "mean": 9784.029558252254,
+          "median": 0.0,
+          "p95": 20258.0
+        }
+      }
+    },
+    {
+      "fold": "B",
+      "fraction": 1.0,
+      "role": "validation",
+      "rows": 628634,
+      "searches": 18301,
+      "nonconstant": 27,
+      "columns": 31,
+      "statistics": {
+        "f4_item_count": {
+          "unique": 38,
+          "zero_fraction": 0.9234133056754805,
+          "mean": 0.1836664895630844,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_item_log1p": {
+          "unique": 38,
+          "zero_fraction": 0.9234133056754805,
+          "mean": 0.07807059861446325,
+          "median": 0.0,
+          "p95": 0.6931471824645996
+        },
+        "f4_item_share": {
+          "unique": 38,
+          "zero_fraction": 0.9234133056754805,
+          "mean": 1.3636926663158364e-07,
+          "median": 0.0,
+          "p95": 7.424831096614071e-07
+        },
+        "f4_query_count": {
+          "unique": 56,
+          "zero_fraction": 0.77270876217322,
+          "mean": 3.902308815622445,
+          "median": 0.0,
+          "p95": 25.0
+        },
+        "f4_query_log1p": {
+          "unique": 56,
+          "zero_fraction": 0.77270876217322,
+          "mean": 0.49293620230163465,
+          "median": 0.0,
+          "p95": 3.25809645652771
+        },
+        "f4_query_share": {
+          "unique": 56,
+          "zero_fraction": 0.77270876217322,
+          "mean": 9.928023083208759e-05,
+          "median": 0.0,
+          "p95": 0.0006360352272167802
+        },
+        "f4_category_count": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 106900.99979638391,
+          "median": 71094.0,
+          "p95": 270658.0
+        },
+        "f4_category_log1p": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 11.045931324757047,
+          "median": 11.171772003173828,
+          "p95": 12.508614540100098
+        },
+        "f4_category_share": {
+          "unique": 42,
+          "zero_fraction": 0.0,
+          "mean": 0.07937218708824836,
+          "median": 0.05278609320521355,
+          "p95": 0.2009589970111847
+        },
+        "f4_query_category_count": {
+          "unique": 52,
+          "zero_fraction": 0.7823598469061489,
+          "mean": 3.676783311115848,
+          "median": 0.0,
+          "p95": 24.0
+        },
+        "f4_query_category_log1p": {
+          "unique": 52,
+          "zero_fraction": 0.7823598469061489,
+          "mean": 0.4662303856512905,
+          "median": 0.0,
+          "p95": 3.2188758850097656
+        },
+        "f4_query_category_share": {
+          "unique": 52,
+          "zero_fraction": 0.7823598469061489,
+          "mean": 9.354254445481892e-05,
+          "median": 0.0,
+          "p95": 0.0006105938227847219
+        },
+        "f4_query_item_count": {
+          "unique": 19,
+          "zero_fraction": 0.9838538800001273,
+          "mean": 0.03154140565098292,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_log1p": {
+          "unique": 19,
+          "zero_fraction": 0.9838538800001273,
+          "mean": 0.015436252058463521,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_item_share": {
+          "unique": 19,
+          "zero_fraction": 0.9838538800001273,
+          "mean": 2.3418961007529346e-08,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_location_count": {
+          "unique": 344,
+          "zero_fraction": 0.035322620157357064,
+          "mean": 55070.61835821798,
+          "median": 12982.0,
+          "p95": 202329.0
+        },
+        "f4_location_log1p": {
+          "unique": 344,
+          "zero_fraction": 0.035322620157357064,
+          "mean": 9.065563511553686,
+          "median": 9.471396446228027,
+          "p95": 12.217655181884766
+        },
+        "f4_location_share": {
+          "unique": 344,
+          "zero_fraction": 0.035322620157357064,
+          "mean": 0.0408890034493875,
+          "median": 0.00963891576975584,
+          "p95": 0.15022586286067963
+        },
+        "f4_category_location_count": {
+          "unique": 532,
+          "zero_fraction": 0.24643274146800842,
+          "mean": 5657.17616769058,
+          "median": 480.0,
+          "p95": 45552.0
+        },
+        "f4_category_location_log1p": {
+          "unique": 532,
+          "zero_fraction": 0.24643274146800842,
+          "mean": 5.411564046794678,
+          "median": 6.175867080688477,
+          "p95": 10.726632118225098
+        },
+        "f4_category_location_share": {
+          "unique": 532,
+          "zero_fraction": 0.24643274146800842,
+          "mean": 0.0042003577743395856,
+          "median": 0.0003563918871805072,
+          "p95": 0.03382159024477005
+        },
+        "f4_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.07658669432451952,
+          "mean": 0.9234133056754805,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.22729123782677996,
+          "mean": 0.77270876217322,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_category_unknown": {
+          "unique": 1,
+          "zero_fraction": 1.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_query_category_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.21764015309385112,
+          "mean": 0.7823598469061489,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_query_item_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.01614611999987274,
+          "mean": 0.9838538800001273,
+          "median": 1.0,
+          "p95": 1.0
+        },
+        "f4_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.9646773798426429,
+          "mean": 0.035322620157357064,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "f4_category_location_unknown": {
+          "unique": 2,
+          "zero_fraction": 0.7535672585319916,
+          "mean": 0.24643274146800842,
+          "median": 0.0,
+          "p95": 1.0
+        },
+        "f4_history_days": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 2.0,
+          "median": 2.0,
+          "p95": 2.0
+        },
+        "f4_history_rows": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 1346832.0,
+          "median": 1346832.0,
+          "p95": 1346832.0
+        },
+        "f4_history_searches": {
+          "unique": 1,
+          "zero_fraction": 0.0,
+          "mean": 39306.0,
+          "median": 39306.0,
+          "p95": 39306.0
+        }
+      }
+    }
+  ]
+}

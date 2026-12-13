@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
+from .experiment_config import needs_text
 from .experiment_worker import write_json
 from .runtime import configure_values, digest
 
@@ -123,6 +124,8 @@ def state_for(job, pipeline, train=None):
     identity = {k: fit[k] for k in ("train_sha256", "train_days", "code_sha256", "libraries")}
     text = "F5" in pipeline.core
     identity.update(nlp=pipeline.settings if text else None)
+    if pipeline.extra:
+        identity["extra"] = pipeline.extra
     root = Path(job["shared"]) / "state" / content_key(identity)
     meta = verified_artifact(root, "state.json", "state.joblib", identity)
     if meta is None:
@@ -134,6 +137,8 @@ def state_for(job, pipeline, train=None):
             else None,
             "priors": fit_priors(train.select("search_id", *INPUTS)),
         }
+        if pipeline.extra:
+            state["extra"] = pipeline.fit_extra(train)
         sha = write_binary(root, "state.joblib", lambda file: joblib.dump(state, file, compress=3))
         write_json(root / "state.json", {"identity": identity, "sha256": sha})
     else:
@@ -169,7 +174,8 @@ def build_matrix(job, pipeline, state, state_sha, frame, segment):
                 sha = write_binary(root, "core.parquet", lambda file: core.write_parquet(file))
                 write_json(root / "features.json", {"identity": key, "sha256": sha})
         frame = frame.hstack(core.drop(KEY))
-    return pipeline.attach_personal(frame, state["priors"])
+    frame = pipeline.attach_personal(frame, state["priors"])
+    return pipeline.attach_extra(frame, state.get("extra", {}))
 
 
 def train_model(job, directory, peak):
@@ -184,12 +190,13 @@ def train_model(job, directory, peak):
     started = time.perf_counter()
     pipeline = pipeline_for(job)
     frame = frame_for(
-        job["train"], ident["train_days"], labeled=True, include_text="F5" in pipeline.core
+        job["train"], ident["train_days"], labeled=True, include_text=needs_text(pipeline.groups)
     )
     selected_rows_sha256 = keys_digest(frame, frame.columns)
     state, state_sha = state_for(job, pipeline, frame)
     processed = build_matrix(job, pipeline, state, state_sha, frame, ident["train_sha256"])
     data = ModelData(component["model"], processed, columns=pipeline.columns)
+    pipeline.encoder = None
     del processed, state
     target = frame.select("search_id", "item_id", "target")
     del frame
@@ -263,7 +270,10 @@ def predict_model(job, directory, peak):
     comp = job["component"]
     labeled = job["mode"] == "control"
     frame = frame_for(
-        job["predict"], job["predict_days"], labeled=labeled, include_text="F5" in pipeline.core
+        job["predict"],
+        job["predict_days"],
+        labeled=labeled,
+        include_text=needs_text(pipeline.groups),
     )
     target_cols = ["target"] if labeled else []
     prediction_identity = job["prediction_identity"] | {"model_sha256": fit_record["sha256"]}

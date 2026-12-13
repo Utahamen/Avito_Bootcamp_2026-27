@@ -79,3 +79,5 @@ submission*.txt
 !/reports/robust-01/stress-results.json
 !/reports/robust-01/control-results.json
 /configs/drift/exp-drift-01-local.yaml
+
+!/reports/features-01/
