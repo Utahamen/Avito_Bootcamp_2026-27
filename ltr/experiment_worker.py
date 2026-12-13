@@ -17,6 +17,7 @@ def write_json(path, value):
 
 
 def execute(directory):
+    wall_start = time.perf_counter()
     spec = json.loads((directory / "job.json").read_text(encoding="utf-8"))
     cfg, peak = configure_values(spec["runtime"])
 
@@ -25,15 +26,22 @@ def execute(directory):
     import numpy as np
     import polars as pl
 
-    from .feature_pipeline import FeaturePipeline
-    from .screen import SearchMetric, load_fold, train_run
+    from .catboost_device import fitted_parameters
+    from .feature_pipeline import FeaturePipeline, keys_digest
+    from .gpu_telemetry import NvidiaMonitor
+    from .screen import SearchMetric, load_fold, ordered_ids, select_ids, train_run
     from .tracking import setup
 
     setup(cfg)
     row = spec["combination"]
     options = dict(row["parameters"])
     iterations = options.pop("max_iter" if row["model"] == "logistic" else "iterations")
+    if "smoke" in cfg:
+        iterations = min(iterations, cfg["smoke"]["iterations"])
     early = spec["config"]["early_stopping"]["enabled"]
+    device = spec["config"].get("device", {"task_type": "CPU"})
+    if "device" in spec["config"]:
+        options.update(device)
     phase = "duration" if early else "volume"
     cfg["screen"]["max_iterations"] = iterations
     args = Namespace(**row, iterations=None if early else iterations, phase=phase)
@@ -49,7 +57,11 @@ def execute(directory):
         }
         run_path = directory / "result.json"
         write_json(run_path, result)
+        monitor = None
         try:
+            if device["task_type"] == "GPU":
+                monitor = NvidiaMonitor(device["devices"])
+                monitor.start()
             mlflow.log_dict(spec["config"], "experiment.json")
             mlflow.log_dict(spec["identity"], "identity.json")
             mlflow.log_params(
@@ -61,6 +73,7 @@ def execute(directory):
                     "git_commit": spec["identity"]["git_commit"],
                     "code_sha256": spec["identity"]["code_sha256"],
                     "config_sha256": spec["identity"]["config_sha256"],
+                    **device,
                     **{f"model_{k}": v for k, v in row["parameters"].items()},
                 }
             )
@@ -84,11 +97,27 @@ def execute(directory):
                 else None
             )
             train, valid = load_fold(cfg, row["fold"], text="F5" in feature_config["features"])
+            if "smoke" in cfg:
+                train = select_ids(
+                    train,
+                    ordered_ids(train, cfg["screen"]["seed"], "optuna-smoke")[
+                        : cfg["smoke"]["train_searches"]
+                    ],
+                )
+                valid = select_ids(
+                    valid,
+                    ordered_ids(valid, cfg["screen"]["seed"], "optuna-smoke")[
+                        : cfg["smoke"]["validation_searches"]
+                    ],
+                )
             load_seconds = time.perf_counter() - started
             reference = SearchMetric(valid).groups(valid["pctr"].to_numpy().astype(np.float32))
             save_settings = spec["config"]["save"]
+            effective = {}
 
             def save(model, frame, scores, components):
+                if cfg.get("optuna_protocol"):
+                    effective.update(fitted_parameters(model))
                 if save_settings["predictions"]:
                     frame.select("search_id", "item_id", "target").with_columns(
                         pl.Series("score", scores),
@@ -124,6 +153,17 @@ def execute(directory):
                 peak_bytes=peak(),
             )
             stats["delta_baseline"] = stats["ndcg"] - stats["baseline_ndcg"]
+            stats["worker_wall_seconds"] = time.perf_counter() - wall_start
+            if monitor is not None:
+                result["gpu_telemetry"] = monitor.stop()
+                monitor = None
+                stats.update(
+                    {
+                        f"gpu_{k}": v
+                        for k, v in result["gpu_telemetry"].items()
+                        if type(v) in (float, int)
+                    }
+                )
             result.update(
                 params=params,
                 metrics=stats,
@@ -136,6 +176,17 @@ def execute(directory):
                 feature_cache=pipeline.events if pipeline else [],
                 objective=feature_config.get("objective"),
             )
+            if cfg.get("optuna_protocol"):
+                ids = ordered_ids(train, cfg["screen"]["seed"], "volume")
+                if args.fraction != 1:
+                    ids = ids[: int(len(ids) * args.fraction)]
+                result.update(
+                    cohort_sha256=keys_digest(groups, ["search_id", "contact"]),
+                    train_searches_sha256=keys_digest(
+                        pl.DataFrame({"search_id": ids}), ["search_id"]
+                    ),
+                    effective_model_parameters=effective,
+                )
             mlflow.log_param("feature_count", len(result["feature_columns"]))
             mlflow.log_metrics(
                 {k: float(v) for k, v in stats.items() if isinstance(v, (int, float))}
@@ -147,6 +198,20 @@ def execute(directory):
             result.update(
                 status=status, error=f"{type(error).__name__}: {error}", peak_bytes=peak()
             )
+            if monitor is not None:
+                result["gpu_telemetry"] = monitor.stop()
+            message = str(error).casefold()
+            if device["task_type"] == "GPU" and any(
+                s in message
+                for s in (
+                    "out of memory",
+                    "cudaerrormemoryallocation",
+                    "cuda error 2:",
+                    "cuda error 2 ",
+                )
+            ):
+                result["failure_kind"] = "CUDA_OOM"
+                mlflow.set_tag("failure_kind", "CUDA_OOM")
             mlflow.set_tag("error", result["error"][:1000])
             mlflow.end_run(status=status)
             write_json(run_path, result)

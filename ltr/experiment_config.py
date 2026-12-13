@@ -47,6 +47,7 @@ TOP = [
     "nlp",
     "resources",
     "objective",
+    "device",
 ]
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}\Z")
 RUN_ID = re.compile(r"[0-9a-f]{32}\Z")
@@ -194,6 +195,12 @@ def load(path):
     number(es["inner_fraction"], 0, 0.5, "inner_fraction", strict=True)
     validate_baseline(cfg["baseline"], cfg["folds"])
     models = keys(cfg.get("models"), DEFAULTS, "models")
+    if "device" in cfg:
+        from .catboost_device import device_options
+
+        cfg["device"] = device_options(cfg["device"])
+        if cfg["device"]["task_type"] == "GPU" and any(not name.startswith("cat_") for name in models):
+            raise ValueError("GPU device settings are supported only for CatBoost")
     if "objective" in cfg:
         cfg["objective"] = objective_config(cfg["objective"], models, es)
     matrix = []

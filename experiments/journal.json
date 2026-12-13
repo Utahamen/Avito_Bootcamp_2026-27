@@ -1664,5 +1664,119 @@
         "updated": "2026-12-12T23:09:33+03:00"
       }
     ]
+  },
+  {
+    "id": "EXP-OPT-01",
+    "hypothesis": "Подбор параметров CatBoost на фиксированных признаках улучшит временную NDCG@10.",
+    "method": "Optuna TPE и Experiment Runner. Независимые SQLite studies по моделям и стадиям, baseline в каждой доле, целевая метрика взвешена по числу положительных выдач A/B.",
+    "config": "configs/optuna/exp-opt-01.yaml",
+    "decision": "pending",
+    "comment": "Smoke завершил четыре trials и восемь фолдов. Метрики по выдачам сверены с официальной NDCG@10, возобновление не потребовало новых обучений. Исторический YetiRank использует l2_leaf_reg около нуля; в новых trials L2 ограничен диапазоном 1–30. Полноразмерный подбор, promotion и confirm ожидают локального запуска.",
+    "results": [],
+    "mlflow_ids": [
+      "d179d181c957400695edcb1f5fb38b3f",
+      "b35c33d4dd084ed2bc64c1a3bb56b439",
+      "fd5d6dd32b2a4319b3a8864d58df629d",
+      "62e9421234ae4deb8a5b52895d38cbc7"
+    ],
+    "updated": "2026-12-13T01:04:36+03:00",
+    "comments": [
+      {
+        "comment": "Smoke завершил четыре trials и восемь фолдов. Метрики по выдачам сверены с официальной NDCG@10, возобновление не потребовало новых обучений. Исторический YetiRank использует l2_leaf_reg около нуля; в новых trials L2 ограничен диапазоном 1–30. Полноразмерный подбор, promotion и confirm ожидают локального запуска.",
+        "decision": "pending",
+        "updated": "2026-12-13T01:04:36+03:00"
+      }
+    ]
+  },
+  {
+    "id": "EXP-GPU-01",
+    "hypothesis": "CatBoost GPU ускоряет fit на тех же временных фолдах.",
+    "config": "configs/gpu/exp-gpu-01.yaml",
+    "method": "Парное сравнение с EXP-OPT-01 CPU при 30% обучения и полной валидации A/B.",
+    "decision": "accepted",
+    "comment": "Проверены 12 фолдов фиксированного 30%-ного бенчмарка с сохранёнными CPU trials. Когорты train и validation совпали. GPU подтверждён параметрами модели и измерениями NVIDIA. Повтор YetiRank, доверительные интервалы и данные производительности сохранены. Массовый поиск и проверка 100% данных не запускались.",
+    "results": [],
+    "mlflow_ids": [
+      "b06eb79592a14247942314c22310a4b0",
+      "b6f2532a97cc409da348caa1d91c0135",
+      "91a39693ab564eef996275b0faa904aa",
+      "7c6bf7a20b3d4069ab795bb0bf9eb7ed",
+      "14b9a2ec37904f2ebf9d356841146f8a",
+      "ef59efd75bb641d287cd130a375ab19a"
+    ],
+    "updated": "2026-12-13T02:35:23+03:00",
+    "comments": [
+      {
+        "comment": "Проверены 12 фолдов фиксированного 30%-ного бенчмарка с сохранёнными CPU trials. Когорты train и validation совпали. GPU подтверждён параметрами модели и измерениями NVIDIA. Повтор YetiRank, доверительные интервалы и данные производительности сохранены. Массовый поиск и проверка 100% данных не запускались.",
+        "decision": "accepted",
+        "updated": "2026-12-13T02:35:23+03:00"
+      }
+    ]
+  },
+  {
+    "id": "EXP-ENS-03",
+    "hypothesis": "Фиксированный RRF по оптимизированным CPU/GPU-компонентам меняет качество относительно исторического Pairs.",
+    "config": "configs/release/ens-03-gpu-best-best.yaml",
+    "method": "Четыре заранее заданные пары. RRF k=10 и веса 0.5/0.5. Размеченные A/B и контрольный день 4 по сохранённым прогнозам.",
+    "decision": "inconclusive",
+    "comment": "GPU Best-Best получил 0.300546358 на A+B и 0.299811393 на дне 4. Смешанный CPU Classifier + GPU YetiRank получил 0.300280816 на дне 4, но уступил CPU Pairs на A/B. Интервалы всех сравнений с Pairs включают ноль. Два YAML подготовлены. Финальная подгонка, копирование test и отправка не выполнялись.",
+    "updated": "2026-12-13T05:24:44+03:00",
+    "mlflow_ids": [
+      "b3c3ec5a8f034018b5f7c55c9ed1eee1",
+      "db2701e948924c5aa341de15b13ce76b",
+      "420f30b52cca44af967d5235b1c4d0c3",
+      "f2bb3c3635264a6fbf3a9c22ac5664bd",
+      "1cda5b01e8354593ba6b36eeb3131e46",
+      "890effba998742e7a9f7746f8bf9a9bd"
+    ],
+    "results": [
+      {
+        "model": "cpu-pairs",
+        "folds": "A+B",
+        "ndcg": 0.30007573629154655
+      },
+      {
+        "model": "cpu-pairs",
+        "folds": "control",
+        "ndcg": 0.2993351227838495
+      },
+      {
+        "model": "gpu-best-best",
+        "folds": "A+B",
+        "ndcg": 0.30054635769156407
+      },
+      {
+        "model": "gpu-best-best",
+        "folds": "control",
+        "ndcg": 0.29981139293864606
+      },
+      {
+        "model": "cpu-classifier-gpu-yeti",
+        "folds": "A+B",
+        "ndcg": 0.2991222157948863
+      },
+      {
+        "model": "cpu-classifier-gpu-yeti",
+        "folds": "control",
+        "ndcg": 0.30028081574972565
+      },
+      {
+        "model": "gpu-classifier-cpu-yeti",
+        "folds": "A+B",
+        "ndcg": 0.29967429730576406
+      },
+      {
+        "model": "gpu-classifier-cpu-yeti",
+        "folds": "control",
+        "ndcg": 0.2997742637748986
+      }
+    ],
+    "comments": [
+      {
+        "comment": "GPU Best-Best получил 0.300546358 на A+B и 0.299811393 на дне 4. Смешанный CPU Classifier + GPU YetiRank получил 0.300280816 на дне 4, но уступил CPU Pairs на A/B. Интервалы всех сравнений с Pairs включают ноль. Два YAML подготовлены. Финальная подгонка, копирование test и отправка не выполнялись.",
+        "decision": "inconclusive",
+        "updated": "2026-12-13T05:24:44+03:00"
+      }
+    ]
   }
 ]

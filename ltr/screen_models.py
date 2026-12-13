@@ -135,7 +135,14 @@ def fit(
                 matrix, target, weight=weights, cat_features=data.categories, thread_count=threads
             )
         )
-        return model_type(loss_function=loss, **(options | overrides)).fit(train_pool, **kwargs)
+        model = model_type(loss_function=loss, **(options | overrides)).fit(train_pool, **kwargs)
+        if overrides.get("task_type") == "GPU":
+            from .catboost_device import fitted_parameters, matching_parameters
+
+            expected = {"loss_function": loss, "iterations": model.tree_count_} | overrides
+            if not matching_parameters(fitted_parameters(model), expected):
+                raise ValueError("CatBoost effective GPU parameters differ from the request")
+        return model
     if name.startswith("lgb_"):
         options = {
             "n_estimators": iterations,

@@ -65,6 +65,13 @@ submission*.txt
 /reports/robust-01/*
 !/reports/robust-01/columns.json
 !/reports/robust-01/smoke-summary.json
+!/reports/opt-01/
+/reports/opt-01/*
+!/reports/opt-01/smoke-summary.json
+!/reports/gpu-01/
+/reports/gpu-01/*
+!/reports/gpu-01/smoke-summary.json
+!/reports/gpu-01/benchmark-summary.json
 
 !/reports/drift-01/full-results.json
 !/reports/robust-01/screening-results.json

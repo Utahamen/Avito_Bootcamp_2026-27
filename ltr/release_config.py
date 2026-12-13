@@ -86,10 +86,16 @@ def load_release(path):
             number(score.get("contact_gain"), 0, 100, "contact_gain")
         c["score"] = score
         cap = "max_iter" if model == "logistic" else "iterations"
-        values = keys(params.get(name), [*PARAMS[model], cap], f"final_fit.{name}")
+        from .catboost_device import DEVICE_FIELDS, device_options
+
+        allowed = DEVICE_FIELDS if model.startswith("cat_") else set()
+        values = keys(params.get(name), [*PARAMS[model], cap, *allowed], f"final_fit.{name}")
+        device = {k: values[k] for k in allowed if k in values}
+        if device:
+            values.update(device_options(device))
         number(values.get(cap), 1, 1000, cap, True)
         for k, v in values.items():
-            if k != cap:
+            if k != cap and k not in allowed:
                 number(
                     v,
                     0,

@@ -1,0 +1,346 @@
+{
+  "experiment": "EXP-GPU-01",
+  "phase": "smoke",
+  "official_ndcg_crosscheck": "matched for all six smoke folds",
+  "runs": {
+    "classifier-baseline": {
+      "mlflow_run": "997443a44070445aa30a53d2f751dc21",
+      "metrics": {
+        "ndcg": 0.2162639054328676,
+        "contact_ndcg": 0.18392036062677217,
+        "no_contact_ndcg": 0.21791971830689982,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 1.3410479000303894,
+        "peak_bytes": 9479421952
+      },
+      "folds": {
+        "A": {
+          "run_id": "5f5b9006477c48e599220a969436c214",
+          "status": "FINISHED",
+          "runner_key": "db941ea9aa4a102bbc56ef6f08a4f77ce89ddb672b55f584a4ce8e0045a1b169",
+          "runner_experiment": "gpu-cat_multi-fd4abfeefac1",
+          "runner_config": "runner-configs/238367b6eaf5ffee744dc756.yaml",
+          "parameters": {
+            "iterations": 200,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 3.0
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "task_type": "GPU",
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 3,
+            "random_strength": 1,
+            "iterations": 4,
+            "loss_function": "MultiClass",
+            "devices": "0",
+            "gpu_ram_part": 0.7
+          },
+          "worker_wall_seconds": 13.537899099988863,
+          "gpu_telemetry": {
+            "samples": 15,
+            "poll_errors": 0,
+            "interval_s": 0.25,
+            "initial_vram_mib": 1539,
+            "peak_vram_mib": 9514,
+            "peak_utilization_percent": 51,
+            "mean_utilization_percent": 23.933333333333334
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.20520035747767967,
+          "contact_ndcg": 0.16053318130324962,
+          "no_contact_ndcg": 0.20709532858811006,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.6967237000353634,
+          "peak_bytes": 9479421952,
+          "iterations": 4
+        },
+        "B": {
+          "run_id": "75cce42f7f90492896a41379a29c6625",
+          "status": "FINISHED",
+          "runner_key": "0a7e6b35208fa9f9df5383185af32ebe9dc9d0a00248c5acca158c821837eac4",
+          "runner_experiment": "gpu-cat_multi-fd4abfeefac1",
+          "runner_config": "runner-configs/238367b6eaf5ffee744dc756.yaml",
+          "parameters": {
+            "iterations": 400,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 3.0
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "task_type": "GPU",
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 3,
+            "random_strength": 1,
+            "iterations": 4,
+            "loss_function": "MultiClass",
+            "devices": "0",
+            "gpu_ram_part": 0.7
+          },
+          "worker_wall_seconds": 6.832336700055748,
+          "gpu_telemetry": {
+            "samples": 9,
+            "poll_errors": 0,
+            "interval_s": 0.25,
+            "initial_vram_mib": 1535,
+            "peak_vram_mib": 9511,
+            "peak_utilization_percent": 29,
+            "mean_utilization_percent": 16.0
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.23025603961148763,
+          "contact_ndcg": 0.20438414253485437,
+          "no_contact_ndcg": 0.23187303317877725,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.644324199995026,
+          "peak_bytes": 9431834624,
+          "iterations": 4
+        }
+      }
+    },
+    "yeti-baseline": {
+      "mlflow_run": "dc397e08c890426f800b2bda73a8c227",
+      "metrics": {
+        "ndcg": 0.2171376224359897,
+        "contact_ndcg": 0.1293141342380943,
+        "no_contact_ndcg": 0.2216337054495338,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 1.2808549997862428,
+        "peak_bytes": 10507206656
+      },
+      "folds": {
+        "A": {
+          "run_id": "74f1db3c5a0840d4a28646e7e1df06af",
+          "status": "FINISHED",
+          "runner_key": "98ef18a86de81dc14e56a0ac93159b6d973eeb9d17f2f5915463601d6c7d5fee",
+          "runner_experiment": "gpu-cat_yeti-396bba5bb615",
+          "runner_config": "runner-configs/2f29fe15bf59c642deb5b38b.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 0.0
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "task_type": "GPU",
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 9.999999682655224e-21,
+            "random_strength": 1,
+            "iterations": 4,
+            "loss_function": "YetiRank",
+            "devices": "0",
+            "gpu_ram_part": 0.7
+          },
+          "worker_wall_seconds": 5.349937899969518,
+          "gpu_telemetry": {
+            "samples": 5,
+            "poll_errors": 0,
+            "interval_s": 0.25,
+            "initial_vram_mib": 1531,
+            "peak_vram_mib": 9381,
+            "peak_utilization_percent": 35,
+            "mean_utilization_percent": 19.6
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.2249116671178883,
+          "contact_ndcg": 0.14707850401900516,
+          "no_contact_ndcg": 0.22821368009784088,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.6472186997998506,
+          "peak_bytes": 10225414144,
+          "iterations": 4
+        },
+        "B": {
+          "run_id": "c0eb104cfde041d3b2a89b7c96fa82ff",
+          "status": "FINISHED",
+          "runner_key": "d607da7603b8ed1873a273ee45c37b397e6285f746c51a560d5af918856dc0ff",
+          "runner_experiment": "gpu-cat_yeti-396bba5bb615",
+          "runner_config": "runner-configs/2f29fe15bf59c642deb5b38b.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 0.0
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "task_type": "GPU",
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 9.999999682655224e-21,
+            "random_strength": 1,
+            "iterations": 4,
+            "loss_function": "YetiRank",
+            "devices": "0",
+            "gpu_ram_part": 0.7
+          },
+          "worker_wall_seconds": 5.33661810006015,
+          "gpu_telemetry": {
+            "samples": 5,
+            "poll_errors": 0,
+            "interval_s": 0.25,
+            "initial_vram_mib": 1531,
+            "peak_vram_mib": 9509,
+            "peak_utilization_percent": 34,
+            "mean_utilization_percent": 24.2
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.207305742397118,
+          "contact_ndcg": 0.11377031067979729,
+          "no_contact_ndcg": 0.2131517068794505,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.6336362999863923,
+          "peak_bytes": 10507206656,
+          "iterations": 4
+        }
+      }
+    },
+    "yeti-baseline-repeat": {
+      "mlflow_run": "6ca425e17ca74961992dc142c1aba698",
+      "metrics": {
+        "ndcg": 0.2171376224359897,
+        "contact_ndcg": 0.1293141342380943,
+        "no_contact_ndcg": 0.2216337054495338,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 1.2719854002352804,
+        "peak_bytes": 10536095744
+      },
+      "folds": {
+        "A": {
+          "run_id": "c64ee746133f48aa9b59113cd11e8dda",
+          "status": "FINISHED",
+          "runner_key": "432e602d6d56f885d4bd921ebdabe97bcaf9cfbd780d782f9fd73e27a5658e72",
+          "runner_experiment": "gpu-cat_yeti-5c626cd9bccf",
+          "runner_config": "runner-configs/cd6982fb4e90452782bd91d0.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 0.0
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "task_type": "GPU",
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 9.999999682655224e-21,
+            "random_strength": 1,
+            "iterations": 4,
+            "loss_function": "YetiRank",
+            "devices": "0",
+            "gpu_ram_part": 0.7
+          },
+          "worker_wall_seconds": 5.211475000018254,
+          "gpu_telemetry": {
+            "samples": 5,
+            "poll_errors": 0,
+            "interval_s": 0.25,
+            "initial_vram_mib": 1529,
+            "peak_vram_mib": 7197,
+            "peak_utilization_percent": 23,
+            "mean_utilization_percent": 12.8
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.2249116671178883,
+          "contact_ndcg": 0.14707850401900516,
+          "no_contact_ndcg": 0.22821368009784088,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.6258200001902878,
+          "peak_bytes": 10226262016,
+          "iterations": 4
+        },
+        "B": {
+          "run_id": "d5c5e96d8fc940998101cec8693ef978",
+          "status": "FINISHED",
+          "runner_key": "88a441c3dcfbeeb0cae976bc023803c58d5291de0c8114a8b92e61b4c628390b",
+          "runner_experiment": "gpu-cat_yeti-5c626cd9bccf",
+          "runner_config": "runner-configs/cd6982fb4e90452782bd91d0.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 0.0
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "task_type": "GPU",
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 9.999999682655224e-21,
+            "random_strength": 1,
+            "iterations": 4,
+            "loss_function": "YetiRank",
+            "devices": "0",
+            "gpu_ram_part": 0.7
+          },
+          "worker_wall_seconds": 5.423715699929744,
+          "gpu_telemetry": {
+            "samples": 5,
+            "poll_errors": 0,
+            "interval_s": 0.25,
+            "initial_vram_mib": 1504,
+            "peak_vram_mib": 9481,
+            "peak_utilization_percent": 53,
+            "mean_utilization_percent": 26.4
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.207305742397118,
+          "contact_ndcg": 0.11377031067979729,
+          "no_contact_ndcg": 0.2131517068794505,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.6461654000449926,
+          "peak_bytes": 10536095744,
+          "iterations": 4
+        }
+      },
+      "repeat_bootstrap": {
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    }
+  },
+  "protocol": {
+    "phase": "smoke",
+    "identity": "ca75238e290f9fb3bc5641fe36d41546bfa02c9e7b36e91f7bdef05cad6b5377",
+    "train_sha256": "5382d74045cdb74c500aecd76fa2757fe00266d4f45c9cc3fca3e256cb1e3d5c",
+    "config_sha256": "30e5a4d35008ec91045fb8057a2d5a1e262cd453466173d923e1fc51ff6a408e",
+    "cases": [
+      "classifier-baseline",
+      "yeti-baseline"
+    ]
+  }
+}

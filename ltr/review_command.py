@@ -186,6 +186,8 @@ def guide(export, meta, changes):
         "| Контроль и выпуск | ltr/release.py, ltr/release_worker.py, ltr/release_submission.py | Изолированы ли окна обучения, целы ли поисковые выдачи при inference, проверяются ли покрытие и хеши? |",
         "| Временной сдвиг | DRIFT.md, ltr/drift_stats.py, ltr/drift_adversarial.py, ltr/drift_ranking.py | Изолированы ли словарь и holdout, согласованы ли веса выдач, перенос весов ансамблей и разложение NDCG по сегментам? |",
         "| Устойчивость pCTR | ROBUST.md, ltr/robust.py, ltr/robust_features.py, ltr/release_recovery.py | Полностью ли исключены производные pCTR, совпадают ли подвыборки и проверено ли происхождение контрольных прогнозов? |",
+        "| Optuna | OPTUNA.md, ltr/optuna_study.py, ltr/optuna_protocol.py, ltr/experiment_worker.py | Взвешена ли целевая метрика по числу выдач, изолирован ли день 4 и переиспользуются ли только совместимые фолды? |",
+        "| CatBoost GPU | GPU.md, ltr/gpu_cli.py, ltr/catboost_device.py, ltr/gpu_telemetry.py | Проверяются ли устройство, параметры, когорты CPU/GPU и границы измерения VRAM? |",
         "",
         "## Фактические результаты A+B",
         "",

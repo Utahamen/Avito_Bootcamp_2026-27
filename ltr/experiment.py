@@ -4,7 +4,6 @@ import argparse
 import csv
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import zipfile
@@ -167,57 +166,64 @@ def execute_run(args):
         planned.append((ROOT / cfg["id"] / key, row, baseline, job_identity))
     errors = 0
     for directory, row, baseline, job_identity in planned:
-        directory.mkdir(parents=True, exist_ok=True)
-        dest = directory / "result.json"
-        with (directory / "lock").open("a+b") as lock:
-            if os.name == "nt":
-                import msvcrt
+        result = run_combination(
+            directory, row, baseline, job_identity, cfg, rt, resume=args.resume
+        )
+        errors += result["status"] != "FINISHED"
+    if not errors:
+        publish_summary(cfg, planned)
+    return int(bool(errors))
 
-                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
 
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            if dest.exists():
-                existing = json.loads(dest.read_text(encoding="utf-8"))
-                if existing["status"] == "FINISHED":
-                    print("SKIP", row, flush=True)
-                    continue
-                if not args.resume:
-                    print("RETRY with --resume", row, flush=True)
-                    errors += 1
-                    continue
-            spec = {
+def run_combination(directory, row, baseline, job_identity, cfg, rt, *, resume, timeout=None):
+    """Run or recover a single content-addressed Experiment Runner worker."""
+    from .release import locked
+
+    dest = directory / "result.json"
+    with locked(directory / "lock"):
+        if dest.exists():
+            existing = json.loads(dest.read_text(encoding="utf-8"))
+            if existing["status"] == "FINISHED":
+                print("SKIP", row, flush=True)
+                return existing
+            if not resume:
+                print("RETRY with --resume", row, flush=True)
+                return existing
+        write_json(
+            directory / "job.json",
+            {
                 "config": cfg,
                 "runtime": rt,
                 "combination": row,
                 "identity": job_identity,
                 "baseline": baseline,
-            }
-            write_json(directory / "job.json", spec)
-            print("RUN", row, flush=True)
-            try:
-                with (directory / "run.log").open("a", encoding="utf-8") as log:
-                    completed = subprocess.run(
-                        [sys.executable, "-m", "ltr.experiment_worker", str(directory)],
-                        stdout=log,
-                        stderr=subprocess.STDOUT,
-                        check=False,
-                    )
-            except KeyboardInterrupt:
-                mark_aborted(dest, row, cfg, job_identity, "KILLED", "Interrupted by Ctrl+C")
-                raise
-            if completed.returncode:
-                mark_aborted(
-                    dest, row, cfg, job_identity, "FAILED", f"Worker exit {completed.returncode}"
+            },
+        )
+        print("RUN", row, flush=True)
+        try:
+            with (directory / "run.log").open("a", encoding="utf-8") as log:
+                completed = subprocess.run(
+                    [sys.executable, "-m", "ltr.experiment_worker", str(directory)],
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    check=False,
+                    timeout=timeout,
                 )
-                print("FAILED", directory / "run.log")
-                errors += 1
-            else:
-                print("NDCG@10", json.loads(dest.read_text(encoding="utf-8"))["metrics"]["ndcg"])
-    if not errors:
-        publish_summary(cfg, planned)
-    return int(bool(errors))
+        except subprocess.TimeoutExpired:
+            mark_aborted(dest, row, cfg, job_identity, "KILLED", "Worker budget exceeded")
+            raise
+        except KeyboardInterrupt:
+            mark_aborted(dest, row, cfg, job_identity, "KILLED", "Interrupted by Ctrl+C")
+            raise
+        if completed.returncode:
+            mark_aborted(
+                dest, row, cfg, job_identity, "FAILED", f"Worker exit {completed.returncode}"
+            )
+            print("FAILED", directory / "run.log")
+        result = json.loads(dest.read_text(encoding="utf-8"))
+        if result["status"] == "FINISHED":
+            print("NDCG@10", result["metrics"]["ndcg"])
+        return result
 
 
 def mark_aborted(dest, row, cfg, identity, status, error):
@@ -540,6 +546,8 @@ def report(args, rows):
 def parser():
     from .drift import register as register_drift
     from .ensemble_cli import register
+    from .gpu_cli import register as register_gpu
+    from .optuna_cli import register as register_optuna
     from .release import register as register_release
     from .review_command import register as register_review
     from .robust import register as register_robust
@@ -550,6 +558,8 @@ def parser():
     register_release(commands)
     register_review(commands)
     register_robust(commands)
+    register_optuna(commands)
+    register_gpu(commands)
     register_drift(commands)
     commands.add_parser("list", help="Models, features, folds and parameters")
     boot = commands.add_parser("bootstrap", help="Paired NDCG@10 bootstrap on saved runs")
@@ -635,6 +645,14 @@ def main():
             return run(args)
         elif args.command == "robust":
             from .robust import run
+
+            return run(args)
+        elif args.command == "optuna":
+            from .optuna_cli import run
+
+            return run(args)
+        elif args.command == "gpu":
+            from .gpu_cli import run
 
             return run(args)
         elif args.command == "contact-search":

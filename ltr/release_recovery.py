@@ -53,16 +53,19 @@ def equal_ast(first, second):
 
 def review_code_unchanged(old, new):
     """The review guide formats Markdown and is outside model training and inference."""
+    return unchanged_except_body(old, new, "guide")
 
-    def without_guide(source):
+
+def unchanged_except_body(old, new, name):
+    def normalized(source):
         tree = ast.parse(source)
-        guide = next(
-            node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "guide"
+        function = next(
+            node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == name
         )
-        guide.body = [ast.Pass()]
+        function.body = [ast.Pass()]
         return tree
 
-    return equal_ast(without_guide(old), without_guide(new))
+    return equal_ast(normalized(old), normalized(new))
 
 
 def cat_adapter_unchanged(old, new):
@@ -123,6 +126,9 @@ def prove_code(plan, repo=None):
         if name == ADAPTER and cat_adapter_unchanged(before, current):
             continue
         if name == "ltr/review_command.py" and review_code_unchanged(before, current):
+            continue
+        # Release imports write_json from this module. The experiment worker entry point is never called.
+        if name == "ltr/experiment_worker.py" and unchanged_except_body(before, current, "execute"):
             continue
         if name in ORCHESTRATION and all(
             equal_ast(definition(before, f), definition(current, f)) for f in ORCHESTRATION[name]

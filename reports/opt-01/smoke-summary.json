@@ -1,0 +1,387 @@
+{
+  "experiment": "EXP-OPT-01",
+  "smoke": true,
+  "phase": "smoke",
+  "official_metric_crosscheck": "matched archived smoke scores per search",
+  "resume": "completed without new fold fits",
+  "source_code_sha256": "d9d7017c4cc16e17a2a22592936829b799a24a48f45049d93ce90eceaac4f184",
+  "training_data_sha256": "5382d74045cdb74c500aecd76fa2757fe00266d4f45c9cc3fca3e256cb1e3d5c",
+  "trials": [
+    {
+      "model": "cat_multi",
+      "study": "exp-opt-01:cat_multi:smoke",
+      "trial": 0,
+      "kind": "baseline",
+      "status": "COMPLETE",
+      "mlflow_run": "d179d181c957400695edcb1f5fb38b3f",
+      "effective_parameters": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "random_strength": 1.0,
+        "l2_leaf_reg": 3.0,
+        "iterations_B": 400
+      },
+      "metrics": {
+        "ndcg": 0.2006398181598563,
+        "contact_ndcg": 0.2182464678435282,
+        "no_contact_ndcg": 0.1997384538415796,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 0.7861949000507593,
+        "peak_bytes": 2199498752,
+        "delta_baseline": 0.0
+      },
+      "folds": {
+        "A": {
+          "run_id": "920dd15cd7ab4d8b81179855f3905778",
+          "status": "FINISHED",
+          "runner_key": "12a23a126969cb034058b9ba390d75a38abdc5e5ef030ed7f94f6cc15a46c52f",
+          "runner_experiment": "opt-cat_multi-smoke",
+          "runner_config": "runner-configs/41497eb602ced835dfb0c5d8.yaml",
+          "parameters": {
+            "iterations": 200,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 3.0
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 3,
+            "random_strength": 1,
+            "iterations": 4
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.1837660700448139,
+          "contact_ndcg": 0.14538709381480835,
+          "no_contact_ndcg": 0.1853942690363899,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.3838982000015676,
+          "peak_bytes": 1874325504,
+          "iterations": 4
+        },
+        "B": {
+          "run_id": "fed35c871819445eb3a00cc366236afb",
+          "status": "FINISHED",
+          "runner_key": "ff999a7769cba8b236850001be5e25332a627fcb4c309f5d6e9514b68ce816de",
+          "runner_experiment": "opt-cat_multi-smoke",
+          "runner_config": "runner-configs/41497eb602ced835dfb0c5d8.yaml",
+          "parameters": {
+            "iterations": 400,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 3.0
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 3,
+            "random_strength": 1,
+            "iterations": 4
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.22198014665829224,
+          "contact_ndcg": 0.28199842011865806,
+          "no_contact_ndcg": 0.2182290045670194,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.4022967000491917,
+          "peak_bytes": 2199498752,
+          "iterations": 4
+        }
+      }
+    },
+    {
+      "model": "cat_multi",
+      "study": "exp-opt-01:cat_multi:smoke",
+      "trial": 1,
+      "kind": "candidate",
+      "status": "COMPLETE",
+      "mlflow_run": "b35c33d4dd084ed2bc64c1a3bb56b439",
+      "effective_parameters": {
+        "depth": 4,
+        "learning_rate": 0.0887119042480637,
+        "l2_leaf_reg": 1.574108370689596,
+        "random_strength": 0.7217688598960463,
+        "iterations_B": 300
+      },
+      "metrics": {
+        "ndcg": 0.23220633626419834,
+        "contact_ndcg": 0.23440881885235826,
+        "no_contact_ndcg": 0.23209358118289328,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 0.5470644999295473,
+        "peak_bytes": 2004242432,
+        "delta_baseline": 0.03156651810434205
+      },
+      "folds": {
+        "A": {
+          "run_id": "e79fce0056ac44208933920aa0eb3b19",
+          "status": "FINISHED",
+          "runner_key": "4698c6c81baf2d54143f2c28c5d175fb5064a6751c932e8f9e0dd4ba4ed598c4",
+          "runner_experiment": "opt-cat_multi-smoke",
+          "runner_config": "runner-configs/3cf33b90614d53366f4bdbae.yaml",
+          "parameters": {
+            "iterations": 150,
+            "depth": 4,
+            "learning_rate": 0.0887119042480637,
+            "l2_leaf_reg": 1.574108370689596,
+            "random_strength": 0.7217688598960463
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "depth": 4,
+            "learning_rate": 0.08871190249919891,
+            "l2_leaf_reg": 1.574108362197876,
+            "random_strength": 0.721768856048584,
+            "iterations": 4
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.232209284273277,
+          "contact_ndcg": 0.2325245384102686,
+          "no_contact_ndcg": 0.23219590985534405,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.279583299998194,
+          "peak_bytes": 1640841216,
+          "iterations": 4,
+          "delta_baseline": 0.048443214228463094
+        },
+        "B": {
+          "run_id": "9e97064b6d2842e1a47af20ace01e377",
+          "status": "FINISHED",
+          "runner_key": "3c131aec0fb2548f73ef61ba76043d3ae75f8ff22f8898d9e205c3ab312eb3b0",
+          "runner_experiment": "opt-cat_multi-smoke",
+          "runner_config": "runner-configs/3cf33b90614d53366f4bdbae.yaml",
+          "parameters": {
+            "iterations": 300,
+            "depth": 4,
+            "learning_rate": 0.0887119042480637,
+            "l2_leaf_reg": 1.574108370689596,
+            "random_strength": 0.7217688598960463
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "depth": 4,
+            "learning_rate": 0.08871190249919891,
+            "l2_leaf_reg": 1.574108362197876,
+            "random_strength": 0.721768856048584,
+            "iterations": 4
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.23220260789977537,
+          "contact_ndcg": 0.23605756423918672,
+          "no_contact_ndcg": 0.2319616731285622,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.26748119993135333,
+          "peak_bytes": 2004242432,
+          "iterations": 4,
+          "delta_baseline": 0.010222461241483127
+        }
+      }
+    },
+    {
+      "model": "cat_yeti",
+      "study": "exp-opt-01:cat_yeti:smoke",
+      "trial": 0,
+      "kind": "baseline",
+      "status": "COMPLETE",
+      "mlflow_run": "fd5d6dd32b2a4319b3a8864d58df629d",
+      "effective_parameters": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "random_strength": 1.0,
+        "l2_leaf_reg": 0.0,
+        "iterations": 80
+      },
+      "metrics": {
+        "ndcg": 0.20555064046090293,
+        "contact_ndcg": 0.23352892396484956,
+        "no_contact_ndcg": 0.2041183051279364,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 0.6052653000224382,
+        "peak_bytes": 1962364928,
+        "delta_baseline": 0.0
+      },
+      "folds": {
+        "A": {
+          "run_id": "9bf1ccdeb0e542c6bfd46570a322761f",
+          "status": "FINISHED",
+          "runner_key": "f3017b0dc8c9532c8278c7f2c4f84a850c31edaddb5034c63bf4d5ccd328d52c",
+          "runner_experiment": "opt-cat_yeti-smoke",
+          "runner_config": "runner-configs/51e4afb609b95645a2216118.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 0.0
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 9.999999682655224e-21,
+            "random_strength": 1,
+            "iterations": 4
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.202388637527329,
+          "contact_ndcg": 0.25382008365984976,
+          "no_contact_ndcg": 0.20020669738837357,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.2859467000234872,
+          "peak_bytes": 1640259584,
+          "iterations": 4
+        },
+        "B": {
+          "run_id": "323497351da745c8b00e5f60a98a688d",
+          "status": "FINISHED",
+          "runner_key": "268609e36f7be8a9f6c65f145fd5541fe1b0659e50bcccbbe9e0426e3054ae41",
+          "runner_experiment": "opt-cat_yeti-smoke",
+          "runner_config": "runner-configs/51e4afb609b95645a2216118.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 6,
+            "learning_rate": 0.1,
+            "random_strength": 1.0,
+            "l2_leaf_reg": 0.0
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "depth": 6,
+            "learning_rate": 0.10000000149011612,
+            "l2_leaf_reg": 9.999999682655224e-21,
+            "random_strength": 1,
+            "iterations": 4
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.20954964417101118,
+          "contact_ndcg": 0.2157741592317244,
+          "no_contact_ndcg": 0.20916061197971664,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.31931859999895096,
+          "peak_bytes": 1962364928,
+          "iterations": 4
+        }
+      }
+    },
+    {
+      "model": "cat_yeti",
+      "study": "exp-opt-01:cat_yeti:smoke",
+      "trial": 1,
+      "kind": "candidate",
+      "status": "COMPLETE",
+      "mlflow_run": "62e9421234ae4deb8a5b52895d38cbc7",
+      "effective_parameters": {
+        "depth": 4,
+        "learning_rate": 0.0887119042480637,
+        "l2_leaf_reg": 1.574108370689596,
+        "random_strength": 0.7217688598960463,
+        "iterations": 80
+      },
+      "metrics": {
+        "ndcg": 0.20285314032624185,
+        "contact_ndcg": 0.18351342278507096,
+        "no_contact_ndcg": 0.20384322825497073,
+        "positive_searches": 308,
+        "contact_searches": 15,
+        "fit_seconds": 0.4789289999753237,
+        "peak_bytes": 1924972544,
+        "delta_baseline": -0.0026975001346610794
+      },
+      "folds": {
+        "A": {
+          "run_id": "57b7fb2f3aa44b73b34601ae673faa48",
+          "status": "FINISHED",
+          "runner_key": "51d784341480e8601f0b06e99cd58861ef14dea910af20e4677fe0e3f8131263",
+          "runner_experiment": "opt-cat_yeti-smoke",
+          "runner_config": "runner-configs/d62c43e8097e15e826ae8313.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 4,
+            "learning_rate": 0.0887119042480637,
+            "l2_leaf_reg": 1.574108370689596,
+            "random_strength": 0.7217688598960463
+          },
+          "cohort_sha256": "1991745dc43cc01a1b924bcfab4accc6719724e1d742b774a75fd966d4a00d49",
+          "effective_model_parameters": {
+            "depth": 4,
+            "learning_rate": 0.08871190249919891,
+            "l2_leaf_reg": 1.574108362197876,
+            "random_strength": 0.721768856048584,
+            "iterations": 4
+          },
+          "train_sha256": "992f6f0fc67188375a7252dbe8b9edaabcb7db7ff908be506615030a6fed6389",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.21757467204323697,
+          "contact_ndcg": 0.1954017633398761,
+          "no_contact_ndcg": 0.21851534089731894,
+          "positive_searches": 172,
+          "contact_searches": 7,
+          "fit_seconds": 0.23579519987106323,
+          "peak_bytes": 1580478464,
+          "iterations": 4,
+          "delta_baseline": 0.01518603451590797
+        },
+        "B": {
+          "run_id": "6f9b462a8fc643c28d80954ad8281249",
+          "status": "FINISHED",
+          "runner_key": "1fd7b1d4941e9f92b635ec2397b1515968aeffbefa5bbf6e7db186630f653334",
+          "runner_experiment": "opt-cat_yeti-smoke",
+          "runner_config": "runner-configs/d62c43e8097e15e826ae8313.yaml",
+          "parameters": {
+            "iterations": 80,
+            "depth": 4,
+            "learning_rate": 0.0887119042480637,
+            "l2_leaf_reg": 1.574108370689596,
+            "random_strength": 0.7217688598960463
+          },
+          "cohort_sha256": "9950738198e18f7311835ae0922e93793039fc26fea5dd8eaf3d62c246d697df",
+          "effective_model_parameters": {
+            "depth": 4,
+            "learning_rate": 0.08871190249919891,
+            "l2_leaf_reg": 1.574108362197876,
+            "random_strength": 0.721768856048584,
+            "iterations": 4
+          },
+          "train_sha256": "44c69a11bde005c3fb1f7b3683f9d2d7e55cc04102793aaeefba33f45c1f3fb6",
+          "train_searches": 105,
+          "validation_searches": 500,
+          "ndcg": 0.1842347325665127,
+          "contact_ndcg": 0.17311112479961646,
+          "no_contact_ndcg": 0.18492995805194376,
+          "positive_searches": 136,
+          "contact_searches": 8,
+          "fit_seconds": 0.24313380010426044,
+          "peak_bytes": 1924972544,
+          "iterations": 4,
+          "delta_baseline": -0.025314911604498475
+        }
+      }
+    }
+  ]
+}
