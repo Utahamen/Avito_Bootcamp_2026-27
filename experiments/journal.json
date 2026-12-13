@@ -2092,5 +2092,383 @@
         "comment": "QuerySoftMax RAW/IDCG и PairLogit отклонены при проверенных гиперпараметрах. Seed Ensemble Classifier улучшил A+B (0.302066995337) и Control (0.303236590055), но Stepik submission-06 = 0.29733271 (10466 выдач), ниже submission-05 = 0.29780974. Лучший релиз не изменился. Локальные доверительные интервалы прироста включают ноль."
       }
     ]
+  },
+  {
+    "id": "EXP-LTR-03",
+    "hypothesis": "Разнородные модели и коррекция pCTR улучшают ансамбль ранжирования.",
+    "method": "Residual CatBoost RMSE, RankNet, Neural LambdaRank, Top-One ListNet; A/B 30/50/100%, замороженный Control 100%; RRF k=10.",
+    "config": "configs/ltr-03/protocol.yaml",
+    "decision": "inconclusive",
+    "comment": "RankNet и ListNet отложены после Screening. Residual и Neural LambdaRank улучшили ансамбли на Promotion и Confirm, но четыре замороженных кандидата уступили Both E5-base на Control. Лучший новый A+B: add-10-lambdarank 0.302116954502; лучший новый Control: add-20-lambdarank 0.301878365840 против 0.302319321517. Интервалы Control включают ноль. Сохраняем прогнозы для EXP-LTR-04; новая конкурсная отправка не выполнена, submission-05 остаётся лучшей.",
+    "results": [
+      {
+        "model": "both-base",
+        "folds": "A+B 30%",
+        "ndcg": 0.29987929857605555
+      },
+      {
+        "model": "lambdarank",
+        "folds": "A+B 30%",
+        "ndcg": 0.28501120635495103
+      },
+      {
+        "model": "add-10-lambdarank",
+        "folds": "A+B 30%",
+        "ndcg": 0.3005502706901979
+      },
+      {
+        "model": "add-20-lambdarank",
+        "folds": "A+B 30%",
+        "ndcg": 0.3003929112224766
+      },
+      {
+        "model": "add-30-lambdarank",
+        "folds": "A+B 30%",
+        "ndcg": 0.2990519352762737
+      },
+      {
+        "model": "replace-classifier-lambdarank",
+        "folds": "A+B 30%",
+        "ndcg": 0.2957611038124533
+      },
+      {
+        "model": "replace-yeti-lambdarank",
+        "folds": "A+B 30%",
+        "ndcg": 0.2956422708974817
+      },
+      {
+        "model": "listnet",
+        "folds": "A+B 30%",
+        "ndcg": 0.2696179680601619
+      },
+      {
+        "model": "add-10-listnet",
+        "folds": "A+B 30%",
+        "ndcg": 0.29990106395852373
+      },
+      {
+        "model": "add-20-listnet",
+        "folds": "A+B 30%",
+        "ndcg": 0.29970425261739325
+      },
+      {
+        "model": "add-30-listnet",
+        "folds": "A+B 30%",
+        "ndcg": 0.2990764313416035
+      },
+      {
+        "model": "replace-classifier-listnet",
+        "folds": "A+B 30%",
+        "ndcg": 0.2898842677430177
+      },
+      {
+        "model": "replace-yeti-listnet",
+        "folds": "A+B 30%",
+        "ndcg": 0.2918083405579434
+      },
+      {
+        "model": "ranknet",
+        "folds": "A+B 30%",
+        "ndcg": 0.28345113297908475
+      },
+      {
+        "model": "add-10-ranknet",
+        "folds": "A+B 30%",
+        "ndcg": 0.299857063268519
+      },
+      {
+        "model": "add-20-ranknet",
+        "folds": "A+B 30%",
+        "ndcg": 0.299959703884774
+      },
+      {
+        "model": "add-30-ranknet",
+        "folds": "A+B 30%",
+        "ndcg": 0.3000190782579337
+      },
+      {
+        "model": "replace-classifier-ranknet",
+        "folds": "A+B 30%",
+        "ndcg": 0.2965257935724861
+      },
+      {
+        "model": "replace-yeti-ranknet",
+        "folds": "A+B 30%",
+        "ndcg": 0.2964066389889245
+      },
+      {
+        "model": "residual",
+        "folds": "A+B 30%",
+        "ndcg": 0.29131802147273106
+      },
+      {
+        "model": "add-10-residual",
+        "folds": "A+B 30%",
+        "ndcg": 0.2994926972255038
+      },
+      {
+        "model": "add-20-residual",
+        "folds": "A+B 30%",
+        "ndcg": 0.29980872555056853
+      },
+      {
+        "model": "add-30-residual",
+        "folds": "A+B 30%",
+        "ndcg": 0.29955954518966077
+      },
+      {
+        "model": "replace-classifier-residual",
+        "folds": "A+B 30%",
+        "ndcg": 0.2980609351901724
+      },
+      {
+        "model": "replace-yeti-residual",
+        "folds": "A+B 30%",
+        "ndcg": 0.2980499863642995
+      },
+      {
+        "model": "both-base",
+        "folds": "A+B 50%",
+        "ndcg": 0.30058196583243535
+      },
+      {
+        "model": "lambdarank",
+        "folds": "A+B 50%",
+        "ndcg": 0.2869530761178407
+      },
+      {
+        "model": "add-10-lambdarank",
+        "folds": "A+B 50%",
+        "ndcg": 0.30134674706719045
+      },
+      {
+        "model": "add-20-lambdarank",
+        "folds": "A+B 50%",
+        "ndcg": 0.3020850825529951
+      },
+      {
+        "model": "add-30-lambdarank",
+        "folds": "A+B 50%",
+        "ndcg": 0.301421463532728
+      },
+      {
+        "model": "replace-classifier-lambdarank",
+        "folds": "A+B 50%",
+        "ndcg": 0.29650846302827116
+      },
+      {
+        "model": "replace-yeti-lambdarank",
+        "folds": "A+B 50%",
+        "ndcg": 0.29826851093471013
+      },
+      {
+        "model": "residual",
+        "folds": "A+B 50%",
+        "ndcg": 0.2967228613686327
+      },
+      {
+        "model": "add-10-residual",
+        "folds": "A+B 50%",
+        "ndcg": 0.3015957433244293
+      },
+      {
+        "model": "add-20-residual",
+        "folds": "A+B 50%",
+        "ndcg": 0.3015856639589429
+      },
+      {
+        "model": "add-30-residual",
+        "folds": "A+B 50%",
+        "ndcg": 0.30157690100676243
+      },
+      {
+        "model": "replace-classifier-residual",
+        "folds": "A+B 50%",
+        "ndcg": 0.30084594331593967
+      },
+      {
+        "model": "replace-yeti-residual",
+        "folds": "A+B 50%",
+        "ndcg": 0.300615636882171
+      },
+      {
+        "model": "both-base",
+        "folds": "A+B 100%",
+        "ndcg": 0.30139512161961685
+      },
+      {
+        "model": "lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.2915415128372411
+      },
+      {
+        "model": "add-10-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.30211695450228365
+      },
+      {
+        "model": "add-20-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.3017296545225363
+      },
+      {
+        "model": "add-30-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.30088413933198704
+      },
+      {
+        "model": "replace-classifier-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.29936334358220185
+      },
+      {
+        "model": "replace-yeti-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.2996399371294439
+      },
+      {
+        "model": "residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.29673405727160856
+      },
+      {
+        "model": "add-10-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.3018176852363033
+      },
+      {
+        "model": "add-20-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.30179188497539466
+      },
+      {
+        "model": "add-30-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.30185786750145155
+      },
+      {
+        "model": "replace-classifier-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.2999739033490483
+      },
+      {
+        "model": "replace-yeti-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.30058793529348027
+      },
+      {
+        "model": "gpu-best-best",
+        "folds": "A+B 100%",
+        "ndcg": 0.300546357691564
+      },
+      {
+        "model": "swap-gpu-classifier",
+        "folds": "A+B 100%",
+        "ndcg": 0.30134865014231316
+      },
+      {
+        "model": "swap-gpu-yeti",
+        "folds": "A+B 100%",
+        "ndcg": 0.30110501029960696
+      },
+      {
+        "model": "seed-classifier",
+        "folds": "A+B 100%",
+        "ndcg": 0.30144979557144075
+      },
+      {
+        "model": "seed-classifier-plus-yeti",
+        "folds": "A+B 100%",
+        "ndcg": 0.3020669953371189
+      },
+      {
+        "model": "seed-classifier-plus-gpu-yeti",
+        "folds": "A+B 100%",
+        "ndcg": 0.3012125767022849
+      },
+      {
+        "model": "both-base",
+        "folds": "Control 100%",
+        "ndcg": 0.3023193215170992
+      },
+      {
+        "model": "gpu-best-best",
+        "folds": "Control 100%",
+        "ndcg": 0.29981139293864606
+      },
+      {
+        "model": "swap-gpu-classifier",
+        "folds": "Control 100%",
+        "ndcg": 0.30126686502852157
+      },
+      {
+        "model": "swap-gpu-yeti",
+        "folds": "Control 100%",
+        "ndcg": 0.3010111816658448
+      },
+      {
+        "model": "seed-classifier",
+        "folds": "Control 100%",
+        "ndcg": 0.30186241827480104
+      },
+      {
+        "model": "seed-classifier-plus-yeti",
+        "folds": "Control 100%",
+        "ndcg": 0.30323659005469317
+      },
+      {
+        "model": "seed-classifier-plus-gpu-yeti",
+        "folds": "Control 100%",
+        "ndcg": 0.30172492904186127
+      },
+      {
+        "model": "add-10-lambdarank",
+        "folds": "Control 100%",
+        "ndcg": 0.3017767585160044
+      },
+      {
+        "model": "add-20-lambdarank",
+        "folds": "Control 100%",
+        "ndcg": 0.3018783658404807
+      },
+      {
+        "model": "add-10-residual",
+        "folds": "Control 100%",
+        "ndcg": 0.3016391390653451
+      },
+      {
+        "model": "add-30-residual",
+        "folds": "Control 100%",
+        "ndcg": 0.30112899999270787
+      }
+    ],
+    "mlflow_ids": [
+      "5b83c5994477469e850ef64bb36e4797",
+      "e480fafbe37244a082ed6a8c6170f854",
+      "0049a0627f9c46469263d4d581c47d4e",
+      "d7ee6dbe212e41428cef091dc041f750",
+      "311b260285e0497dbe4356ac64f8499d",
+      "c444e9236d644adca0917db8042870d5",
+      "a0ee1b72dc1042eea47a1bb5929b7dd6",
+      "f49ad5e37592407683b98c7f68877096",
+      "064ab84bf93b4f1ab63b017aff57e431",
+      "409fafbd61294decbd6e48d23d93b318",
+      "5dbde9d207c64b87a670e11d35713eaf",
+      "7cbe52fc278a4ea2880ceabfc55b3a0e",
+      "bced00e05ea64ce8a9585f67112834b7",
+      "e3187530f13343179b60d2f128f22902",
+      "f7d6805d87fb4dbeaff26d711f76a4da",
+      "307ef60574d6456b8b1e0d43b8cca325",
+      "92f84b5233f543058a7861458089cb66",
+      "c1d65e9e976e467f8b304e091c277f3a"
+    ],
+    "updated": "2026-12-13T19:12:34.930991+03:00",
+    "comments": [
+      {
+        "updated": "2026-12-13T19:12:34.930991+03:00",
+        "decision": "inconclusive",
+        "comment": "RankNet и ListNet отложены после Screening. Residual и Neural LambdaRank улучшили ансамбли на Promotion и Confirm, но четыре замороженных кандидата уступили Both E5-base на Control. Лучший новый A+B: add-10-lambdarank 0.302116954502; лучший новый Control: add-20-lambdarank 0.301878365840 против 0.302319321517. Интервалы Control включают ноль. Сохраняем прогнозы для EXP-LTR-04; новая конкурсная отправка не выполнена, submission-05 остаётся лучшей."
+      }
+    ]
   }
 ]

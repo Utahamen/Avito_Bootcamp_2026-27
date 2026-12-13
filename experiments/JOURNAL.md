@@ -497,3 +497,88 @@ Seed-ансамбли и альтернативные функции потер�
 | yeti-s42 | Control 100% | 0.300824 |
 
 Записей MLflow — 18. Подробности и конфигурации в JSON.
+
+## EXP-LTR-03
+
+Разнородные модели и коррекция pCTR улучшают ансамбль ранжирования.
+
+Residual CatBoost RMSE, RankNet, Neural LambdaRank, Top-One ListNet; A/B 30/50/100%, замороженный Control 100%; RRF k=10.
+
+**Решение** — inconclusive
+
+
+
+- 2026-12-13T19:12:34.930991+03:00 · inconclusive · RankNet и ListNet отложены после Screening. Residual и Neural LambdaRank улучшили ансамбли на Promotion и Confirm, но четыре замороженных кандидата уступили Both E5-base на Control. Лучший новый A+B: add-10-lambdarank 0.302116954502; лучший новый Control: add-20-lambdarank 0.301878365840 против 0.302319321517. Интервалы Control включают ноль. Сохраняем прогнозы для EXP-LTR-04; новая конкурсная отправка не выполнена, submission-05 остаётся лучшей.
+
+| Модель | Фолды | NDCG@10 |
+|---|---|---:|
+| both-base | A+B 30% | 0.299879 |
+| lambdarank | A+B 30% | 0.285011 |
+| add-10-lambdarank | A+B 30% | 0.300550 |
+| add-20-lambdarank | A+B 30% | 0.300393 |
+| add-30-lambdarank | A+B 30% | 0.299052 |
+| replace-classifier-lambdarank | A+B 30% | 0.295761 |
+| replace-yeti-lambdarank | A+B 30% | 0.295642 |
+| listnet | A+B 30% | 0.269618 |
+| add-10-listnet | A+B 30% | 0.299901 |
+| add-20-listnet | A+B 30% | 0.299704 |
+| add-30-listnet | A+B 30% | 0.299076 |
+| replace-classifier-listnet | A+B 30% | 0.289884 |
+| replace-yeti-listnet | A+B 30% | 0.291808 |
+| ranknet | A+B 30% | 0.283451 |
+| add-10-ranknet | A+B 30% | 0.299857 |
+| add-20-ranknet | A+B 30% | 0.299960 |
+| add-30-ranknet | A+B 30% | 0.300019 |
+| replace-classifier-ranknet | A+B 30% | 0.296526 |
+| replace-yeti-ranknet | A+B 30% | 0.296407 |
+| residual | A+B 30% | 0.291318 |
+| add-10-residual | A+B 30% | 0.299493 |
+| add-20-residual | A+B 30% | 0.299809 |
+| add-30-residual | A+B 30% | 0.299560 |
+| replace-classifier-residual | A+B 30% | 0.298061 |
+| replace-yeti-residual | A+B 30% | 0.298050 |
+| both-base | A+B 50% | 0.300582 |
+| lambdarank | A+B 50% | 0.286953 |
+| add-10-lambdarank | A+B 50% | 0.301347 |
+| add-20-lambdarank | A+B 50% | 0.302085 |
+| add-30-lambdarank | A+B 50% | 0.301421 |
+| replace-classifier-lambdarank | A+B 50% | 0.296508 |
+| replace-yeti-lambdarank | A+B 50% | 0.298269 |
+| residual | A+B 50% | 0.296723 |
+| add-10-residual | A+B 50% | 0.301596 |
+| add-20-residual | A+B 50% | 0.301586 |
+| add-30-residual | A+B 50% | 0.301577 |
+| replace-classifier-residual | A+B 50% | 0.300846 |
+| replace-yeti-residual | A+B 50% | 0.300616 |
+| both-base | A+B 100% | 0.301395 |
+| lambdarank | A+B 100% | 0.291542 |
+| add-10-lambdarank | A+B 100% | 0.302117 |
+| add-20-lambdarank | A+B 100% | 0.301730 |
+| add-30-lambdarank | A+B 100% | 0.300884 |
+| replace-classifier-lambdarank | A+B 100% | 0.299363 |
+| replace-yeti-lambdarank | A+B 100% | 0.299640 |
+| residual | A+B 100% | 0.296734 |
+| add-10-residual | A+B 100% | 0.301818 |
+| add-20-residual | A+B 100% | 0.301792 |
+| add-30-residual | A+B 100% | 0.301858 |
+| replace-classifier-residual | A+B 100% | 0.299974 |
+| replace-yeti-residual | A+B 100% | 0.300588 |
+| gpu-best-best | A+B 100% | 0.300546 |
+| swap-gpu-classifier | A+B 100% | 0.301349 |
+| swap-gpu-yeti | A+B 100% | 0.301105 |
+| seed-classifier | A+B 100% | 0.301450 |
+| seed-classifier-plus-yeti | A+B 100% | 0.302067 |
+| seed-classifier-plus-gpu-yeti | A+B 100% | 0.301213 |
+| both-base | Control 100% | 0.302319 |
+| gpu-best-best | Control 100% | 0.299811 |
+| swap-gpu-classifier | Control 100% | 0.301267 |
+| swap-gpu-yeti | Control 100% | 0.301011 |
+| seed-classifier | Control 100% | 0.301862 |
+| seed-classifier-plus-yeti | Control 100% | 0.303237 |
+| seed-classifier-plus-gpu-yeti | Control 100% | 0.301725 |
+| add-10-lambdarank | Control 100% | 0.301777 |
+| add-20-lambdarank | Control 100% | 0.301878 |
+| add-10-residual | Control 100% | 0.301639 |
+| add-30-residual | Control 100% | 0.301129 |
+
+Записей MLflow — 18. Подробности и конфигурации в JSON.

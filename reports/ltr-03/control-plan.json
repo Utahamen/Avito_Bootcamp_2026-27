@@ -1,0 +1,70 @@
+{
+  "formed_at": "2026-12-13T19:01:16+03:00",
+  "basis_sha256": "6ebee0a7f48aa144708addd3415d3cdb376f5786db2d76cd14eaa6262b232d39",
+  "specs": {
+    "add-10-lambdarank": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42",
+        "lambdarank"
+      ],
+      "weights": [
+        0.45,
+        0.45,
+        0.1
+      ],
+      "method": {
+        "name": "rrf",
+        "parameter": 10
+      }
+    },
+    "add-20-lambdarank": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42",
+        "lambdarank"
+      ],
+      "weights": [
+        0.4,
+        0.4,
+        0.2
+      ],
+      "method": {
+        "name": "rrf",
+        "parameter": 10
+      }
+    },
+    "add-10-residual": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42",
+        "residual"
+      ],
+      "weights": [
+        0.45,
+        0.45,
+        0.1
+      ],
+      "method": {
+        "name": "rrf",
+        "parameter": 10
+      }
+    },
+    "add-30-residual": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42",
+        "residual"
+      ],
+      "weights": [
+        0.35,
+        0.35,
+        0.3
+      ],
+      "method": {
+        "name": "rrf",
+        "parameter": 10
+      }
+    }
+  }
+}

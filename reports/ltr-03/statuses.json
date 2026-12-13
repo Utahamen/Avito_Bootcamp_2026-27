@@ -1,3 +1,130 @@
 {
-  "runs": []
+  "runs": [
+    {
+      "phase": "confirm",
+      "model": "lambdarank",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "5b83c5994477469e850ef64bb36e4797"
+    },
+    {
+      "phase": "confirm",
+      "model": "lambdarank",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "e480fafbe37244a082ed6a8c6170f854"
+    },
+    {
+      "phase": "confirm",
+      "model": "residual",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "0049a0627f9c46469263d4d581c47d4e"
+    },
+    {
+      "phase": "confirm",
+      "model": "residual",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "d7ee6dbe212e41428cef091dc041f750"
+    },
+    {
+      "phase": "control",
+      "model": "lambdarank",
+      "fold": "control",
+      "status": "FINISHED",
+      "run_id": "311b260285e0497dbe4356ac64f8499d"
+    },
+    {
+      "phase": "control",
+      "model": "residual",
+      "fold": "control",
+      "status": "FINISHED",
+      "run_id": "c444e9236d644adca0917db8042870d5"
+    },
+    {
+      "phase": "promotion",
+      "model": "lambdarank",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "a0ee1b72dc1042eea47a1bb5929b7dd6"
+    },
+    {
+      "phase": "promotion",
+      "model": "lambdarank",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "f49ad5e37592407683b98c7f68877096"
+    },
+    {
+      "phase": "promotion",
+      "model": "residual",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "064ab84bf93b4f1ab63b017aff57e431"
+    },
+    {
+      "phase": "promotion",
+      "model": "residual",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "409fafbd61294decbd6e48d23d93b318"
+    },
+    {
+      "phase": "screening",
+      "model": "lambdarank",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "5dbde9d207c64b87a670e11d35713eaf"
+    },
+    {
+      "phase": "screening",
+      "model": "lambdarank",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "7cbe52fc278a4ea2880ceabfc55b3a0e"
+    },
+    {
+      "phase": "screening",
+      "model": "listnet",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "bced00e05ea64ce8a9585f67112834b7"
+    },
+    {
+      "phase": "screening",
+      "model": "listnet",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "e3187530f13343179b60d2f128f22902"
+    },
+    {
+      "phase": "screening",
+      "model": "ranknet",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "f7d6805d87fb4dbeaff26d711f76a4da"
+    },
+    {
+      "phase": "screening",
+      "model": "ranknet",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "307ef60574d6456b8b1e0d43b8cca325"
+    },
+    {
+      "phase": "screening",
+      "model": "residual",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "92f84b5233f543058a7861458089cb66"
+    },
+    {
+      "phase": "screening",
+      "model": "residual",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "c1d65e9e976e467f8b304e091c277f3a"
+    }
+  ]
 }
