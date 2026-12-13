@@ -4,5 +4,5 @@ number,git_tag,git_commit,config,local_ndcg_at_10,organizer_metric,submission_sh
 3,submission-03,59416b5b3d140ed59f82172097b802e0febd6173,configs/release/release-01.yaml#extended-a,0.29929278546035804,0.29622760,6d0cf78d13fce710361c301610ab8a0519c66fc4009dddd268ada6d99c265384,Extended RRF k=10
 4,submission-04,cc6d44793c722b808a02a864fe645f2a1ff72728,configs/release/ens-03-gpu-best-best.yaml#gpu-best-best,0.299811393,0.29746015,448e91495c4fd16c13e85ba109e9a49b08bb16a96d40eeb1ad92917ccb8ed32e,GPU Best-Best RRF k=10 (10466 evaluated searches)
 5,submission-05,490ec8b7180ef732caa6720ce799f33ae2800c4f,configs/release/features-01-both-base.yaml#features-01,0.30231932151709917,0.29780974,a2a3a602fbf317d3a99dc035105037da342553a70ebfeefdf5c3a32fefd82dac,Both E5-base RRF k=10 (10466 evaluated searches)
-6,,,,,,,
+6,submission-06,47c6c9a1d03fb1584d12a15e0ff585ece3af62de,configs/release/ltr-02-classifier-seeds.yaml#replace-classifier-seeds,0.30323659005469317,0.29733271,7e574cc087b39d101d98a1fad8c3c0469d5675c079a8e986390fbf63c58cda9e,Classifier seeds 42/123/2026 + YetiRank E5-base; RRF k=10; 10466 evaluated searches; not new best
 7,,,,,,,

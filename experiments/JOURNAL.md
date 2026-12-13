@@ -447,3 +447,53 @@ CatBoost GPU ускоряет fit на тех же временных фолда
 | both_base | Control | 0.302319 |
 
 Записей MLflow — 21. Подробности и конфигурации в JSON.
+
+## EXP-LTR-02
+
+Seed-ансамбли и альтернативные функции потерь могут повысить качество ранжирования.
+
+Целые выдачи, seed выборки 42, GPU. Seed 42/123/2026 на 100% A/B; QuerySoftMax RAW/IDCG и PairLogit на 30% A/B. Три seed-ансамбля зафиксированы до Control (день 4 ранее использовался).
+
+**Решение** — inconclusive
+
+
+
+- 2026-12-13T18:02:13.928944+03:00 · inconclusive · QuerySoftMax RAW/IDCG и PairLogit отклонены при проверенных гиперпараметрах. Seed Ensemble Classifier улучшил A+B (0.302066995337) и Control (0.303236590055), но Stepik submission-06 = 0.29733271 (10466 выдач), ниже submission-05 = 0.29780974. Лучший релиз не изменился. Локальные доверительные интервалы прироста включают ноль.
+
+| Модель | Фолды | NDCG@10 |
+|---|---|---:|
+| add-25-pairlogit | Screening 30% A+B | 0.297166 |
+| add-25-qsm-idcg | Screening 30% A+B | 0.299335 |
+| add-25-qsm-raw | Screening 30% A+B | 0.299231 |
+| add-50-pairlogit | Screening 30% A+B | 0.287663 |
+| add-50-qsm-idcg | Screening 30% A+B | 0.297335 |
+| add-50-qsm-raw | Screening 30% A+B | 0.296270 |
+| both-base | Screening 30% A+B | 0.299879 |
+| classifier-s42 | Screening 30% A+B | 0.299607 |
+| pairlogit | Screening 30% A+B | 0.258560 |
+| qsm-idcg | Screening 30% A+B | 0.288402 |
+| qsm-raw | Screening 30% A+B | 0.286201 |
+| replace-yeti-pairlogit | Screening 30% A+B | 0.288551 |
+| replace-yeti-qsm-idcg | Screening 30% A+B | 0.297379 |
+| replace-yeti-qsm-raw | Screening 30% A+B | 0.296215 |
+| yeti-s42 | Screening 30% A+B | 0.297738 |
+| both-base | Confirm 100% A+B | 0.301395 |
+| both-seeds | Confirm 100% A+B | 0.301921 |
+| classifier-s123 | Confirm 100% A+B | 0.300819 |
+| classifier-s2026 | Confirm 100% A+B | 0.300640 |
+| classifier-s42 | Confirm 100% A+B | 0.301051 |
+| classifier-seeds | Confirm 100% A+B | 0.301450 |
+| replace-classifier-seeds | Confirm 100% A+B | 0.302067 |
+| replace-yeti-seeds | Confirm 100% A+B | 0.301609 |
+| yeti-s123 | Confirm 100% A+B | 0.301057 |
+| yeti-s2026 | Confirm 100% A+B | 0.301029 |
+| yeti-s42 | Confirm 100% A+B | 0.300194 |
+| yeti-seeds | Confirm 100% A+B | 0.300890 |
+| both-base | Control 100% | 0.302319 |
+| both-seeds | Control 100% | 0.302970 |
+| classifier-s42 | Control 100% | 0.301325 |
+| replace-classifier-seeds | Control 100% | 0.303237 |
+| replace-yeti-seeds | Control 100% | 0.302547 |
+| yeti-s42 | Control 100% | 0.300824 |
+
+Записей MLflow — 18. Подробности и конфигурации в JSON.

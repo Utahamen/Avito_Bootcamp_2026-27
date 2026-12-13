@@ -1889,5 +1889,208 @@
       }
     ],
     "updated": "2026-12-13T15:56:46.879704+03:00"
+  },
+  {
+    "id": "EXP-LTR-02",
+    "hypothesis": "Seed-ансамбли и альтернативные функции потерь могут повысить качество ранжирования.",
+    "method": "Целые выдачи, seed выборки 42, GPU. Seed 42/123/2026 на 100% A/B; QuerySoftMax RAW/IDCG и PairLogit на 30% A/B. Три seed-ансамбля зафиксированы до Control (день 4 ранее использовался).",
+    "config": "configs/ltr-02/protocol.yaml",
+    "decision": "inconclusive",
+    "comment": "QuerySoftMax RAW/IDCG и PairLogit отклонены при проверенных гиперпараметрах. Seed Ensemble Classifier улучшил A+B (0.302066995337) и Control (0.303236590055), но Stepik submission-06 = 0.29733271 (10466 выдач), ниже submission-05 = 0.29780974. Лучший релиз не изменился. Локальные доверительные интервалы прироста включают ноль.",
+    "results": [
+      {
+        "model": "add-25-pairlogit",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2971660990428028
+      },
+      {
+        "model": "add-25-qsm-idcg",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2993347584067465
+      },
+      {
+        "model": "add-25-qsm-raw",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2992309295363197
+      },
+      {
+        "model": "add-50-pairlogit",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.28766335788995684
+      },
+      {
+        "model": "add-50-qsm-idcg",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2973349980193657
+      },
+      {
+        "model": "add-50-qsm-raw",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2962699694986139
+      },
+      {
+        "model": "both-base",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.29987929857605555
+      },
+      {
+        "model": "classifier-s42",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2996066336930505
+      },
+      {
+        "model": "pairlogit",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.25856049298406175
+      },
+      {
+        "model": "qsm-idcg",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2884018114014218
+      },
+      {
+        "model": "qsm-raw",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.28620101036157014
+      },
+      {
+        "model": "replace-yeti-pairlogit",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.28855059664748306
+      },
+      {
+        "model": "replace-yeti-qsm-idcg",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2973791172801334
+      },
+      {
+        "model": "replace-yeti-qsm-raw",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2962145470308122
+      },
+      {
+        "model": "yeti-s42",
+        "folds": "Screening 30% A+B",
+        "ndcg": 0.2977379320765558
+      },
+      {
+        "model": "both-base",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.30139512161961685
+      },
+      {
+        "model": "both-seeds",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.3019214071199734
+      },
+      {
+        "model": "classifier-s123",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.3008185759569544
+      },
+      {
+        "model": "classifier-s2026",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.30063985543467864
+      },
+      {
+        "model": "classifier-s42",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.30105143403249035
+      },
+      {
+        "model": "classifier-seeds",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.30144979557144075
+      },
+      {
+        "model": "replace-classifier-seeds",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.3020669953371189
+      },
+      {
+        "model": "replace-yeti-seeds",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.3016090925657747
+      },
+      {
+        "model": "yeti-s123",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.3010566760980926
+      },
+      {
+        "model": "yeti-s2026",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.30102926919433415
+      },
+      {
+        "model": "yeti-s42",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.30019412519420685
+      },
+      {
+        "model": "yeti-seeds",
+        "folds": "Confirm 100% A+B",
+        "ndcg": 0.300890052004928
+      },
+      {
+        "model": "both-base",
+        "folds": "Control 100%",
+        "ndcg": 0.3023193215170992
+      },
+      {
+        "model": "both-seeds",
+        "folds": "Control 100%",
+        "ndcg": 0.3029698410083282
+      },
+      {
+        "model": "classifier-s42",
+        "folds": "Control 100%",
+        "ndcg": 0.30132468767215476
+      },
+      {
+        "model": "replace-classifier-seeds",
+        "folds": "Control 100%",
+        "ndcg": 0.30323659005469317
+      },
+      {
+        "model": "replace-yeti-seeds",
+        "folds": "Control 100%",
+        "ndcg": 0.3025465470176362
+      },
+      {
+        "model": "yeti-s42",
+        "folds": "Control 100%",
+        "ndcg": 0.30082440110931524
+      }
+    ],
+    "mlflow_ids": [
+      "05d52a0588ed40a5b37afb49803d569d",
+      "89b9c2d304824988b01ce8533fefcd80",
+      "f191820845994b9588b67f20165deb97",
+      "8985a22dd4474f8bb8062116ad0c7db4",
+      "7962bf9cf24f494985ed7923f7bd8789",
+      "789077621ef9470d830e8ae88c3a8c05",
+      "106609aa88af4596849f220c0ed4e0e2",
+      "9eb90c59ebc64ee3b18748d30c0a3c34",
+      "5480562c42f1475198ada08a4ddc457a",
+      "445cc6c8d7d144b197bd67df47e6d714",
+      "c4c83471248c4d78a0603a9dfcd2a0cc",
+      "97f554b191c94050ac83ecb37bad39df",
+      "1949a9f337c54206a8ddc0de8ea4a1c9",
+      "c3ffa17cc0f7493dbda2fa4faeb3a693",
+      "f206f5b24df84a78900af3599c78a723",
+      "1b60d66019484282b9404c70415aaaf6",
+      "829465636cc04d3f81aef2010c5e5fdb",
+      "f59ce779c3384fb6920161551d8d9cc0"
+    ],
+    "updated": "2026-12-13T18:02:13.928944+03:00",
+    "comments": [
+      {
+        "updated": "2026-12-13T18:02:13.928944+03:00",
+        "decision": "inconclusive",
+        "comment": "QuerySoftMax RAW/IDCG и PairLogit отклонены при проверенных гиперпараметрах. Seed Ensemble Classifier улучшил A+B (0.302066995337) и Control (0.303236590055), но Stepik submission-06 = 0.29733271 (10466 выдач), ниже submission-05 = 0.29780974. Лучший релиз не изменился. Локальные доверительные интервалы прироста включают ноль."
+      }
+    ]
   }
 ]
