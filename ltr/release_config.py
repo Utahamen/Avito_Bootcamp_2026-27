@@ -67,6 +67,7 @@ def load_release(path):
                 "columns",
                 "objective",
                 "ranking_loss",
+                "ltr03",
                 "nlp",
                 "seed",
                 "score",
@@ -107,6 +108,12 @@ def load_release(path):
                 )
             number(score.get("contact_gain"), 0, 100, "contact_gain")
         c["score"] = score
+        if "ltr03" in c:
+            from .ltr03.protocol import validate_adapter
+
+            validate_adapter(c, params.get(name))
+            if c["ltr03"] != "residual":
+                continue
         cap = "max_iter" if model == "logistic" else "iterations"
         from .catboost_device import DEVICE_FIELDS, device_options
 

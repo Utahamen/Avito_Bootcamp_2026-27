@@ -20,6 +20,10 @@ def execute(directory):
     wall_start = time.perf_counter()
     spec = json.loads((directory / "job.json").read_text(encoding="utf-8"))
     cfg, peak = configure_values(spec["runtime"])
+    if "ltr03" in spec["config"]:
+        from .ltr03.worker import execute as execute_ltr03
+
+        return execute_ltr03(directory, spec, cfg, peak, wall_start)
 
     import joblib
     import mlflow

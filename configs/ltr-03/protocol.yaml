@@ -1,0 +1,23 @@
+release: configs/release/features-01-both-base.yaml
+final_baseline: D:/ltr-features-01-both-base/final
+baseline_submission_sha256: a2a3a602fbf317d3a99dc035105037da342553a70ebfeefdf5c3a32fefd82dac
+seed: 42
+threads: 4
+memory_limit_gb: 24
+residual:
+  iterations: 400
+  depth: 7
+  learning_rate: 0.05
+  l2_leaf_reg: 3.0
+  random_strength: 1.0
+  task_type: GPU
+  devices: "0"
+  gpu_ram_part: 0.70
+neural:
+  epochs: 5
+  learning_rate: 0.001
+  batch_rows: 4096
+  batch_searches: 96
+  max_pairs: 1024
+new_weights: [0.10, 0.20, 0.30]
+bootstrap_draws: 2000

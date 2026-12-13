@@ -1,0 +1,222 @@
+{
+  "runs": [
+    {
+      "candidate": "residual",
+      "run_id": "aebbf854bc2342619b734b8c0f914940",
+      "train_rows": 9216,
+      "validation_rows": 3072,
+      "hyperparameters": {
+        "iterations": 12,
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 1.0,
+        "task_type": "GPU",
+        "devices": "0",
+        "gpu_ram_part": 0.7
+      },
+      "inference_seconds": 0.012482900172472,
+      "effective": {
+        "fit_seconds": 0.7332103000953794,
+        "preprocess_seconds": 0.017012800090014935,
+        "task_type": "GPU",
+        "depth": 7,
+        "learning_rate": 0.05000000074505806,
+        "l2_leaf_reg": 3,
+        "random_strength": 1,
+        "iterations": 12,
+        "loss_function": "RMSE",
+        "devices": "0",
+        "gpu_ram_part": 0.7
+      },
+      "gpu": {
+        "samples": 3,
+        "poll_errors": 0,
+        "interval_s": 0.25,
+        "initial_vram_mib": 1267,
+        "peak_vram_mib": 9231,
+        "peak_utilization_percent": 98,
+        "mean_utilization_percent": 65.33333333333333,
+        "series_seconds_vram_mib_utilization": [
+          [
+            0.073,
+            1267,
+            0
+          ],
+          [
+            0.385,
+            9229,
+            98
+          ],
+          [
+            0.7,
+            9231,
+            98
+          ]
+        ]
+      },
+      "peak_bytes": 9903886336,
+      "ndcg": 0.2261180026668385,
+      "contact_ndcg": 0.2261180026668385,
+      "no_contact_ndcg": null
+    },
+    {
+      "candidate": "ranknet",
+      "run_id": "66d8770f18ea42ed84dd1914337c96c2",
+      "train_rows": 9216,
+      "validation_rows": 3072,
+      "hyperparameters": {
+        "epochs": 2,
+        "learning_rate": 0.001,
+        "batch_rows": 4096,
+        "batch_searches": 96,
+        "max_pairs": 1024
+      },
+      "inference_seconds": 0.012609799858182669,
+      "effective": {
+        "fit_seconds": 0.32665699999779463,
+        "preprocess_seconds": 0.009142199996858835,
+        "training_loss": [
+          0.6931427717208862,
+          0.6769622564315796
+        ],
+        "torch_peak_allocated_bytes": 42961408,
+        "torch_version": "2.9.1+cu126",
+        "cuda_version": "12.6",
+        "task_type": "GPU"
+      },
+      "gpu": {
+        "samples": 5,
+        "poll_errors": 0,
+        "interval_s": 0.25,
+        "initial_vram_mib": 1355,
+        "peak_vram_mib": 1451,
+        "peak_utilization_percent": 4,
+        "mean_utilization_percent": 1.6,
+        "series_seconds_vram_mib_utilization": [
+          [
+            0.055,
+            1355,
+            4
+          ],
+          [
+            0.372,
+            1355,
+            4
+          ],
+          [
+            0.687,
+            1355,
+            0
+          ],
+          [
+            1.005,
+            1355,
+            0
+          ],
+          [
+            1.32,
+            1451,
+            0
+          ]
+        ]
+      },
+      "peak_bytes": 9903886336,
+      "ndcg": 0.23805905176642092,
+      "contact_ndcg": 0.23805905176642092,
+      "no_contact_ndcg": null
+    },
+    {
+      "candidate": "lambdarank",
+      "run_id": "eb92dcc26bb04a0582954363444a0e59",
+      "train_rows": 9216,
+      "validation_rows": 3072,
+      "hyperparameters": {
+        "epochs": 2,
+        "learning_rate": 0.001,
+        "batch_rows": 4096,
+        "batch_searches": 96,
+        "max_pairs": 1024
+      },
+      "inference_seconds": 0.014080400113016367,
+      "effective": {
+        "fit_seconds": 0.1638433998450637,
+        "preprocess_seconds": 0.00806259992532432,
+        "training_loss": [
+          0.07621166110038757,
+          0.08881017565727234
+        ],
+        "torch_peak_allocated_bytes": 42961408,
+        "torch_version": "2.9.1+cu126",
+        "cuda_version": "12.6",
+        "task_type": "GPU"
+      },
+      "gpu": {
+        "samples": 1,
+        "poll_errors": 0,
+        "interval_s": 0.25,
+        "initial_vram_mib": 1453,
+        "peak_vram_mib": 1453,
+        "peak_utilization_percent": 6,
+        "mean_utilization_percent": 6.0,
+        "series_seconds_vram_mib_utilization": [
+          [
+            0.068,
+            1453,
+            6
+          ]
+        ]
+      },
+      "peak_bytes": 9903886336,
+      "ndcg": 0.2391780715684933,
+      "contact_ndcg": 0.2391780715684933,
+      "no_contact_ndcg": null
+    },
+    {
+      "candidate": "listnet",
+      "run_id": "4be8c2bd2b9349f689c3a48486cdfbb9",
+      "train_rows": 9216,
+      "validation_rows": 3072,
+      "hyperparameters": {
+        "epochs": 2,
+        "learning_rate": 0.001,
+        "batch_rows": 4096,
+        "batch_searches": 96,
+        "max_pairs": 1024
+      },
+      "inference_seconds": 0.013984400080516934,
+      "effective": {
+        "fit_seconds": 0.10994830005802214,
+        "preprocess_seconds": 0.007051400141790509,
+        "training_loss": [
+          3.178241729736328,
+          3.157799482345581
+        ],
+        "torch_peak_allocated_bytes": 42961408,
+        "torch_version": "2.9.1+cu126",
+        "cuda_version": "12.6",
+        "task_type": "GPU"
+      },
+      "gpu": {
+        "samples": 1,
+        "poll_errors": 0,
+        "interval_s": 0.25,
+        "initial_vram_mib": 1453,
+        "peak_vram_mib": 1453,
+        "peak_utilization_percent": 6,
+        "mean_utilization_percent": 6.0,
+        "series_seconds_vram_mib_utilization": [
+          [
+            0.062,
+            1453,
+            6
+          ]
+        ]
+      },
+      "peak_bytes": 9903886336,
+      "ndcg": 0.2455877420925172,
+      "contact_ndcg": 0.2455877420925172,
+      "no_contact_ndcg": null
+    }
+  ]
+}

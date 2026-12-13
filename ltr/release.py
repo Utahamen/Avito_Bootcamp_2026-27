@@ -105,7 +105,12 @@ def make_plan(cfg, path, root, mode, write):
     if cfg.get("fingerprint_scope") == "recursive":
         from .ltr02.protocol import source_hash
 
-        code = source_hash([path])
+        configs = [path]
+        if any(c.get("ltr03", "residual") != "residual" for c in cfg["components"].values()):
+            from .ltr03.protocol import TORCH_LOCK
+
+            configs += [TORCH_LOCK, TORCH_LOCK.with_name("pyproject.toml")]
+        code = source_hash(configs)
     libs = {
         lib: version(lib)
         for lib in (

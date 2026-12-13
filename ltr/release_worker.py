@@ -195,46 +195,69 @@ def train_model(job, directory, peak):
     selected_rows_sha256 = keys_digest(frame, frame.columns)
     state, state_sha = state_for(job, pipeline, frame)
     processed = build_matrix(job, pipeline, state, state_sha, frame, ident["train_sha256"])
-    data = ModelData(component["model"], processed, columns=pipeline.columns)
     pipeline.encoder = None
-    del processed, state
     target = frame.select("search_id", "item_id", "target")
-    del frame
-    params = component["parameters"].copy()
-    iterations = params.pop("max_iter" if component["model"] == "logistic" else "iterations")
-    if component.get("objective") is None:
-        model = fit(
-            data,
-            iterations,
+    del state, frame
+    if "ltr03" in component:
+        from .ltr03.models import fit_model
+
+        model, effective = fit_model(
+            component["ltr03"],
+            processed,
+            pipeline.columns,
+            component["parameters"],
             job["threads"],
             component["seed"],
-            hyperparameters=params,
-            ranking_loss=component.get("ranking_loss"),
         )
-        if component["model"].startswith("cat_") and model.random_seed_ != component["seed"]:
-            raise ValueError("CatBoost fitted model seed differs from the release configuration")
-        count, _, converged = iteration_counts(component["model"], model)
-        counts, convergence = {"model": count}, {"model": converged}
+        counts = {
+            "model": component["parameters"].get(
+                "epochs", component["parameters"].get("iterations")
+            )
+        }
+        convergence = {"model": None}
+        del processed
     else:
-        model, counts, convergence = fit_pointwise(
-            data,
-            target,
-            iterations,
-            job["threads"],
-            component["seed"],
-            component["objective"],
-            params,
-        )
-    del data
-    estimators = model.components if isinstance(model, PointwiseModel) else {"model": model}
-    effective = {}
-    for label, estimator in estimators.items():
-        if component["model"] == "logistic":
-            effective[label] = estimator.named_steps["logisticregression"].get_params(deep=False)
-        elif component["model"].startswith("cat_"):
-            effective[label] = estimator.get_all_params()
+        data = ModelData(component["model"], processed, columns=pipeline.columns)
+        del processed
+        params = component["parameters"].copy()
+        iterations = params.pop("max_iter" if component["model"] == "logistic" else "iterations")
+        if component.get("objective") is None:
+            model = fit(
+                data,
+                iterations,
+                job["threads"],
+                component["seed"],
+                hyperparameters=params,
+                ranking_loss=component.get("ranking_loss"),
+            )
+            if component["model"].startswith("cat_") and model.random_seed_ != component["seed"]:
+                raise ValueError(
+                    "CatBoost fitted model seed differs from the release configuration"
+                )
+            count, _, converged = iteration_counts(component["model"], model)
+            counts, convergence = {"model": count}, {"model": converged}
         else:
-            effective[label] = estimator.get_params(deep=False)
+            model, counts, convergence = fit_pointwise(
+                data,
+                target,
+                iterations,
+                job["threads"],
+                component["seed"],
+                component["objective"],
+                params,
+            )
+        del data
+        estimators = model.components if isinstance(model, PointwiseModel) else {"model": model}
+        effective = {}
+        for label, estimator in estimators.items():
+            if component["model"] == "logistic":
+                effective[label] = estimator.named_steps["logisticregression"].get_params(
+                    deep=False
+                )
+            elif component["model"].startswith("cat_"):
+                effective[label] = estimator.get_all_params()
+            else:
+                effective[label] = estimator.get_params(deep=False)
     sha = write_binary(directory, "model.joblib", lambda file: joblib.dump(model, file, compress=3))
     write_json(
         directory / "fit.json",
@@ -295,13 +318,19 @@ def predict_model(job, directory, peak):
                 features = build_matrix(
                     job, pipeline, state, state_sha, part, prediction_identity["data_sha256"]
                 )
-                data = ModelData(comp["model"], features, columns=pipeline.columns)
-                del features
-                if comp.get("objective") is None:
-                    scores, probs = predict(model, data, "train"), {}
+                if "ltr03" in comp:
+                    from .ltr03.models import score
+
+                    scores, probs = score(comp["ltr03"], model, features, pipeline.columns), {}
+                    del features
                 else:
-                    scores, probs = model.predict(data.x["train"])
-                del data
+                    data = ModelData(comp["model"], features, columns=pipeline.columns)
+                    del features
+                    if comp.get("objective") is None:
+                        scores, probs = predict(model, data, "train"), {}
+                    else:
+                        scores, probs = model.predict(data.x["train"])
+                    del data
                 output = part.select(*KEY, *target_cols).with_columns(
                     pl.Series("score", scores), *(pl.Series(k, v) for k, v in probs.items())
                 )
