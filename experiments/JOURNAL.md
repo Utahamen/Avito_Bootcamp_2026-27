@@ -415,3 +415,35 @@ CatBoost GPU ускоряет fit на тех же временных фолда
 | gpu-classifier-cpu-yeti | control | 0.299774 |
 
 Записей MLflow — 6. Подробности и конфигурации в JSON.
+
+## EXP-F4-F6-NLP
+
+Частоты истории, семантика запроса и заголовка и дополнительные лексические признаки могут улучшить временное ранжирование.
+
+Целые выдачи, seed 42, train 30%, A/B, фиксированные GPU-параметры. Для F4 сравнение только на B.
+
+**Решение** — accepted
+
+
+
+- 2026-12-13T13:24:53+03:00 · inconclusive · F4 ухудшил точечные оценки на B. NLP_EXTRA по отдельности снизил A+B обеих моделей. Оба E5 дали разведочный прирост на 30%, широкий парный интервал пока ограничивает выводы. В момент смены режима остановлен cross-encoder. Полноценные следующие серии запускает пользователь. Официальная submission-04 — GPU Best-Best, 0.29746015, 10466 выдач.
+
+- 2026-12-13T15:56:46.879704+03:00 · accepted · F4 rejected. NLP_EXTRA alone rejected. Both E5-base: Confirm A+B=0.301395122; Control=0.302319322; Stepik submission-05=0.29780974, 10466 evaluated searches. New best.
+
+| Модель | Фолды | NDCG@10 |
+|---|---|---:|
+| base_cat_yeti | A+B | 0.297738 |
+| lexical_cat_multi | A+B | 0.297928 |
+| lexical_cat_yeti | A+B | 0.295495 |
+| small_cat_multi | A+B | 0.300190 |
+| best-best | A+B | 0.298909 |
+| add0.5_base_cat_multi | A+B | 0.300355 |
+| both_small | A+B | 0.300067 |
+| freq_cat_multi | B | 0.292454 |
+| freq_cat_yeti | B | 0.292519 |
+| history_cat_multi | B | 0.293715 |
+| history_cat_yeti | B | 0.292492 |
+| both_base | Confirm A+B | 0.301395 |
+| both_base | Control | 0.302319 |
+
+Записей MLflow — 21. Подробности и конфигурации в JSON.

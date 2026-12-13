@@ -1778,5 +1778,116 @@
         "updated": "2026-12-13T05:24:44+03:00"
       }
     ]
+  },
+  {
+    "id": "EXP-F4-F6-NLP",
+    "hypothesis": "Частоты истории, семантика запроса и заголовка и дополнительные лексические признаки могут улучшить временное ранжирование.",
+    "method": "Целые выдачи, seed 42, train 30%, A/B, фиксированные GPU-параметры. Для F4 сравнение только на B.",
+    "config": "configs/features-01/protocol.yaml",
+    "decision": "accepted",
+    "comment": "F4 rejected. NLP_EXTRA alone rejected. Both E5-base: Confirm A+B=0.301395122; Control=0.302319322; Stepik submission-05=0.29780974, 10466 evaluated searches. New best.",
+    "results": [
+      {
+        "model": "base_cat_yeti",
+        "folds": "A+B",
+        "ndcg": 0.2977379320765558
+      },
+      {
+        "model": "lexical_cat_multi",
+        "folds": "A+B",
+        "ndcg": 0.2979278597336654
+      },
+      {
+        "model": "lexical_cat_yeti",
+        "folds": "A+B",
+        "ndcg": 0.2954951375318751
+      },
+      {
+        "model": "small_cat_multi",
+        "folds": "A+B",
+        "ndcg": 0.30019048966217454
+      },
+      {
+        "model": "best-best",
+        "folds": "A+B",
+        "ndcg": 0.298908677229813
+      },
+      {
+        "model": "add0.5_base_cat_multi",
+        "folds": "A+B",
+        "ndcg": 0.3003548889289406
+      },
+      {
+        "model": "both_small",
+        "folds": "A+B",
+        "ndcg": 0.3000672508318534
+      },
+      {
+        "model": "freq_cat_multi",
+        "folds": "B",
+        "ndcg": 0.2924538468063053
+      },
+      {
+        "model": "freq_cat_yeti",
+        "folds": "B",
+        "ndcg": 0.2925193972382057
+      },
+      {
+        "model": "history_cat_multi",
+        "folds": "B",
+        "ndcg": 0.29371493197192083
+      },
+      {
+        "model": "history_cat_yeti",
+        "folds": "B",
+        "ndcg": 0.29249180863394575
+      },
+      {
+        "model": "both_base",
+        "folds": "Confirm A+B",
+        "ndcg": 0.30139512161961685
+      },
+      {
+        "model": "both_base",
+        "folds": "Control",
+        "ndcg": 0.30231932151709917
+      }
+    ],
+    "mlflow_ids": [
+      "737c8de0fd6841af9c446e823aa7d875",
+      "4fe33002927b47188afcb63995b20093",
+      "fadbcb74d0044f7b81bf6e5aad77eaca",
+      "15a66b5273d1479289f516f57bd21821",
+      "8ce9555c71334bb6b44d76752e32e8fb",
+      "3c890748a03b4d9cbdd5782899ef005c",
+      "363d9f61b06440af925c31089e549dce",
+      "b42b9fc51c774fc8af72929ddd7910b1",
+      "cc8b82b987dd4665aaa3ff88b17264e0",
+      "75d152bc695746eea17c252398dad35b",
+      "d516be0bab564fadb4d935687b189456",
+      "5a6d15a1313f4daf8dd4907969bece48",
+      "d9cac5fd501d4ddb8ca6a87d20e0ec7b",
+      "70e44acea53249abbbac695056a4130f",
+      "3921ee23817e4154b7fc1fcee781b712",
+      "fb32a34abe174d1883b6e2341e44b16b",
+      "a17528ac90444a77ad5026a765238cb0",
+      "781c38589c52470794c9e3cc2a45a9d1",
+      "d7322262950349bc879dbb1805f148cf",
+      "1acac5aa80064e8d9851054e61a018a2",
+      "259780dfac3a481391d5b89de98f6c04"
+    ],
+    "comments": [
+      {
+        "updated": "2026-12-13T13:24:53+03:00",
+        "decision": "inconclusive",
+        "comment": "F4 ухудшил точечные оценки на B. NLP_EXTRA по отдельности снизил A+B обеих моделей. Оба E5 дали разведочный прирост на 30%, широкий парный интервал пока ограничивает выводы. В момент смены режима остановлен cross-encoder. Полноценные следующие серии запускает пользователь. Официальная submission-04 — GPU Best-Best, 0.29746015, 10466 выдач."
+      },
+      {
+        "updated": "2026-12-13T15:56:46.879704+03:00",
+        "decision": "accepted",
+        "comment": "F4 rejected. NLP_EXTRA alone rejected. Both E5-base: Confirm A+B=0.301395122; Control=0.302319322; Stepik submission-05=0.29780974, 10466 evaluated searches. New best."
+      }
+    ],
+    "updated": "2026-12-13T15:56:46.879704+03:00"
   }
 ]
