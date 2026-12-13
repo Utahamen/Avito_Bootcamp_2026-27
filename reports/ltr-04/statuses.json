@@ -1,3 +1,46 @@
 {
-  "runs": []
+  "runs": [
+    {
+      "phase": "screening",
+      "candidate": "classifier-no-location",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "94f12eaae6d14e0792a65d10b3f4edae"
+    },
+    {
+      "phase": "screening",
+      "candidate": "classifier-no-location",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "4921beb58e3c4babb58e84561c254521"
+    },
+    {
+      "phase": "screening",
+      "candidate": "xendcg-compact",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "e2ed374ed0b14f72bcd779355d597bf3"
+    },
+    {
+      "phase": "screening",
+      "candidate": "xendcg-compact",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "d69831c476994a1f8b7629662adf3d45"
+    },
+    {
+      "phase": "screening",
+      "candidate": "xendcg-wide",
+      "fold": "A",
+      "status": "FINISHED",
+      "run_id": "3916f05af1b149ab8dee7759e5974e2f"
+    },
+    {
+      "phase": "screening",
+      "candidate": "xendcg-wide",
+      "fold": "B",
+      "status": "FINISHED",
+      "run_id": "e42d3ea956dc40c8a2af0e53b39db0b3"
+    }
+  ]
 }

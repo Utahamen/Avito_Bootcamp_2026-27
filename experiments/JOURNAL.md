@@ -582,3 +582,82 @@ Residual CatBoost RMSE, RankNet, Neural LambdaRank, Top-One ListNet; A/B 30/50/1
 | add-30-residual | Control 100% | 0.301129 |
 
 Записей MLflow — 18. Подробности и конфигурации в JSON.
+
+## EXP-LTR-04
+
+Разнородные модели, альтернативная агрегация и абляция локации улучшают временную устойчивость ранжирования.
+
+41 ансамбль по архивным прогнозам A/B 100%; 6 screening-fit XENDCG Wide/Compact и CatBoost без location_id на 30%; три замороженных ансамбля Control без новых fit.
+
+**Решение** — inconclusive
+
+
+
+- 2026-12-13T19:46:01.014668+03:00 · inconclusive · XENDCG и абляция не продвинуты. Медиана 4 моделей лидирует на A+B (0.302459957637), но Control 0.301121675103 ниже Both E5-base (0.302319321517). Совместный RRF 40/40/10/10: A+B 0.302328817532, Control 0.301940321707. Percentile Rank: A+B 0.301655339243, Control 0.301992980272. Все интервалы прироста Control включают ноль. Совместный RRF — исследовательский кандидат для последней попытки, если сохраняется лучший результат; превосходство не доказано. Submission-05 остаётся лучшей по Stepik; новой отправки ещё нет. Стекинг отложен.
+
+| Модель | Фолды | NDCG@10 |
+|---|---|---:|
+| both-base | A+B 100% | 0.301395 |
+| both-rrf5 | A+B 100% | 0.301499 |
+| both-rrf20 | A+B 100% | 0.301255 |
+| both-rrf60 | A+B 100% | 0.301262 |
+| both-percentile | A+B 100% | 0.301655 |
+| both-zscore | A+B 100% | 0.301662 |
+| both-zclip | A+B 100% | 0.301449 |
+| residual | A+B 100% | 0.296734 |
+| add-10-residual | A+B 100% | 0.301818 |
+| add-20-residual | A+B 100% | 0.301792 |
+| add-30-residual | A+B 100% | 0.301858 |
+| lambdarank | A+B 100% | 0.291542 |
+| add-10-lambdarank | A+B 100% | 0.302117 |
+| add-20-lambdarank | A+B 100% | 0.301730 |
+| add-30-lambdarank | A+B 100% | 0.300884 |
+| joint-1-rrf5 | A+B 100% | 0.302277 |
+| joint-1-rrf10 | A+B 100% | 0.302329 |
+| joint-1-rrf20 | A+B 100% | 0.302248 |
+| joint-2-rrf5 | A+B 100% | 0.302254 |
+| joint-2-rrf10 | A+B 100% | 0.302034 |
+| joint-2-rrf20 | A+B 100% | 0.301791 |
+| joint-3-rrf5 | A+B 100% | 0.302184 |
+| joint-3-rrf10 | A+B 100% | 0.301948 |
+| joint-3-rrf20 | A+B 100% | 0.301892 |
+| joint-4-rrf5 | A+B 100% | 0.301905 |
+| joint-4-rrf10 | A+B 100% | 0.302110 |
+| joint-4-rrf20 | A+B 100% | 0.302072 |
+| joint-1-percentile | A+B 100% | 0.301914 |
+| joint-1-zclip | A+B 100% | 0.302247 |
+| median-residual-lambdarank | A+B 100% | 0.302460 |
+| median-residual | A+B 100% | 0.301740 |
+| median-lambdarank | A+B 100% | 0.301966 |
+| gpu-best-best | A+B 100% | 0.300546 |
+| gpu-classifier-e5-yeti | A+B 100% | 0.301349 |
+| e5-classifier-gpu-yeti | A+B 100% | 0.301105 |
+| seed-classifier | A+B 100% | 0.301450 |
+| seed-plus-yeti-rrf10 | A+B 100% | 0.302067 |
+| seed-plus-yeti-rrf20 | A+B 100% | 0.301993 |
+| seed-plus-yeti-percentile | A+B 100% | 0.301787 |
+| seed-plus-yeti-zclip | A+B 100% | 0.301736 |
+| seed-joint-rrf10 | A+B 100% | 0.302210 |
+| both-base | A+B 30% | 0.299879 |
+| both-rrf5 | A+B 30% | 0.299889 |
+| both-rrf20 | A+B 30% | 0.299866 |
+| both-rrf60 | A+B 30% | 0.299674 |
+| both-percentile | A+B 30% | 0.299721 |
+| both-zscore | A+B 30% | 0.300251 |
+| both-zclip | A+B 30% | 0.299919 |
+| xendcg-wide | A+B 30% | 0.251886 |
+| add-10-xendcg-wide | A+B 30% | 0.299494 |
+| add-20-xendcg-wide | A+B 30% | 0.298505 |
+| add-30-xendcg-wide | A+B 30% | 0.296091 |
+| xendcg-compact | A+B 30% | 0.251416 |
+| add-10-xendcg-compact | A+B 30% | 0.299419 |
+| add-20-xendcg-compact | A+B 30% | 0.297990 |
+| add-30-xendcg-compact | A+B 30% | 0.294930 |
+| classifier-no-location | A+B 30% | 0.298702 |
+| replace-no-location | A+B 30% | 0.298935 |
+| both-base | Control 100% | 0.302319 |
+| median-residual-lambdarank | Control 100% | 0.301122 |
+| joint-1-rrf10 | Control 100% | 0.301940 |
+| both-percentile | Control 100% | 0.301993 |
+
+Записей MLflow — 6. Подробности и конфигурации в JSON.

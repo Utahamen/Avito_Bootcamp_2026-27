@@ -1,0 +1,54 @@
+{
+  "formed_at": "2026-12-13T19:40:54+03:00",
+  "basis_sha256": "41d648272ffa3bd9f84d1e74e6b29d4b7ba9f10d3d747a7ad74b70f1924dc7c0",
+  "specs": {
+    "median-residual-lambdarank": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42",
+        "residual",
+        "lambdarank"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "method": {
+        "name": "median_rank"
+      }
+    },
+    "joint-1-rrf10": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42",
+        "residual",
+        "lambdarank"
+      ],
+      "weights": [
+        0.4,
+        0.4,
+        0.1,
+        0.1
+      ],
+      "method": {
+        "name": "rrf",
+        "parameter": 10
+      }
+    },
+    "both-percentile": {
+      "order": [
+        "classifier-s42",
+        "yeti-s42"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "method": {
+        "name": "rank"
+      }
+    }
+  }
+}

@@ -2470,5 +2470,341 @@
         "comment": "RankNet и ListNet отложены после Screening. Residual и Neural LambdaRank улучшили ансамбли на Promotion и Confirm, но четыре замороженных кандидата уступили Both E5-base на Control. Лучший новый A+B: add-10-lambdarank 0.302116954502; лучший новый Control: add-20-lambdarank 0.301878365840 против 0.302319321517. Интервалы Control включают ноль. Сохраняем прогнозы для EXP-LTR-04; новая конкурсная отправка не выполнена, submission-05 остаётся лучшей."
       }
     ]
+  },
+  {
+    "id": "EXP-LTR-04",
+    "hypothesis": "Разнородные модели, альтернативная агрегация и абляция локации улучшают временную устойчивость ранжирования.",
+    "method": "41 ансамбль по архивным прогнозам A/B 100%; 6 screening-fit XENDCG Wide/Compact и CatBoost без location_id на 30%; три замороженных ансамбля Control без новых fit.",
+    "config": "configs/ltr-04/protocol.yaml",
+    "decision": "inconclusive",
+    "comment": "XENDCG и абляция не продвинуты. Медиана 4 моделей лидирует на A+B (0.302459957637), но Control 0.301121675103 ниже Both E5-base (0.302319321517). Совместный RRF 40/40/10/10: A+B 0.302328817532, Control 0.301940321707. Percentile Rank: A+B 0.301655339243, Control 0.301992980272. Все интервалы прироста Control включают ноль. Совместный RRF — исследовательский кандидат для последней попытки, если сохраняется лучший результат; превосходство не доказано. Submission-05 остаётся лучшей по Stepik; новой отправки ещё нет. Стекинг отложен.",
+    "results": [
+      {
+        "model": "both-base",
+        "folds": "A+B 100%",
+        "ndcg": 0.30139512161961685
+      },
+      {
+        "model": "both-rrf5",
+        "folds": "A+B 100%",
+        "ndcg": 0.3014985480717271
+      },
+      {
+        "model": "both-rrf20",
+        "folds": "A+B 100%",
+        "ndcg": 0.3012554296829195
+      },
+      {
+        "model": "both-rrf60",
+        "folds": "A+B 100%",
+        "ndcg": 0.3012623016671739
+      },
+      {
+        "model": "both-percentile",
+        "folds": "A+B 100%",
+        "ndcg": 0.301655339242513
+      },
+      {
+        "model": "both-zscore",
+        "folds": "A+B 100%",
+        "ndcg": 0.30166203647460477
+      },
+      {
+        "model": "both-zclip",
+        "folds": "A+B 100%",
+        "ndcg": 0.30144882528081357
+      },
+      {
+        "model": "residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.29673405727160856
+      },
+      {
+        "model": "add-10-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.3018176852363033
+      },
+      {
+        "model": "add-20-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.30179188497539466
+      },
+      {
+        "model": "add-30-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.30185786750145155
+      },
+      {
+        "model": "lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.2915415128372411
+      },
+      {
+        "model": "add-10-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.30211695450228365
+      },
+      {
+        "model": "add-20-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.3017296545225363
+      },
+      {
+        "model": "add-30-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.30088413933198704
+      },
+      {
+        "model": "joint-1-rrf5",
+        "folds": "A+B 100%",
+        "ndcg": 0.30227670673973395
+      },
+      {
+        "model": "joint-1-rrf10",
+        "folds": "A+B 100%",
+        "ndcg": 0.3023288175322795
+      },
+      {
+        "model": "joint-1-rrf20",
+        "folds": "A+B 100%",
+        "ndcg": 0.302248368528402
+      },
+      {
+        "model": "joint-2-rrf5",
+        "folds": "A+B 100%",
+        "ndcg": 0.30225350768811043
+      },
+      {
+        "model": "joint-2-rrf10",
+        "folds": "A+B 100%",
+        "ndcg": 0.302034096956191
+      },
+      {
+        "model": "joint-2-rrf20",
+        "folds": "A+B 100%",
+        "ndcg": 0.30179107008491857
+      },
+      {
+        "model": "joint-3-rrf5",
+        "folds": "A+B 100%",
+        "ndcg": 0.3021838597198089
+      },
+      {
+        "model": "joint-3-rrf10",
+        "folds": "A+B 100%",
+        "ndcg": 0.30194815338834624
+      },
+      {
+        "model": "joint-3-rrf20",
+        "folds": "A+B 100%",
+        "ndcg": 0.3018920997204265
+      },
+      {
+        "model": "joint-4-rrf5",
+        "folds": "A+B 100%",
+        "ndcg": 0.3019049970614873
+      },
+      {
+        "model": "joint-4-rrf10",
+        "folds": "A+B 100%",
+        "ndcg": 0.30210955115182525
+      },
+      {
+        "model": "joint-4-rrf20",
+        "folds": "A+B 100%",
+        "ndcg": 0.30207207643296424
+      },
+      {
+        "model": "joint-1-percentile",
+        "folds": "A+B 100%",
+        "ndcg": 0.30191364459032805
+      },
+      {
+        "model": "joint-1-zclip",
+        "folds": "A+B 100%",
+        "ndcg": 0.30224709389496324
+      },
+      {
+        "model": "median-residual-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.30245995763723804
+      },
+      {
+        "model": "median-residual",
+        "folds": "A+B 100%",
+        "ndcg": 0.3017395942392487
+      },
+      {
+        "model": "median-lambdarank",
+        "folds": "A+B 100%",
+        "ndcg": 0.3019661723751713
+      },
+      {
+        "model": "gpu-best-best",
+        "folds": "A+B 100%",
+        "ndcg": 0.300546357691564
+      },
+      {
+        "model": "gpu-classifier-e5-yeti",
+        "folds": "A+B 100%",
+        "ndcg": 0.30134865014231316
+      },
+      {
+        "model": "e5-classifier-gpu-yeti",
+        "folds": "A+B 100%",
+        "ndcg": 0.30110501029960696
+      },
+      {
+        "model": "seed-classifier",
+        "folds": "A+B 100%",
+        "ndcg": 0.30144979557144075
+      },
+      {
+        "model": "seed-plus-yeti-rrf10",
+        "folds": "A+B 100%",
+        "ndcg": 0.3020669953371189
+      },
+      {
+        "model": "seed-plus-yeti-rrf20",
+        "folds": "A+B 100%",
+        "ndcg": 0.30199290616201574
+      },
+      {
+        "model": "seed-plus-yeti-percentile",
+        "folds": "A+B 100%",
+        "ndcg": 0.30178741519751806
+      },
+      {
+        "model": "seed-plus-yeti-zclip",
+        "folds": "A+B 100%",
+        "ndcg": 0.3017362552377913
+      },
+      {
+        "model": "seed-joint-rrf10",
+        "folds": "A+B 100%",
+        "ndcg": 0.30220986728089594
+      },
+      {
+        "model": "both-base",
+        "folds": "A+B 30%",
+        "ndcg": 0.29987929857605555
+      },
+      {
+        "model": "both-rrf5",
+        "folds": "A+B 30%",
+        "ndcg": 0.29988864706395624
+      },
+      {
+        "model": "both-rrf20",
+        "folds": "A+B 30%",
+        "ndcg": 0.2998659428789381
+      },
+      {
+        "model": "both-rrf60",
+        "folds": "A+B 30%",
+        "ndcg": 0.299673699598595
+      },
+      {
+        "model": "both-percentile",
+        "folds": "A+B 30%",
+        "ndcg": 0.29972137351385003
+      },
+      {
+        "model": "both-zscore",
+        "folds": "A+B 30%",
+        "ndcg": 0.30025143429734513
+      },
+      {
+        "model": "both-zclip",
+        "folds": "A+B 30%",
+        "ndcg": 0.2999185070089567
+      },
+      {
+        "model": "xendcg-wide",
+        "folds": "A+B 30%",
+        "ndcg": 0.2518855609108526
+      },
+      {
+        "model": "add-10-xendcg-wide",
+        "folds": "A+B 30%",
+        "ndcg": 0.29949398230014507
+      },
+      {
+        "model": "add-20-xendcg-wide",
+        "folds": "A+B 30%",
+        "ndcg": 0.2985050151975236
+      },
+      {
+        "model": "add-30-xendcg-wide",
+        "folds": "A+B 30%",
+        "ndcg": 0.2960909912391176
+      },
+      {
+        "model": "xendcg-compact",
+        "folds": "A+B 30%",
+        "ndcg": 0.25141615712545196
+      },
+      {
+        "model": "add-10-xendcg-compact",
+        "folds": "A+B 30%",
+        "ndcg": 0.2994186151114801
+      },
+      {
+        "model": "add-20-xendcg-compact",
+        "folds": "A+B 30%",
+        "ndcg": 0.29799041654168457
+      },
+      {
+        "model": "add-30-xendcg-compact",
+        "folds": "A+B 30%",
+        "ndcg": 0.29492988110622786
+      },
+      {
+        "model": "classifier-no-location",
+        "folds": "A+B 30%",
+        "ndcg": 0.2987023093940373
+      },
+      {
+        "model": "replace-no-location",
+        "folds": "A+B 30%",
+        "ndcg": 0.2989354343923471
+      },
+      {
+        "model": "both-base",
+        "folds": "Control 100%",
+        "ndcg": 0.3023193215170992
+      },
+      {
+        "model": "median-residual-lambdarank",
+        "folds": "Control 100%",
+        "ndcg": 0.3011216751026582
+      },
+      {
+        "model": "joint-1-rrf10",
+        "folds": "Control 100%",
+        "ndcg": 0.30194032170662927
+      },
+      {
+        "model": "both-percentile",
+        "folds": "Control 100%",
+        "ndcg": 0.30199298027174104
+      }
+    ],
+    "mlflow_ids": [
+      "94f12eaae6d14e0792a65d10b3f4edae",
+      "4921beb58e3c4babb58e84561c254521",
+      "e2ed374ed0b14f72bcd779355d597bf3",
+      "d69831c476994a1f8b7629662adf3d45",
+      "3916f05af1b149ab8dee7759e5974e2f",
+      "e42d3ea956dc40c8a2af0e53b39db0b3"
+    ],
+    "updated": "2026-12-13T19:46:01.014668+03:00",
+    "comments": [
+      {
+        "updated": "2026-12-13T19:46:01.014668+03:00",
+        "decision": "inconclusive",
+        "comment": "XENDCG и абляция не продвинуты. Медиана 4 моделей лидирует на A+B (0.302459957637), но Control 0.301121675103 ниже Both E5-base (0.302319321517). Совместный RRF 40/40/10/10: A+B 0.302328817532, Control 0.301940321707. Percentile Rank: A+B 0.301655339243, Control 0.301992980272. Все интервалы прироста Control включают ноль. Совместный RRF — исследовательский кандидат для последней попытки, если сохраняется лучший результат; превосходство не доказано. Submission-05 остаётся лучшей по Stepik; новой отправки ещё нет. Стекинг отложен."
+      }
+    ]
   }
 ]
